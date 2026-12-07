@@ -583,8 +583,8 @@ export const DEFAULT_ARTIST_PROFILE: ArtistProfileData = {
   weight: '56 kg',
   complexion: 'Fair / normal',
   location: 'Nepal',
-  contact: '+977-9808728623',
-  email: 'thebhawanaa@gmail.com',
+  contact: '+977 981-1670960',
+  email: 'rashmiuprety6@gmail.com',
   profileImage: img4742,
 };
 
