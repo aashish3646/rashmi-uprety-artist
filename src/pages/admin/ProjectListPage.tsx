@@ -6,30 +6,40 @@ import { FilterBar } from '../../components/admin/FilterBar';
 import { SearchBar } from '../../components/admin/SearchBar';
 import { DataTable, Column } from '../../components/admin/DataTable';
 import { StatusBadge } from '../../components/admin/StatusBadge';
-import { MOCK_PROJECTS } from '../../data/admin/mockAdminData';
+import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
+import { useAdminData } from '../../context/AdminDataContext';
 import { AdminProject } from '../../types/admin';
-import { Plus } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 
 export function ProjectListPage() {
+  const { projects, deleteProject } = useAdminData();
   const [search, setSearch] = useState('');
-  const [projects] = useState<AdminProject[]>(MOCK_PROJECTS);
+  const [deleteTarget, setDeleteTarget] = useState<AdminProject | null>(null);
 
   const filtered = projects.filter(
-    (p) => p.title.toLowerCase().includes(search.toLowerCase()) || p.role.toLowerCase().includes(search.toLowerCase())
+    (p) =>
+      p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.role.toLowerCase().includes(search.toLowerCase())
   );
 
   const columns: Column<AdminProject>[] = [
     {
       key: 'title',
-      header: 'Title',
+      header: 'Project',
       render: (item) => (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-neutral-100 rounded overflow-hidden border border-neutral-200">
-            <img src={item.featuredImage} alt={item.title} className="w-full h-full object-cover" />
+          <div className="w-11 h-14 bg-[#E2DACB] overflow-hidden border border-[#1C1917]/10 shrink-0">
+            <img
+              src={item.featuredImage}
+              alt={item.title}
+              className="w-full h-full object-cover object-[center_20%]"
+            />
           </div>
           <div>
-            <span className="font-semibold text-neutral-900 block">{item.title}</span>
-            <span className="text-xs text-neutral-400">{item.category}</span>
+            <span className="font-medium text-[#1C1917] block">{item.title}</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#665E54]">
+              {item.category}
+            </span>
           </div>
         </div>
       ),
@@ -41,17 +51,26 @@ export function ProjectListPage() {
       header: 'Status',
       render: (item) => <StatusBadge status={item.status} />,
     },
-    { key: 'lastUpdated', header: 'Updated' },
     {
       key: 'actions',
       header: 'Actions',
       render: (item) => (
-        <Link
-          to={`/admin/projects/${item.id}`}
-          className="text-xs font-semibold text-neutral-900 hover:underline"
-        >
-          Edit
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            to={`/admin/projects/${item.id}`}
+            className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#9E472A] hover:underline"
+          >
+            Edit
+          </Link>
+          <button
+            type="button"
+            onClick={() => setDeleteTarget(item)}
+            className="text-[#665E54] hover:text-red-700 p-1 cursor-pointer"
+            aria-label={`Delete ${item.title}`}
+          >
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
       ),
     },
   ];
@@ -59,14 +78,15 @@ export function ProjectListPage() {
   return (
     <AdminLayout>
       <PageHeader
-        title="Project Management"
-        subtitle="Manage film credits, short films, and dramatic screen performances."
+        eyebrow="SCREEN ARCHIVE"
+        title="Film & Screen Projects"
+        subtitle="Manage feature films, short cinema, and dramatic screen performances."
         actions={
           <Link
             to="/admin/projects/new"
-            className="px-4 py-2 text-xs font-medium text-white bg-neutral-900 rounded-md hover:bg-neutral-800 flex items-center gap-2"
+            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>
           </Link>
         }
@@ -74,9 +94,24 @@ export function ProjectListPage() {
 
       <FilterBar>
         <SearchBar value={search} onChange={setSearch} placeholder="Search projects by title or role..." />
+        <span className="text-[11px] tracking-[0.18em] uppercase text-[#665E54]">
+          {filtered.length} Credits
+        </span>
       </FilterBar>
 
       <DataTable columns={columns} data={filtered} keyExtractor={(item) => item.id} />
+
+      <ConfirmDialog
+        isOpen={Boolean(deleteTarget)}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) deleteProject(deleteTarget.id);
+        }}
+        title="Remove Project Credit"
+        description={`Are you sure you want to remove "${deleteTarget?.title}" from the film archive?`}
+        confirmText="Remove Project"
+        isDanger
+      />
     </AdminLayout>
   );
 }

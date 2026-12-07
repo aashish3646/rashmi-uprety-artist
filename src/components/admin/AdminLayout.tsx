@@ -1,6 +1,9 @@
 import { ReactNode, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, Info, AlertCircle, X } from 'lucide-react';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminHeader } from './AdminHeader';
+import { useAdminData } from '../../context/AdminDataContext';
 
 export interface AdminLayoutProps {
   children: ReactNode;
@@ -8,9 +11,10 @@ export interface AdminLayoutProps {
 
 export function AdminLayout({ children }: AdminLayoutProps) {
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const { toasts, dismissToast } = useAdminData();
 
   return (
-    <div className="min-h-screen bg-neutral-50 font-sans text-neutral-800 flex">
+    <div className="min-h-screen bg-[#F5F1E8] font-sans text-[#1C1917] flex">
       {/* Fixed Admin Sidebar */}
       <AdminSidebar
         isOpen={isMobileSidebarOpen}
@@ -23,6 +27,37 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
           {children}
         </main>
+      </div>
+
+      {/* Editorial Toast Stack */}
+      <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none pb-safe">
+        <AnimatePresence>
+          {toasts.map((toast) => (
+            <motion.div
+              key={toast.id}
+              initial={{ opacity: 0, y: 16, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ duration: 0.22 }}
+              className="pointer-events-auto bg-[#1C1917] text-[#F5F1E8] border border-[#F5F1E8]/15 px-4 py-3.5 shadow-xl flex items-center justify-between gap-3"
+            >
+              <div className="flex items-center gap-2.5 text-xs font-sans">
+                {toast.tone === 'success' && <CheckCircle2 className="w-4 h-4 text-[#D69F83] shrink-0" />}
+                {toast.tone === 'info' && <Info className="w-4 h-4 text-[#D69F83] shrink-0" />}
+                {toast.tone === 'danger' && <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />}
+                <span>{toast.message}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => dismissToast(toast.id)}
+                className="text-[#F5F1E8]/60 hover:text-[#F5F1E8] p-1 cursor-pointer"
+                aria-label="Dismiss notification"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </motion.div>
+          ))}
+        </AnimatePresence>
       </div>
     </div>
   );

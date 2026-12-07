@@ -8,13 +8,13 @@ export interface FormSectionProps {
 
 export function FormSection({ title, description, children }: FormSectionProps) {
   return (
-    <div className="bg-white border border-neutral-200 rounded-lg p-6 shadow-xs space-y-6">
-      <div className="border-b border-neutral-100 pb-4">
-        <h3 className="text-base font-semibold text-neutral-900 font-sans">
+    <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-5 sm:p-7 space-y-6">
+      <div className="border-b border-[#1C1917]/10 pb-4">
+        <h3 className="text-xl font-serif font-light text-[#1C1917]">
           {title}
         </h3>
         {description && (
-          <p className="text-xs text-neutral-500 font-sans mt-0.5">
+          <p className="text-xs text-[#665E54] font-sans mt-1">
             {description}
           </p>
         )}

@@ -6,54 +6,75 @@ import { FilterBar } from '../../components/admin/FilterBar';
 import { SearchBar } from '../../components/admin/SearchBar';
 import { DataTable, Column } from '../../components/admin/DataTable';
 import { StatusBadge } from '../../components/admin/StatusBadge';
-import { MOCK_PAGES } from '../../data/admin/mockAdminData';
+import { useAdminData } from '../../context/AdminDataContext';
 import { AdminPageSummary } from '../../types/admin';
 
 export function ContentListPage() {
+  const { pages, togglePageStatus } = useAdminData();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
 
-  const filteredPages = MOCK_PAGES.filter((page) => {
-    const matchesSearch = page.title.toLowerCase().includes(search.toLowerCase()) || page.path.includes(search);
+  const filteredPages = pages.filter((page) => {
+    const matchesSearch =
+      page.title.toLowerCase().includes(search.toLowerCase()) || page.path.includes(search);
     const matchesStatus = statusFilter === 'All' || page.status === statusFilter;
     return matchesSearch && matchesStatus;
   });
 
+  const getTargetRoute = (item: AdminPageSummary) => {
+    if (item.title === 'Home') return '/admin/content/home';
+    if (item.title === 'About') return '/admin/content/about';
+    if (item.path === '/work') return '/admin/projects';
+    if (item.path === '/theatre') return '/admin/theatre';
+    if (item.path === '/gallery') return '/admin/gallery';
+    if (item.path === '/contact') return '/admin/inquiries';
+    return '/admin/content/home';
+  };
+
   const columns: Column<AdminPageSummary>[] = [
     {
       key: 'title',
-      header: 'Page Title',
+      header: 'Page Route',
       render: (item) => (
         <div>
-          <span className="font-medium text-neutral-900 block">{item.title}</span>
-          <span className="text-xs text-neutral-400 font-mono">{item.path}</span>
+          <span className="font-medium text-[#1C1917] block">{item.title} Page</span>
+          <span className="text-[11px] text-[#665E54] font-mono">{item.path}</span>
         </div>
       ),
     },
     {
       key: 'sectionsCount',
       header: 'Sections',
-      render: (item) => <span>{item.sectionsCount} Sections</span>,
+      render: (item) => <span className="text-xs text-[#665E54]">{item.sectionsCount} blocks</span>,
     },
     {
       key: 'status',
       header: 'Status',
-      render: (item) => <StatusBadge status={item.status} />,
+      render: (item) => (
+        <button
+          type="button"
+          onClick={() => togglePageStatus(item.id)}
+          className="cursor-pointer"
+          title="Click to toggle Published / Draft"
+        >
+          <StatusBadge status={item.status} />
+        </button>
+      ),
     },
     {
       key: 'lastUpdated',
       header: 'Last Updated',
-      render: (item) => <span className="text-xs text-neutral-500">{item.lastUpdated}</span>,
+      render: (item) => <span className="text-xs text-[#665E54]">{item.lastUpdated}</span>,
     },
     {
       key: 'actions',
       header: 'Actions',
       render: (item) => (
         <Link
-          to={`/admin/content/${item.title.toLowerCase()}`}
-          className="text-xs font-semibold text-neutral-900 hover:underline"
+          to={getTargetRoute(item)}
+          className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#9E472A] hover:underline"
         >
-          Edit Page →
+          Manage →
         </Link>
       ),
     },
@@ -62,18 +83,21 @@ export function ContentListPage() {
   return (
     <AdminLayout>
       <PageHeader
+        eyebrow="MONOGRAPH STRUCTURE"
         title="Page Content Management"
-        subtitle="Manage sections and textual configuration across all website pages."
+        subtitle="Manage section visibility, publication states, and copy across all public routes."
       />
 
       <FilterBar>
-        <SearchBar value={search} onChange={setSearch} placeholder="Search pages..." />
+        <SearchBar value={search} onChange={setSearch} placeholder="Search pages or paths..." />
         <div className="flex items-center gap-3">
-          <label className="text-xs text-neutral-500 font-sans">Status:</label>
+          <label className="text-[11px] tracking-[0.18em] uppercase text-[#665E54] font-sans">
+            Status:
+          </label>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 bg-white border border-neutral-300 rounded-md text-xs font-sans text-neutral-800"
+            className="px-3 py-2 min-h-[42px] bg-[#FAF8F3] border border-[#1C1917]/15 text-sm sm:text-xs font-sans text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
           >
             <option value="All">All Statuses</option>
             <option value="Published">Published</option>
@@ -82,11 +106,7 @@ export function ContentListPage() {
         </div>
       </FilterBar>
 
-      <DataTable
-        columns={columns}
-        data={filteredPages}
-        keyExtractor={(item) => item.id}
-      />
+      <DataTable columns={columns} data={filteredPages} keyExtractor={(item) => item.id} />
     </AdminLayout>
   );
 }

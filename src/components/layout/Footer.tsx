@@ -1,92 +1,112 @@
 import { Link } from 'react-router-dom';
+import { ArrowUp, Phone, Mail } from 'lucide-react';
+import { NAV_LINKS } from '../../data/contentData';
+import { useAdminData } from '../../context/AdminDataContext';
 
 export function Footer() {
+  const { artistProfile, siteSettings } = useAdminData();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const telHref = `tel:${artistProfile.contact.replace(/[^+\d]/g, '')}`;
+  const mailHref = `mailto:${artistProfile.email}`;
+
   return (
-    <footer className="bg-[#080808] border-t border-[#F3F0EA]/10 pt-16 pb-12 text-[#F3F0EA]">
+    <footer className="bg-[#ECE6DA] border-t border-[#1C1917]/12 pt-14 sm:pt-20 pb-24 lg:pb-12 text-[#1C1917]">
       <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-16">
-          {/* Brand Col */}
-          <div className="md:col-span-6 space-y-3">
-            <Link to="/" className="block">
-              <span className="font-serif text-2xl md:text-3xl tracking-[0.15em] text-[#F3F0EA]">
-                RASHMI UPRETY
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-14 border-b border-[#1C1917]/12">
+          <div className="md:col-span-5 space-y-4">
+            <Link to="/" className="inline-block group">
+              <span className="font-serif text-3xl md:text-4xl tracking-[0.12em] text-[#1C1917] group-hover:text-[#9E472A] transition-colors">
+                {artistProfile.name.toUpperCase()}
               </span>
-              <span className="block font-sans text-xs tracking-[0.25em] text-[#A7A39B] uppercase mt-1">
-                ACTRESS · THEATRE ARTIST
+              <span className="block font-sans text-[11px] tracking-[0.28em] text-[#665E54] uppercase mt-1">
+                {artistProfile.profession}
               </span>
             </Link>
-            <p className="font-sans text-xs text-[#A7A39B] max-w-sm pt-2">
-              Performance, character, and storytelling across theatre and cinema.
+            <p className="font-sans text-sm text-[#665E54] max-w-sm leading-relaxed pt-1">
+              {artistProfile.fullBiography}
+            </p>
+            <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#8A6B42] pt-1">
+              {artistProfile.location} · {artistProfile.height} · {artistProfile.weight}
             </p>
           </div>
 
-          {/* Nav Col */}
-          <div className="md:col-span-3 space-y-3 font-sans text-xs tracking-[0.15em] text-[#A7A39B]">
-            <span className="block text-[#F3F0EA] uppercase tracking-[0.2em] font-medium pb-1">
-              NAVIGATION
+          <div className="md:col-span-3 space-y-4 font-sans text-xs tracking-[0.18em] text-[#665E54]">
+            <span className="block text-[#1C1917] uppercase tracking-[0.24em] font-medium">
+              PORTFOLIO
             </span>
-            <ul className="space-y-2">
-              <li>
-                <Link to="/" className="hover:text-[#B89A64] transition-colors">
-                  HOME
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="hover:text-[#B89A64] transition-colors">
-                  ABOUT
-                </Link>
-              </li>
-              <li>
-                <Link to="/work" className="hover:text-[#B89A64] transition-colors">
-                  WORK
-                </Link>
-              </li>
-              <li>
-                <Link to="/theatre" className="hover:text-[#B89A64] transition-colors">
-                  THEATRE
-                </Link>
-              </li>
-              <li>
-                <Link to="/gallery" className="hover:text-[#B89A64] transition-colors">
-                  GALLERY
-                </Link>
-              </li>
-              <li>
-                <Link to="/showreel" className="hover:text-[#B89A64] transition-colors">
-                  SHOWREEL
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="hover:text-[#B89A64] transition-colors">
-                  CONTACT
-                </Link>
-              </li>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="inline-flex items-center gap-3 hover:text-[#9E472A] transition-colors"
+                  >
+                    <span className="text-[10px] text-[#665E54]/70">{item.number}</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Info Col */}
-          <div className="md:col-span-3 space-y-3 font-sans text-xs tracking-[0.15em] text-[#A7A39B]">
-            <span className="block text-[#F3F0EA] uppercase tracking-[0.2em] font-medium pb-1">
-              REPRESENTATION
+          <div className="md:col-span-4 space-y-4 font-sans text-xs tracking-[0.14em] text-[#665E54]">
+            <span className="block text-[#1C1917] uppercase tracking-[0.24em] font-medium">
+              DIRECT CONTACT &amp; SOCIAL
             </span>
-            <p className="leading-relaxed">
-              For professional inquiries regarding film, theatre, and commercial projects, please use the contact portal.
-            </p>
-            <div className="pt-2">
-              <Link
-                to="/contact"
-                className="inline-block text-[#B89A64] hover:underline tracking-[0.2em]"
+            <div className="space-y-2.5 text-sm tracking-normal text-[#1C1917]">
+              <a
+                href={telHref}
+                className="flex items-center gap-2 hover:text-[#9E472A] transition-colors"
               >
-                GET IN TOUCH →
-              </Link>
+                <Phone className="w-3.5 h-3.5 text-[#9E472A]" />
+                <span>{artistProfile.contact}</span>
+              </a>
+              <a
+                href={mailHref}
+                className="flex items-center gap-2 hover:text-[#9E472A] transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#9E472A]" />
+                <span>{artistProfile.email}</span>
+              </a>
+            </div>
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-[11px] tracking-[0.18em] uppercase">
+              {siteSettings.instagramUrl && (
+                <a href={siteSettings.instagramUrl} target="_blank" rel="noreferrer" className="text-[#1C1917] hover:text-[#9E472A]">
+                  Instagram
+                </a>
+              )}
+              {siteSettings.youtubeUrl && (
+                <a href={siteSettings.youtubeUrl} target="_blank" rel="noreferrer" className="text-[#1C1917] hover:text-[#9E472A]">
+                  YouTube
+                </a>
+              )}
+              {siteSettings.tiktokUrl && (
+                <a href={siteSettings.tiktokUrl} target="_blank" rel="noreferrer" className="text-[#1C1917] hover:text-[#9E472A]">
+                  TikTok
+                </a>
+              )}
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-[#F3F0EA]/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-[#A7A39B] tracking-[0.15em]">
-          <div>© {new Date().getFullYear()} RASHMI UPRETY. ALL RIGHTS RESERVED.</div>
-          <div className="text-right">OFFICIAL ARTIST PORTFOLIO</div>
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-[11px] text-[#665E54] tracking-[0.18em] uppercase">
+          <div>© {new Date().getFullYear()} {artistProfile.name.toUpperCase()} · ALL RIGHTS RESERVED</div>
+          <div className="flex items-center gap-6">
+            <span>{artistProfile.location}</span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-1.5 text-[#1C1917] hover:text-[#9E472A] transition-colors cursor-pointer"
+              aria-label="Back to top"
+            >
+              <span>TOP</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 import { AdminMediaAsset } from '../../types/admin';
-import { Image as ImageIcon, Video, CheckCircle } from 'lucide-react';
+import { Image as ImageIcon, Video, CheckCircle2, Star } from 'lucide-react';
 
 export interface MediaCardProps {
   asset: AdminMediaAsset;
@@ -9,44 +9,52 @@ export interface MediaCardProps {
 
 export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProps) {
   return (
-    <div
+    <button
+      type="button"
       onClick={() => onSelect && onSelect(asset)}
-      className={`group relative bg-white border rounded-lg overflow-hidden cursor-pointer transition-all duration-200 ${
+      className={`group w-full text-left relative bg-[#ECE6DA] border p-2 transition-all duration-200 cursor-pointer ${
         isSelected
-          ? 'border-neutral-900 ring-2 ring-neutral-900 shadow-md'
-          : 'border-neutral-200 hover:border-neutral-400 shadow-xs'
+          ? 'border-[#9E472A] ring-1 ring-[#9E472A] shadow-md'
+          : 'border-[#1C1917]/12 hover:border-[#9E472A]/60'
       }`}
     >
-      <div className="aspect-square bg-neutral-100 overflow-hidden relative">
+      <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden relative">
         <img
           src={asset.src}
           alt={asset.altText}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover object-[center_20%] group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
         />
         <div className="absolute top-2 right-2 flex items-center gap-1">
-          {asset.type === 'video' ? (
-            <span className="bg-neutral-900/80 text-white p-1 rounded-md text-[10px]">
-              <Video className="w-3.5 h-3.5" />
-            </span>
-          ) : (
-            <span className="bg-neutral-900/80 text-white p-1 rounded-md text-[10px]">
-              <ImageIcon className="w-3.5 h-3.5" />
+          {asset.isFeatured && (
+            <span className="bg-[#9E472A] text-[#F5F1E8] p-1" title="Featured">
+              <Star className="w-3 h-3 fill-current" />
             </span>
           )}
-          {isSelected && <CheckCircle className="w-4 h-4 text-emerald-500 fill-white" />}
+          <span className="bg-[#1C1917]/80 text-[#F5F1E8] p-1">
+            {asset.type === 'video' ? (
+              <Video className="w-3 h-3" />
+            ) : (
+              <ImageIcon className="w-3 h-3" />
+            )}
+          </span>
+          {isSelected && (
+            <span className="bg-[#F5F1E8] text-[#9E472A] p-0.5 rounded-full">
+              <CheckCircle2 className="w-4 h-4" />
+            </span>
+          )}
         </div>
       </div>
 
-      <div className="p-3 space-y-1">
-        <p className="text-xs font-semibold text-neutral-800 font-sans truncate">
-          {asset.filename}
+      <div className="pt-2.5 px-0.5 space-y-0.5">
+        <p className="text-[11px] font-medium text-[#1C1917] font-sans truncate">
+          {asset.project || asset.filename}
         </p>
-        <div className="flex items-center justify-between text-[11px] text-neutral-400 font-sans">
+        <div className="flex items-center justify-between text-[10px] tracking-wider uppercase text-[#665E54] font-sans">
           <span>{asset.category}</span>
           <span>{asset.size}</span>
         </div>
       </div>
-    </div>
+    </button>
   );
 }

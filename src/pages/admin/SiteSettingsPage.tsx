@@ -2,158 +2,173 @@ import { useState } from 'react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { FormSection } from '../../components/admin/FormSection';
-import { MOCK_SITE_SETTINGS } from '../../data/admin/mockAdminData';
-import { Save } from 'lucide-react';
+import { ConfirmDialog } from '../../components/admin/ConfirmDialog';
+import { useAdminData } from '../../context/AdminDataContext';
+import { Save, RotateCcw } from 'lucide-react';
 
 export function SiteSettingsPage() {
-  const [siteName, setSiteName] = useState(MOCK_SITE_SETTINGS.siteName);
-  const [tagline, setTagline] = useState(MOCK_SITE_SETTINGS.tagline);
-  const [email, setEmail] = useState(MOCK_SITE_SETTINGS.contactEmail);
-  const [phone, setPhone] = useState(MOCK_SITE_SETTINGS.contactPhone);
-  const [instagram, setInstagram] = useState(MOCK_SITE_SETTINGS.instagramUrl);
-  const [facebook, setFacebook] = useState(MOCK_SITE_SETTINGS.facebookUrl);
-  const [youtube, setYoutube] = useState(MOCK_SITE_SETTINGS.youtubeUrl);
-  const [metaTitle, setMetaTitle] = useState(MOCK_SITE_SETTINGS.metaTitle);
-  const [metaDesc, setMetaDesc] = useState(MOCK_SITE_SETTINGS.metaDescription);
+  const { siteSettings, saveSiteSettings, resetStudioData } = useAdminData();
+  const [form, setForm] = useState(siteSettings);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
 
   return (
     <AdminLayout>
       <PageHeader
+        eyebrow="SYSTEM CONFIGURATION"
         title="Site Settings"
-        subtitle="Manage website global settings, contact representation, social profile links, and SEO defaults."
+        subtitle="Manage global branding, representation contacts, social links, and SEO defaults."
         actions={
-          <button
-            onClick={() => alert('Settings saved [Mock Save]')}
-            className="px-4 py-2 text-xs font-medium text-white bg-neutral-900 rounded-md hover:bg-neutral-800 flex items-center gap-2"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>Save Settings</span>
-          </button>
+          <>
+            <button
+              type="button"
+              onClick={() => setShowResetConfirm(true)}
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#1C1917] bg-[#ECE6DA] border border-[#1C1917]/15 hover:border-red-700 hover:text-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset Defaults</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => saveSiteSettings(form)}
+              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>Save Settings</span>
+            </button>
+          </>
         }
       />
 
       <div className="space-y-8 max-w-4xl">
-        {/* General */}
-        <FormSection title="General Information" description="Site branding title and official tagline.">
+        <FormSection title="General Identity" description="Monograph title and discipline subtitle.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
                 Site Name
               </label>
               <input
                 type="text"
-                value={siteName}
-                onChange={(e) => setSiteName(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.siteName}
+                onChange={(e) => setForm({ ...form, siteName: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                Tagline / Profession
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+                Tagline
               </label>
               <input
                 type="text"
-                value={tagline}
-                onChange={(e) => setTagline(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.tagline}
+                onChange={(e) => setForm({ ...form, tagline: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
           </div>
         </FormSection>
 
-        {/* Contact */}
-        <FormSection title="Representation Contact Info" description="Inquiry email and phone contact details.">
+        <FormSection title="Representation Contacts" description="Booking desk email and direct phone.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
                 Contact Email
               </label>
               <input
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.contactEmail}
+                onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
                 Contact Phone
               </label>
               <input
                 type="text"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.contactPhone}
+                onChange={(e) => setForm({ ...form, contactPhone: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
           </div>
         </FormSection>
 
-        {/* Social */}
-        <FormSection title="Social Media Profiles" description="URLs for social media platform links.">
+        <FormSection title="Social Profiles" description="External links for public channels.">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                Instagram URL
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+                Instagram
               </label>
               <input
                 type="text"
-                value={instagram}
-                onChange={(e) => setInstagram(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.instagramUrl}
+                onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                Facebook URL
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+                Facebook
               </label>
               <input
                 type="text"
-                value={facebook}
-                onChange={(e) => setFacebook(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.facebookUrl}
+                onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                YouTube Channel
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+                YouTube
               </label>
               <input
                 type="text"
-                value={youtube}
-                onChange={(e) => setYoutube(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.youtubeUrl}
+                onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
           </div>
         </FormSection>
 
-        {/* SEO */}
-        <FormSection title="Search Engine Optimization (SEO)" description="Default search metadata and page titles.">
+        <FormSection title="Search Metadata (SEO)" description="Default page title and search description.">
           <div>
-            <label className="block text-xs font-medium text-neutral-700 mb-1">
+            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
               Meta Title
             </label>
             <input
               type="text"
-              value={metaTitle}
-              onChange={(e) => setMetaTitle(e.target.value)}
-              className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+              value={form.metaTitle}
+              onChange={(e) => setForm({ ...form, metaTitle: e.target.value })}
+              className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-neutral-700 mb-1">
+            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
               Meta Description
             </label>
             <textarea
               rows={3}
-              value={metaDesc}
-              onChange={(e) => setMetaDesc(e.target.value)}
-              className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+              value={form.metaDescription}
+              onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
+              className="w-full p-3 bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
             />
           </div>
         </FormSection>
       </div>
+
+      <ConfirmDialog
+        isOpen={showResetConfirm}
+        onClose={() => setShowResetConfirm(false)}
+        onConfirm={() => {
+          resetStudioData();
+        }}
+        title="Restore Default Studio Data"
+        description="This resets all local CMS edits, added projects, and inquiry status changes back to the initial production defaults."
+        confirmText="Restore Defaults"
+        isDanger
+      />
     </AdminLayout>
   );
 }

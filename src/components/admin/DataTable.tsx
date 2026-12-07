@@ -24,31 +24,31 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   if (data.length === 0) {
     return (
-      <div className="bg-white border border-neutral-200 rounded-lg p-8 text-center text-sm text-neutral-500 font-sans">
-        <p className="font-semibold text-neutral-800">{emptyTitle}</p>
-        <p className="text-xs text-neutral-400 mt-1">{emptyDescription}</p>
+      <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-10 text-center text-sm text-[#665E54] font-sans">
+        <p className="font-serif text-xl text-[#1C1917]">{emptyTitle}</p>
+        <p className="text-xs text-[#665E54] mt-1">{emptyDescription}</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-white border border-neutral-200 rounded-lg overflow-hidden shadow-xs">
+    <div className="bg-[#ECE6DA] border border-[#1C1917]/12 overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm font-sans">
-          <thead className="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+          <thead className="bg-[#E4DDD0] border-b border-[#1C1917]/12 text-[10px] font-medium text-[#665E54] uppercase tracking-[0.22em]">
             <tr>
               {columns.map((col) => (
-                <th key={col.key} className={`px-5 py-3.5 ${col.className || ''}`}>
+                <th key={col.key} className={`px-4 sm:px-5 py-3.5 ${col.className || ''}`}>
                   {col.header}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-neutral-200 text-neutral-800">
+          <tbody className="divide-y divide-[#1C1917]/10 text-[#1C1917]">
             {data.map((item) => (
-              <tr key={keyExtractor(item)} className="hover:bg-neutral-50/60 transition-colors">
+              <tr key={keyExtractor(item)} className="hover:bg-[#F5F1E8]/60 transition-colors">
                 {columns.map((col) => (
-                  <td key={col.key} className={`px-5 py-4 ${col.className || ''}`}>
+                  <td key={col.key} className={`px-4 sm:px-5 py-4 align-middle ${col.className || ''}`}>
                     {col.render ? col.render(item) : (item as any)[col.key]}
                   </td>
                 ))}

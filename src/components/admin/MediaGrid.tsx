@@ -9,7 +9,7 @@ export interface MediaGridProps {
 
 export function MediaGrid({ assets, selectedId, onSelectAsset }: MediaGridProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
       {assets.map((asset) => (
         <MediaCard
           key={asset.id}

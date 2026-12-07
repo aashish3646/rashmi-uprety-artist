@@ -2,21 +2,26 @@ import { useState } from 'react';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { PageHeader } from '../../components/admin/PageHeader';
 import { FormSection } from '../../components/admin/FormSection';
-import { Save, UserCheck, Shield } from 'lucide-react';
+import { useAdminData } from '../../context/AdminDataContext';
+import { useAuth } from '../../context/AuthContext';
+import { Save, UserCheck, ShieldCheck, LogOut } from 'lucide-react';
 
 export function AccountPage() {
-  const [name, setName] = useState('Rashmi Uprety Administrator');
-  const [email, setEmail] = useState('admin@rashmiuprety.com');
+  const { accountProfile, saveAccountProfile } = useAdminData();
+  const { logout } = useAuth();
+  const [form, setForm] = useState(accountProfile);
 
   return (
     <AdminLayout>
       <PageHeader
-        title="Admin Account Profile"
-        subtitle="Manage administrator access credentials and security settings."
+        eyebrow="STUDIO ACCESS"
+        title="Administrator Profile"
+        subtitle="Manage studio profile details and active authentication session."
         actions={
           <button
-            onClick={() => alert('Account profile updated [Mock Save]')}
-            className="px-4 py-2 text-xs font-medium text-white bg-neutral-900 rounded-md hover:bg-neutral-800 flex items-center gap-2"
+            type="button"
+            onClick={() => saveAccountProfile(form)}
+            className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save Profile</span>
@@ -25,75 +30,78 @@ export function AccountPage() {
       />
 
       <div className="space-y-8 max-w-4xl">
-        <FormSection title="Administrator Profile" description="Your administrator account details.">
-          <div className="flex items-center gap-4 pb-4">
-            <div className="w-14 h-14 rounded-full bg-neutral-900 text-white flex items-center justify-center text-lg font-semibold">
+        <FormSection title="Studio Identity" description="Display details shown in the Studio CMS header.">
+          <div className="flex items-center gap-4 pb-2">
+            <div className="w-14 h-14 bg-[#1C1917] text-[#D69F83] flex items-center justify-center">
               <UserCheck className="w-6 h-6" />
             </div>
             <div>
-              <span className="font-semibold text-neutral-900 block">{name}</span>
-              <span className="text-xs text-neutral-400">Super Administrator</span>
+              <span className="font-serif text-xl text-[#1C1917] block">{form.name}</span>
+              <span className="text-[11px] tracking-[0.2em] uppercase text-[#665E54]">
+                {form.role}
+              </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
                 Display Name
               </label>
               <input
                 type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
                 Email Address
               </label>
               <input
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-2.5 bg-white border border-neutral-300 rounded-md text-sm text-neutral-900"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+                Role Title
+              </label>
+              <input
+                type="text"
+                value={form.role}
+                onChange={(e) => setForm({ ...form, role: e.target.value })}
+                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
               />
             </div>
           </div>
         </FormSection>
 
-        <FormSection title="Security & Password Placeholder" description="Authentication setup will be implemented in Phase 3 backend integration.">
-          <div className="flex items-start gap-3 p-4 bg-amber-50 border border-amber-200 rounded-md text-xs text-amber-800">
-            <Shield className="w-5 h-5 flex-shrink-0 text-amber-600 mt-0.5" />
-            <div className="space-y-1">
-              <span className="font-semibold block">Phase 2 Local UI Placeholder</span>
-              <p>
-                Password modification and multi-factor authentication controls are prepared in the interface layout. Real authentication connection will occur during Phase 3.
-              </p>
+        <FormSection title="Session Security" description="Active 8-hour SHA-256 authenticated studio session.">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-[#F5F1E8] border border-[#1C1917]/10">
+            <div className="flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+              <div className="space-y-0.5 text-xs">
+                <span className="font-medium text-[#1C1917] block">
+                  Authenticated Studio Session Active
+                </span>
+                <p className="text-[#665E54]">
+                  Passcode verification uses Web Crypto SHA-256 hashing with automatic 8-hour expiration.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-60 pointer-events-none">
-            <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                New Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                className="w-full p-2.5 bg-neutral-100 border border-neutral-300 rounded-md text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-neutral-700 mb-1">
-                Confirm Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••••••"
-                className="w-full p-2.5 bg-neutral-100 border border-neutral-300 rounded-md text-sm"
-              />
-            </div>
+            <button
+              type="button"
+              onClick={logout}
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-red-700 bg-[#FAF8F3] border border-red-700/25 hover:bg-red-700 hover:text-white transition-colors inline-flex items-center gap-2 shrink-0 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>End Session</span>
+            </button>
           </div>
         </FormSection>
       </div>

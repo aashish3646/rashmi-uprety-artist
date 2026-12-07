@@ -1,56 +1,153 @@
+import { Link } from 'react-router-dom';
+import { ExternalLink, Play, Image as ImageIcon, ArrowUpRight } from 'lucide-react';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import { ImageReveal } from '../components/ui/ImageReveal';
-import { THEATRE_IMAGE, THEATRE_IMAGE_SECONDARY } from '../data/contentData';
+import { Button } from '../components/ui/Button';
+import { useAdminData } from '../context/AdminDataContext';
+import { usePageMeta } from '../hooks/usePageMeta';
 
 export function TheatrePage() {
+  const { productions } = useAdminData();
+
+  usePageMeta({
+    title: 'Theatre Productions — Rashmi Uprety',
+    description:
+      'Live stage productions, solo workshops, and theatre festival performances by Rashmi Uprety.',
+  });
+
+  const published = productions
+    .filter((p) => p.status === 'Published')
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F3F0EA]">
+    <div className="min-h-screen bg-monograph-paper text-[#1C1917]">
       <Navbar />
-      <main className="pt-32 pb-24">
+      <main className="pt-24 sm:pt-32 md:pt-40 pb-16 sm:pb-24">
         <div className="container-custom">
-          <SectionLabel>STAGE PRODUCTIONS</SectionLabel>
-          <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#F3F0EA] uppercase font-light mt-2 mb-12">
-            THEATRE
-          </h1>
-
-          <div className="space-y-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7">
-                <ImageReveal
-                  src={THEATRE_IMAGE.src}
-                  alt={THEATRE_IMAGE.alt}
-                  aspectRatio="16/10"
-                  className="border border-[#F3F0EA]/10 shadow-2xl"
-                />
-              </div>
-              <div className="lg:col-span-5 space-y-4">
-                <span className="font-sans text-xs text-[#B89A64] tracking-[0.25em] uppercase">STAGE PERFORMANCE 01</span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#F3F0EA]">DRAMATIC STAGE WORK</h2>
-                <p className="font-sans text-sm text-[#A7A39B] leading-relaxed">
-                  Real theatre production performance photographs capturing live stage presence. [Temporary information placeholder for specific play titles, directors, and theatre venues].
-                </p>
-              </div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-12 border-b border-[#1C1917]/12">
+            <div>
+              <SectionLabel index="04">STAGE REPERTORY &amp; WORKSHOP</SectionLabel>
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#1C1917] uppercase font-light mt-2 sm:mt-3 tracking-tight">
+                LIVE <span className="italic text-[#9E472A]">THEATRE</span>
+              </h1>
             </div>
+            <p className="font-sans text-[11px] sm:text-xs text-[#665E54] tracking-[0.18em] sm:tracking-[0.2em] uppercase max-w-xs md:text-right">
+              {published.length} Stage Productions &amp; Festival Performances
+            </p>
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
-                <span className="font-sans text-xs text-[#B89A64] tracking-[0.25em] uppercase">STAGE PERFORMANCE 02</span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#F3F0EA]">CHARACTER STUDY</h2>
-                <p className="font-sans text-sm text-[#A7A39B] leading-relaxed">
-                  Stage drama representation focusing on ensemble and solo theatrical execution.
-                </p>
-              </div>
-              <div className="lg:col-span-7 order-1 lg:order-2">
-                <ImageReveal
-                  src={THEATRE_IMAGE_SECONDARY.src}
-                  alt={THEATRE_IMAGE_SECONDARY.alt}
-                  aspectRatio="16/10"
-                  className="border border-[#F3F0EA]/10 shadow-2xl"
-                />
-              </div>
+          <div className="divide-y divide-[#1C1917]/10">
+            {published.map((prod, idx) => {
+              const isEven = idx % 2 === 0;
+              return (
+                <article
+                  key={prod.id}
+                  className="py-10 sm:py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center"
+                >
+                  <div className={`lg:col-span-5 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <Link to={`/work/${prod.slug}`} className="block group">
+                      {prod.featuredImage ? (
+                        <ImageReveal
+                          src={prod.featuredImage}
+                          alt={prod.production}
+                          aspectRatio="16/10"
+                          framed
+                          caption={`${prod.company || prod.category}${prod.year ? ` · ${prod.year}` : ''}`}
+                          className="shadow-[0_20px_50px_rgba(28,25,23,0.08)]"
+                        />
+                      ) : (
+                        <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-6 sm:p-10 aspect-[16/10] flex flex-col justify-between group-hover:border-[#9E472A]/60 transition-colors">
+                          <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#665E54]">
+                            <span>{prod.category}</span>
+                            <ImageIcon className="w-4 h-4 text-[#9E472A]" />
+                          </div>
+                          <span className="font-serif text-2xl sm:text-3xl text-[#1C1917]">
+                            {prod.production}
+                          </span>
+                        </div>
+                      )}
+                    </Link>
+                  </div>
+
+                  <div className={`lg:col-span-7 space-y-4 sm:space-y-6 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                      <span className="font-sans text-xs text-[#9E472A] tracking-[0.28em] font-semibold">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="h-[1px] w-7 sm:w-8 bg-[#1C1917]/20" aria-hidden="true" />
+                      <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#665E54]">
+                        {prod.category}
+                      </span>
+                    </div>
+
+                    <div>
+                      <Link to={`/work/${prod.slug}`} className="group inline-block">
+                        <h2 className="font-serif text-3xl sm:text-5xl text-[#1C1917] group-hover:text-[#9E472A] transition-colors font-light leading-tight">
+                          {prod.production}
+                        </h2>
+                      </Link>
+                      {prod.subtitle && (
+                        <p className="font-sans text-xs tracking-[0.14em] uppercase text-[#9E472A] mt-2">
+                          {prod.subtitle}
+                        </p>
+                      )}
+                    </div>
+
+                    <p className="font-sans text-sm sm:text-base text-[#665E54] leading-relaxed max-w-2xl whitespace-pre-line">
+                      {prod.description}
+                    </p>
+
+                    <div className="pt-2 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={`/work/${prod.slug}`}
+                        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] transition-colors font-sans text-[11px] tracking-[0.18em] uppercase font-medium"
+                      >
+                        <span>DETAILS &amp; CREDITS</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </Link>
+
+                      {prod.pressLinks?.map((link) => (
+                        <a
+                          key={link.id || link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#ECE6DA] border border-[#1C1917]/12 text-[11px] tracking-[0.14em] uppercase text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors"
+                        >
+                          {link.type === 'video' ? (
+                            <Play className="w-3 h-3 text-[#9E472A]" />
+                          ) : (
+                            <ExternalLink className="w-3 h-3 text-[#9E472A]" />
+                          )}
+                          <span>{link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-6 sm:mt-8 bg-[#ECE6DA] p-6 sm:p-12 border border-[#1C1917]/12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-5 sm:gap-6">
+            <div className="space-y-2">
+              <span className="font-sans text-[10px] tracking-[0.24em] uppercase text-[#9E472A]">
+                STAGE &amp; FILM COLLABORATIONS
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1917]">
+                Looking to cast or collaborate on an upcoming production?
+              </h3>
             </div>
+            <Button
+              to="/contact"
+              variant="primary"
+              className="w-full sm:w-auto shrink-0"
+              ariaLabel="Inquire for theatre or film productions"
+            >
+              INQUIRE NOW →
+            </Button>
           </div>
         </div>
       </main>

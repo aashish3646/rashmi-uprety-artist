@@ -48,6 +48,47 @@ export interface AdminPageSummary {
   sectionsCount: number;
 }
 
+export interface PressLinkItem {
+  id: string;
+  label: string;
+  publication?: string;
+  url: string;
+  type: 'news' | 'video' | 'interview' | 'festival';
+  productionId?: string;
+}
+
+export type ProductionCategory =
+  | 'Theatre Productions'
+  | 'Solo Performances'
+  | 'Comedy / Satire'
+  | 'Folk Theatre'
+  | 'Other Performances';
+
+export interface AdminTheatreProduction {
+  id: string;
+  slug: string;
+  production: string;
+  subtitle?: string;
+  category: ProductionCategory;
+  character: string;
+  director: string;
+  writer?: string;
+  adaptation?: string;
+  company: string;
+  venue: string;
+  year: string;
+  featuredImage?: string;
+  galleryImages: string[];
+  videoUrl?: string;
+  pressLinks: PressLinkItem[];
+  description: string;
+  featured: boolean;
+  sortOrder: number;
+  status: ContentStatus;
+  lastUpdated: string;
+  isMockData: boolean;
+}
+
 export interface AdminProject {
   id: string;
   title: string;
@@ -63,21 +104,24 @@ export interface AdminProject {
   isMockData: boolean;
 }
 
-export interface AdminTheatreProduction {
+export type VideoPlatform = 'youtube' | 'youtube-shorts' | 'tiktok';
+
+export interface AdminVideoItem {
   id: string;
-  production: string;
-  character: string;
-  director: string;
-  company: string;
-  venue: string;
-  year: string;
-  featuredImage: string;
-  galleryImages: string[];
-  videoUrl?: string;
+  title: string;
   description: string;
+  platform: VideoPlatform;
+  originalUrl: string;
+  embedUrl: string;
+  videoId: string;
+  thumbnail?: string;
+  aspectRatio: '16:9' | '9:16';
+  relatedProductionId?: string;
+  category: string;
+  featured: boolean;
   status: ContentStatus;
-  lastUpdated: string;
-  isMockData: boolean;
+  sortOrder: number;
+  createdAt: string;
 }
 
 export interface AdminMediaAsset extends ImageMetadata {
@@ -108,4 +152,39 @@ export interface AdminSiteSettings {
   metaTitle: string;
   metaDescription: string;
   ogImage: string;
+}
+
+export interface ArtistProfileData {
+  name: string;
+  profession: string;
+  greeting: string;
+  introParagraphs: string[];
+  fullBiography: string;
+  theatreJourney: string;
+  interests: string;
+  height: string;
+  weight: string;
+  complexion: string;
+  location: string;
+  contact: string;
+  email: string;
+  profileImage: string;
+}
+
+export interface CollectionPhoto {
+  id: string;
+  src: string;
+  caption: string;
+  orientation: 'portrait' | 'landscape' | 'square';
+  addedAt: string;
+}
+
+export interface GalleryCollection {
+  id: string;
+  topic: string;
+  tag: string;
+  description: string;
+  year: string;
+  status: ContentStatus;
+  photos: CollectionPhoto[];
 }

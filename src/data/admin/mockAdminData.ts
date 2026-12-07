@@ -5,103 +5,49 @@ import {
   AdminMediaAsset,
   AdminInquiry,
   AdminSiteSettings,
+  GalleryCollection,
 } from '../../types/admin';
-import { IMAGE_REGISTRY } from '../contentData';
+import {
+  IMAGE_REGISTRY,
+  INITIAL_PRODUCTIONS,
+  DEFAULT_ARTIST_PROFILE,
+} from '../contentData';
 
 export const MOCK_ADMIN_STATS = {
-  publishedWorks: 6,
+  publishedWorks: INITIAL_PRODUCTIONS.length,
   mediaAssets: Object.keys(IMAGE_REGISTRY).length,
-  drafts: 2,
-  inquiries: 5,
+  drafts: 0,
+  inquiries: 3,
 };
 
 export const MOCK_PAGES: AdminPageSummary[] = [
-  { id: 'p1', title: 'Home', path: '/', status: 'Published', lastUpdated: '2026-09-20', sectionsCount: 6 },
-  { id: 'p2', title: 'About', path: '/about', status: 'Published', lastUpdated: '2026-09-18', sectionsCount: 3 },
-  { id: 'p3', title: 'Work', path: '/work', status: 'Published', lastUpdated: '2026-09-19', sectionsCount: 2 },
-  { id: 'p4', title: 'Theatre', path: '/theatre', status: 'Published', lastUpdated: '2026-09-15', sectionsCount: 3 },
-  { id: 'p5', title: 'Showreel', path: '/showreel', status: 'Draft', lastUpdated: '2026-09-10', sectionsCount: 2 },
-  { id: 'p6', title: 'Gallery', path: '/gallery', status: 'Published', lastUpdated: '2026-09-12', sectionsCount: 1 },
-  { id: 'p7', title: 'Contact', path: '/contact', status: 'Published', lastUpdated: '2026-09-01', sectionsCount: 2 },
+  { id: 'p1', title: 'Home', path: '/', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 5 },
+  { id: 'p2', title: 'About', path: '/about', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 4 },
+  { id: 'p3', title: 'Work', path: '/work', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 7 },
+  { id: 'p4', title: 'Gallery', path: '/gallery', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 2 },
+  { id: 'p5', title: 'Showreel', path: '/showreel', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 2 },
+  { id: 'p6', title: 'Contact', path: '/contact', status: 'Published', lastUpdated: '2026-12-07', sectionsCount: 2 },
 ];
 
 export const MOCK_PROJECTS: AdminProject[] = [
   {
-    id: 'proj-01',
-    title: 'The Unspoken Solitude',
+    id: 'proj-saras',
+    title: 'Saras',
     category: 'Film',
-    role: 'Lead Role',
-    year: '2024',
-    description: 'A feature film exploring human connections and emotional isolation. [Demo Data]',
-    featuredImage: IMAGE_REGISTRY['film-pmb4429'].src,
-    galleryImages: [IMAGE_REGISTRY['film-pmb4429'].src, IMAGE_REGISTRY['portrait-editorial'].src],
-    externalLink: 'https://example.com/project-1',
+    role: 'Principal Cast',
+    year: '2022',
+    description:
+      'Independent narrative shoot filmed on location with director Dugan Bridges and DoP Nicolas Wilbert.',
+    featuredImage: IMAGE_REGISTRY['gallery-dsc7111'].src,
+    galleryImages: [IMAGE_REGISTRY['gallery-dsc7111'].src, IMAGE_REGISTRY['gallery-dsc7418'].src],
     status: 'Published',
-    lastUpdated: '2026-09-20',
-    isMockData: true,
-  },
-  {
-    id: 'proj-02',
-    title: 'Echoes in the Shadows',
-    category: 'Drama',
-    role: 'Protagonist',
-    year: '2023',
-    description: 'Independent cinematic drama performance. [Demo Data]',
-    featuredImage: IMAGE_REGISTRY['film-pmb3283'].src,
-    galleryImages: [IMAGE_REGISTRY['film-pmb3283'].src, IMAGE_REGISTRY['gallery-dsc7111'].src],
-    status: 'Published',
-    lastUpdated: '2026-09-19',
-    isMockData: true,
-  },
-  {
-    id: 'proj-03',
-    title: 'Whispers of the Wind',
-    category: 'Short Film',
-    role: 'Lead Character',
-    year: '2023',
-    description: 'Poetic short film focusing on character expression and monologue. [Demo Data]',
-    featuredImage: IMAGE_REGISTRY['film-pmb3284'].src,
-    galleryImages: [IMAGE_REGISTRY['film-pmb3284'].src],
-    status: 'Draft',
-    lastUpdated: '2026-09-15',
-    isMockData: true,
+    lastUpdated: '2026-12-07',
+    isMockData: false,
   },
 ];
 
-export const MOCK_THEATRE_PRODUCTIONS: AdminTheatreProduction[] = [
-  {
-    id: 'th-01',
-    production: 'The Cherry Orchard (Adaptation)',
-    character: 'Varya',
-    director: 'Independent Stage Director [Demo]',
-    company: 'City Theatre Ensemble [Demo]',
-    venue: 'National Theatre Stage [Demo]',
-    year: '2024',
-    featuredImage: IMAGE_REGISTRY['theatre-stage-1'].src,
-    galleryImages: [IMAGE_REGISTRY['theatre-stage-1'].src, IMAGE_REGISTRY['theatre-stage-2'].src],
-    description: 'A dramatic adaptation focusing on classical stage presence and character transformation. [Demo Data]',
-    status: 'Published',
-    lastUpdated: '2026-09-20',
-    isMockData: true,
-  },
-  {
-    id: 'th-02',
-    production: 'Silence in the Rain',
-    character: 'Maya',
-    director: 'Creative Stage Ensemble [Demo]',
-    company: 'Contemporary Drama Lab [Demo]',
-    venue: 'Black Box Theatre [Demo]',
-    year: '2023',
-    featuredImage: IMAGE_REGISTRY['theatre-stage-2'].src,
-    galleryImages: [IMAGE_REGISTRY['theatre-stage-2'].src],
-    description: 'Experimental contemporary play exploring movement and spoken dialogue. [Demo Data]',
-    status: 'Published',
-    lastUpdated: '2026-09-12',
-    isMockData: true,
-  },
-];
+export const MOCK_THEATRE_PRODUCTIONS: AdminTheatreProduction[] = INITIAL_PRODUCTIONS;
 
-// Map all registry items into AdminMediaAssets with Usage metadata
 export const MOCK_MEDIA_ASSETS: AdminMediaAsset[] = Object.values(IMAGE_REGISTRY).map((img) => ({
   id: img.imageId,
   filename: img.filename,
@@ -110,7 +56,7 @@ export const MOCK_MEDIA_ASSETS: AdminMediaAsset[] = Object.values(IMAGE_REGISTRY
   dimensions: img.dimensions,
   size: img.size,
   altText: img.alt,
-  category: img.category as any,
+  category: img.category,
   usage: img.usage,
   featured: img.featured,
   project: img.project,
@@ -119,69 +65,179 @@ export const MOCK_MEDIA_ASSETS: AdminMediaAsset[] = Object.values(IMAGE_REGISTRY
   isFeatured: img.featured,
   imageId: img.imageId,
   alt: img.alt,
-  createdAt: '2026-09-01',
+  createdAt: '2026-12-07',
 }));
 
 export const MOCK_INQUIRIES: AdminInquiry[] = [
   {
     id: 'inq-101',
     name: 'Aarav Sharma',
-    email: 'aarav.sharma@example.com',
-    subject: 'Feature Film Casting Inquiry',
-    message: 'We are currently casting for an upcoming indie feature film and would love to send the script to Rashmi\'s team.',
-    date: '2026-09-20 14:32',
+    email: 'aarav.sharma@kathmandustudios.com',
+    subject: 'Feature Film / Screen',
+    message:
+      'We are casting for an upcoming independent feature film shooting in spring and would love to send the script directly.',
+    date: '2026-12-02 14:32',
     status: 'New',
-    isMockData: true,
+    isMockData: false,
   },
   {
     id: 'inq-102',
     name: 'Siddharth Thapa',
     email: 'siddharth@theatrefest.org',
-    subject: 'Stage Festival Keynote Performance',
-    message: 'Inviting Rashmi Uprety for a lead role in the opening stage production of the National Drama Festival.',
-    date: '2026-09-19 11:15',
+    subject: 'Theatre / Stage Production',
+    message:
+      'Inviting Rashmi Uprety for a principal stage role following her acclaimed performance in Jayamaya.',
+    date: '2026-11-30 11:15',
     status: 'New',
-    isMockData: true,
-  },
-  {
-    id: 'inq-103',
-    name: 'Pooja Karki',
-    email: 'pooja@productionhouse.com',
-    subject: 'Commercial Brand Collaboration',
-    message: 'Inquiry regarding commercial brand campaign shoots scheduled for Q4.',
-    date: '2026-09-17 09:40',
-    status: 'Read',
-    isMockData: true,
-  },
-  {
-    id: 'inq-104',
-    name: 'Rohan Shrestha',
-    email: 'rohan.media@example.com',
-    subject: 'Editorial Interview Request',
-    message: 'Requesting an interview and cover shoot for the upcoming arts journal edition.',
-    date: '2026-09-12 16:20',
-    status: 'Archived',
-    isMockData: true,
+    isMockData: false,
   },
 ];
 
 export const MOCK_SITE_SETTINGS: AdminSiteSettings = {
-  siteName: 'Rashmi Uprety — Official Artist Website',
-  tagline: 'Actress & Theatre Artist',
-  contactEmail: 'contact@rashmiuprety.com [Demo]',
-  contactPhone: '+977 9800000000 [Demo]',
-  instagramUrl: 'https://instagram.com/demo_rashmiuprety',
-  facebookUrl: 'https://facebook.com/demo_rashmiuprety',
-  youtubeUrl: 'https://youtube.com/demo_rashmiuprety',
-  tiktokUrl: 'https://tiktok.com/@demo_rashmiuprety',
-  metaTitle: 'Rashmi Uprety — Actress & Theatre Artist Portfolio',
-  metaDescription: 'Official portfolio website of Rashmi Uprety featuring film work, theatre productions, showreel, and portraits.',
+  siteName: 'Rashmi Uprety — Actor & Theatre Artist',
+  tagline: 'Actor / Theatre Artist · Nepal',
+  contactEmail: DEFAULT_ARTIST_PROFILE.email,
+  contactPhone: DEFAULT_ARTIST_PROFILE.contact,
+  instagramUrl: 'https://instagram.com/rashmiuprety',
+  facebookUrl: 'https://facebook.com/rashmiuprety',
+  youtubeUrl: 'https://youtu.be/IzliWJkELqU',
+  tiktokUrl: 'https://tiktok.com/@rashmiuprety',
+  metaTitle: 'Rashmi Uprety — Actor & Theatre Artist',
+  metaDescription:
+    'Official portfolio of Rashmi Uprety — Contemporary Nepali Actor & Theatre Artist featuring stage productions, gallery, and video showcase.',
   ogImage: IMAGE_REGISTRY['main-photo'].src,
 };
 
 export const MOCK_RECENT_ACTIVITY = [
-  { id: 'act-1', text: 'Assigned unique image assets across Hero, About, Work & Contact sections', time: '10 mins ago', user: 'Admin' },
-  { id: 'act-2', text: 'Updated Home Page Hero configuration', time: '1 hour ago', user: 'Admin' },
-  { id: 'act-3', text: 'Added new Theatre production "The Cherry Orchard"', time: '2 hours ago', user: 'Admin' },
-  { id: 'act-4', text: 'Received new Inquiry from Aarav Sharma', time: '6 hours ago', user: 'System' },
+  {
+    id: 'act-1',
+    text: 'Verified and matched production photographs for Yellow Comedy, Long Time No See, Jayamaya, and Aayojana Number 160',
+    time: 'Today',
+    user: 'Studio CMS',
+  },
+  {
+    id: 'act-2',
+    text: 'Added Malami festival production entry and 7-production archive',
+    time: 'Today',
+    user: 'Studio CMS',
+  },
+  {
+    id: 'act-3',
+    text: 'Configured YouTube & TikTok embedded video player in Showreel',
+    time: 'Today',
+    user: 'Studio CMS',
+  },
+];
+
+export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
+  {
+    id: 'col-stage-verified',
+    topic: 'Kadam Theatre Stage Productions',
+    tag: 'Stage Productions',
+    description:
+      'Verified production photographs and official posters from Jayamaya, Long Time No See, Yellow Comedy, and Aayojana Number 160.',
+    year: '2080–2082 B.S.',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-jayamaya',
+        src: IMAGE_REGISTRY['prod-jayamaya'].src,
+        caption: 'Jayamaya Aafu Matra Likhapani Aaipugi — Script rehearsal (black T-shirt)',
+        orientation: 'landscape',
+        addedAt: '2026-12-07',
+      },
+      {
+        id: 'cp-longtime',
+        src: IMAGE_REGISTRY['prod-long-time-stage'].src,
+        caption: 'Long Time No See — Stage performance (orange dress)',
+        orientation: 'landscape',
+        addedAt: '2026-12-07',
+      },
+      {
+        id: 'cp-yellow',
+        src: IMAGE_REGISTRY['prod-yellow-comedy-stage'].src,
+        caption: 'Yellow Comedy (Pitt Hasya) — Solo performance workshop (grey T-shirt)',
+        orientation: 'landscape',
+        addedAt: '2026-12-07',
+      },
+      {
+        id: 'cp-aayojana',
+        src: IMAGE_REGISTRY['prod-aayojana-160'].src,
+        caption: 'Aayojana Number 160: Under Construction — Road ensemble still',
+        orientation: 'landscape',
+        addedAt: '2026-12-07',
+      },
+    ],
+  },
+  {
+    id: 'col-street-folk',
+    topic: 'Street & Outdoor Theatre Moments',
+    tag: 'Outdoor Theatre',
+    description:
+      'Energetic outdoor street theatre and folk-inspired ensemble performances.',
+    year: '2025',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-street-1',
+        src: IMAGE_REGISTRY['street-ensemble-white'].src,
+        caption: 'Street theatre ensemble performance in white T-shirts',
+        orientation: 'landscape',
+        addedAt: '2026-12-07',
+      },
+      {
+        id: 'cp-street-2',
+        src: IMAGE_REGISTRY['street-yellow-kurta-1'].src,
+        caption: 'Outdoor street performance in yellow kurta',
+        orientation: 'portrait',
+        addedAt: '2026-12-07',
+      },
+      {
+        id: 'cp-street-3',
+        src: IMAGE_REGISTRY['street-red-kurta-2'].src,
+        caption: 'Outdoor folk movement in crimson kurta',
+        orientation: 'portrait',
+        addedAt: '2026-12-07',
+      },
+    ],
+  },
+  {
+    id: 'col-solo-portraits',
+    topic: 'Solo Portraits & Studio Studies',
+    tag: 'Portraits',
+    description:
+      'Studio and natural-light solo portraits showcasing range from grounded naturalism to editorial poise.',
+    year: '2025–2026',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-6',
+        src: IMAGE_REGISTRY['main-photo'].src,
+        caption: 'Principal solo portrait',
+        orientation: 'portrait',
+        addedAt: '2026-12-03',
+      },
+      {
+        id: 'cp-7',
+        src: IMAGE_REGISTRY['portrait-editorial'].src,
+        caption: 'Studio portrait against warm walnut paneling',
+        orientation: 'portrait',
+        addedAt: '2026-12-03',
+      },
+      {
+        id: 'cp-8',
+        src: IMAGE_REGISTRY['film-pmb3283'].src,
+        caption: 'Afternoon natural light solo frame',
+        orientation: 'portrait',
+        addedAt: '2026-12-03',
+      },
+      {
+        id: 'cp-9',
+        src: IMAGE_REGISTRY['gallery-j9a8103'].src,
+        caption: 'Evening chandelier solo portrait',
+        orientation: 'portrait',
+        addedAt: '2026-12-03',
+      },
+    ],
+  },
 ];

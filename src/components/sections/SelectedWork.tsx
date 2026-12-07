@@ -1,71 +1,141 @@
+import { ExternalLink, Play } from 'lucide-react';
 import { SectionLabel } from '../ui/SectionLabel';
 import { ImageReveal } from '../ui/ImageReveal';
 import { Button } from '../ui/Button';
-import { TEMPORARY_WORK_PROJECTS } from '../../data/contentData';
+import { WORK_PROJECTS, WorkProject } from '../../data/contentData';
 
-export function SelectedWork() {
+export interface SelectedWorkProps {
+  projects?: WorkProject[];
+  showHeader?: boolean;
+  showBottomCta?: boolean;
+}
+
+export function SelectedWork({
+  projects = WORK_PROJECTS,
+  showHeader = true,
+  showBottomCta = true,
+}: SelectedWorkProps) {
   return (
-    <section className="py-24 md:py-36 bg-[#080808] border-t border-[#F3F0EA]/5">
+    <section className="py-14 sm:py-22 md:py-32 bg-[#F5F1E8] border-t border-[#1C1917]/10">
       <div className="container-custom">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-16 border-b border-[#F3F0EA]/10">
-          <div>
-            <SectionLabel>PORTFOLIO</SectionLabel>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#F3F0EA] mt-2 uppercase font-light">
-              SELECTED WORK
-            </h2>
+        {showHeader && (
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-12 border-b border-[#1C1917]/12">
+            <div>
+              <SectionLabel index="02">STAGE &amp; SCREEN</SectionLabel>
+              <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1C1917] mt-2 sm:mt-3 uppercase font-light tracking-tight">
+                SELECTED <span className="italic text-[#9E472A]">WORK</span>
+              </h2>
+            </div>
+            <p className="font-sans text-[11px] sm:text-xs text-[#665E54] tracking-[0.18em] sm:tracking-[0.2em] uppercase max-w-xs md:text-right">
+              Lead theatrical roles, solo work, and independent cinema
+            </p>
           </div>
-          <p className="font-sans text-xs text-[#A7A39B] tracking-widest uppercase">
-            [Temporary Project Showcase]
-          </p>
-        </div>
+        )}
 
-        {/* Project Rows */}
-        <div className="space-y-24 pt-16">
-          {TEMPORARY_WORK_PROJECTS.map((project, idx) => {
+        <div className="divide-y divide-[#1C1917]/10">
+          {projects.map((project, idx) => {
             const isEven = idx % 2 === 0;
+            const isLandscape = project.orientation === 'landscape';
 
             return (
-              <div
+              <article
                 key={project.id}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+                className="py-10 sm:py-16 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-14 items-center"
               >
-                {/* Image */}
-                <div className={`lg:col-span-8 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
+                <div
+                  className={`${
+                    isLandscape ? 'lg:col-span-7' : 'lg:col-span-5 lg:col-start-1'
+                  } ${isEven ? 'lg:order-1' : 'lg:order-2'}`}
+                >
                   <ImageReveal
                     src={project.image}
                     alt={project.alt}
-                    aspectRatio="16/10"
-                    className="border border-[#F3F0EA]/10 shadow-lg"
+                    aspectRatio={isLandscape ? '16/10' : '4/5'}
+                    objectPosition={project.objectPosition}
+                    framed
+                    caption={`${project.medium} · ${project.year}`}
+                    className={`shadow-[0_18px_45px_rgba(28,25,23,0.08)] ${
+                      !isLandscape ? 'max-w-sm sm:max-w-md mx-auto lg:mx-0' : ''
+                    }`}
                   />
                 </div>
 
-                {/* Details */}
-                <div className={`lg:col-span-4 space-y-4 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                  <span className="font-sans text-xs text-[#B89A64] tracking-[0.3em] font-semibold block">
-                    {project.number}
-                  </span>
-                  <h3 className="font-serif text-3xl sm:text-4xl text-[#F3F0EA] uppercase font-light">
+                <div
+                  className={`${isLandscape ? 'lg:col-span-5' : 'lg:col-span-7'} space-y-4 sm:space-y-6 ${
+                    isEven ? 'lg:order-2' : 'lg:order-1'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 sm:gap-4">
+                    <span className="font-sans text-xs text-[#9E472A] tracking-[0.28em] font-semibold">
+                      {project.number}
+                    </span>
+                    <span className="h-[1px] w-7 sm:w-8 bg-[#1C1917]/20" aria-hidden="true" />
+                    <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#665E54]">
+                      {project.category}
+                    </span>
+                  </div>
+
+                  <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1917] font-light tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="font-sans text-xs sm:text-sm text-[#A7A39B] tracking-wider uppercase">
-                    {project.role}
+
+                  <p className="font-sans text-sm sm:text-base text-[#665E54] leading-relaxed max-w-xl">
+                    {project.synopsis}
                   </p>
-                  <p className="font-sans text-xs text-[#A7A39B]/70 tracking-widest">
-                    RELEASE / RELEASE YEAR: {project.year}
-                  </p>
+
+                  <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#1C1917]/10 font-sans">
+                    <div>
+                      <dt className="text-[10px] tracking-[0.22em] uppercase text-[#665E54]">ROLE</dt>
+                      <dd className="text-xs font-medium text-[#1C1917] mt-1">{project.role}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[10px] tracking-[0.22em] uppercase text-[#665E54]">CREDITS</dt>
+                      <dd className="text-xs font-medium text-[#1C1917] mt-1">{project.director}</dd>
+                    </div>
+                    <div className="col-span-2 sm:col-span-1">
+                      <dt className="text-[10px] tracking-[0.22em] uppercase text-[#665E54]">YEAR</dt>
+                      <dd className="text-xs font-medium text-[#1C1917] mt-1">{project.year}</dd>
+                    </div>
+                  </dl>
+
+                  {project.links && project.links.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#ECE6DA] border border-[#1C1917]/12 text-[10px] tracking-[0.16em] uppercase text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors"
+                        >
+                          {link.type === 'video' ? (
+                            <Play className="w-3 h-3 text-[#9E472A]" />
+                          ) : (
+                            <ExternalLink className="w-3 h-3 text-[#9E472A]" />
+                          )}
+                          <span>{link.label}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        {/* Bottom Link */}
-        <div className="pt-20 text-center">
-          <Button to="/work" variant="outline" ariaLabel="View all work projects">
-            VIEW ALL WORK →
-          </Button>
-        </div>
+        {showBottomCta && (
+          <div className="pt-6 sm:pt-8 text-center">
+            <Button
+              to="/work"
+              variant="outline"
+              className="w-full sm:w-auto"
+              ariaLabel="View complete archive"
+            >
+              VIEW COMPLETE ARCHIVE →
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );
