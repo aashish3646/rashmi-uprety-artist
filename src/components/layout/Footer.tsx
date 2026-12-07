@@ -97,6 +97,12 @@ export function Footer() {
           <div>© {new Date().getFullYear()} {artistProfile.name.toUpperCase()} · ALL RIGHTS RESERVED</div>
           <div className="flex items-center gap-6">
             <span>{artistProfile.location}</span>
+            <Link
+              to="/admin"
+              className="text-[#665E54] hover:text-[#9E472A] transition-colors"
+            >
+              Studio CMS
+            </Link>
             <button
               type="button"
               onClick={scrollToTop}
