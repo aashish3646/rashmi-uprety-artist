@@ -71,7 +71,7 @@ export function TheatrePreview() {
               </div>
 
               <div className="space-y-4 pt-4 border-t border-[#1C1917]/10">
-                <dl className="grid grid-cols-2 gap-3 font-sans text-xs">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs">
                   {prod.character && (
                     <div>
                       <dt className="text-[9px] tracking-[0.2em] uppercase text-[#665E54]">ROLE</dt>

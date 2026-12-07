@@ -19,6 +19,15 @@
     />
   </head>
   <body class="bg-[#F5F1E8] text-[#1C1917] antialiased selection:bg-[#9E472A]/20 selection:text-[#1C1917]">
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem('spa_redirect_path');
+        if (redirect && redirect !== '/') {
+          sessionStorage.removeItem('spa_redirect_path');
+          window.history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

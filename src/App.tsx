@@ -303,6 +303,9 @@ export function App() {
                   </ProtectedRoute>
                 }
               />
+
+              {/* Fallback Route */}
+              <Route path="*" element={<HomePage />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

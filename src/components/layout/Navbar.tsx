@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Home, Film, Drama, Images, Mail } from 'lucide-react';
+import { Home, Briefcase, Images, Video, Mail } from 'lucide-react';
 import { MenuOverlay } from '../navigation/MenuOverlay';
 import { NAV_LINKS } from '../../data/contentData';
 
 const MOBILE_DOCK_ITEMS = [
   { label: 'Home', path: '/', icon: Home },
-  { label: 'Work', path: '/work', icon: Film },
-  { label: 'Theatre', path: '/theatre', icon: Drama },
+  { label: 'Work', path: '/work', icon: Briefcase },
   { label: 'Gallery', path: '/gallery', icon: Images },
-  { label: 'Inquire', path: '/contact', icon: Mail },
+  { label: 'Videos', path: '/showreel', icon: Video },
+  { label: 'Contact', path: '/contact', icon: Mail },
 ];
 
 export function Navbar() {
@@ -54,13 +54,13 @@ export function Navbar() {
           {/* Brand identity */}
           <Link
             to="/"
-            className="group flex flex-col focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]"
+            className="group flex flex-col min-w-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]"
           >
-            <span className="font-serif text-lg sm:text-xl md:text-2xl tracking-[0.12em] text-[#1C1917] group-hover:text-[#9E472A] transition-colors">
+            <span className="font-serif text-lg sm:text-xl md:text-2xl tracking-[0.12em] text-[#1C1917] group-hover:text-[#9E472A] transition-colors truncate">
               RASHMI UPRETY
             </span>
-            <span className="font-sans text-[8px] sm:text-[10px] tracking-[0.26em] text-[#665E54] uppercase">
-              ACTRESS · THEATRE ARTIST
+            <span className="font-sans text-[8px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] text-[#665E54] uppercase truncate">
+              ACTOR · THEATRE ARTIST
             </span>
           </Link>
 

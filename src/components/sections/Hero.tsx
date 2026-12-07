@@ -32,11 +32,11 @@ export function Hero() {
   const mailHref = `mailto:${artistProfile.email}`;
 
   return (
-    <section className="relative min-h-[100svh] lg:min-h-screen pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 flex items-center overflow-hidden bg-monograph-paper">
+    <section className="relative lg:min-h-screen pt-20 sm:pt-28 lg:pt-32 pb-12 sm:pb-16 lg:pb-20 flex items-center overflow-hidden bg-monograph-paper">
       <div className="container-custom relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-center">
           {/* Left Column: Namaste Greeting + Exact Intro + Casting Specs */}
-          <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-center space-y-5 sm:space-y-6">
+          <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-center space-y-4 sm:space-y-6">
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -44,7 +44,7 @@ export function Hero() {
               className="flex items-center gap-3"
             >
               <span className="w-7 h-[1px] bg-[#9E472A]" aria-hidden="true" />
-              <span className="font-sans text-[11px] tracking-[0.26em] uppercase text-[#9E472A] font-medium">
+              <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#9E472A] font-medium">
                 {homeConfig.heroSubtitle}
               </span>
             </motion.div>
@@ -55,7 +55,7 @@ export function Hero() {
               transition={{ duration: 0.85, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-2"
             >
-              <h1 className="font-serif text-[2.85rem] sm:text-6xl xl:text-[5rem] tracking-[-0.02em] leading-[0.92] text-[#1C1917] uppercase font-light">
+              <h1 className="font-serif text-[2.4rem] sm:text-6xl xl:text-[5rem] tracking-[-0.02em] leading-[0.94] text-[#1C1917] uppercase font-light">
                 RASHMI <span className="italic text-[#9E472A]">UPRETY</span>
               </h1>
             </motion.div>
@@ -64,7 +64,7 @@ export function Hero() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-3 max-w-xl font-sans text-xs sm:text-sm text-[#1C1917]/85 leading-relaxed"
+              className="space-y-2.5 sm:space-y-3 max-w-xl font-sans text-[13px] sm:text-sm text-[#1C1917]/85 leading-relaxed"
             >
               {artistProfile.introParagraphs.map((para, idx) => (
                 <p key={idx} className={idx === 0 ? 'text-sm sm:text-base text-[#1C1917] font-normal' : 'text-[#665E54]'}>
@@ -80,7 +80,7 @@ export function Hero() {
               transition={{ duration: 0.85, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="bg-[#ECE6DA]/85 border border-[#1C1917]/12 p-4 sm:p-5 space-y-3.5 max-w-xl"
             >
-              <div className="grid grid-cols-3 gap-3 pb-3 border-b border-[#1C1917]/10 font-sans">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pb-3 border-b border-[#1C1917]/10 font-sans">
                 <div>
                   <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
                     HEIGHT
@@ -91,39 +91,39 @@ export function Hero() {
                 </div>
                 <div>
                   <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
-                    COMPLEXION
-                  </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
-                    {artistProfile.complexion}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
                     WEIGHT
                   </span>
                   <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
                     {artistProfile.weight}
                   </span>
                 </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+                    COMPLEXION
+                  </span>
+                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                    {artistProfile.complexion}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-sans text-[#1C1917]">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-2 gap-x-5 text-xs font-sans text-[#1C1917]">
                 <span className="inline-flex items-center gap-1.5 text-[#665E54]">
-                  <MapPin className="w-3.5 h-3.5 text-[#9E472A]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
                   <span>{artistProfile.location}</span>
                 </span>
                 <a
                   href={telHref}
                   className="inline-flex items-center gap-1.5 hover:text-[#9E472A] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#9E472A]" />
+                  <Phone className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
                   <span>{artistProfile.contact}</span>
                 </a>
                 <a
                   href={mailHref}
-                  className="inline-flex items-center gap-1.5 hover:text-[#9E472A] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#9E472A] transition-colors break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#9E472A]" />
+                  <Mail className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
                   <span>{artistProfile.email}</span>
                 </a>
               </div>
