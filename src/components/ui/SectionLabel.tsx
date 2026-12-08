@@ -13,9 +13,9 @@ export function SectionLabel({
   className = '',
   tone = 'default',
 }: SectionLabelProps) {
-  const accentColor = tone === 'light' ? 'text-[#D69F83]' : 'text-[#9E472A]';
-  const indexColor = tone === 'light' ? 'text-[#F5F1E8]/50' : 'text-[#665E54]';
-  const ruleColor = tone === 'light' ? 'bg-[#D69F83]/50' : 'bg-[#9E472A]/50';
+  const accentColor = tone === 'light' ? 'text-[#E5E5E5]' : 'text-[#0A0A0A]';
+  const indexColor = tone === 'light' ? 'text-[#FFFFFF]/50' : 'text-[#525252]';
+  const ruleColor = tone === 'light' ? 'bg-[#E5E5E5]/50' : 'bg-[#0A0A0A]/50';
 
   return (
     <div className={`inline-flex items-center gap-3 ${className}`}>

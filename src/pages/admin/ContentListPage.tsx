@@ -37,15 +37,15 @@ export function ContentListPage() {
       header: 'Page Route',
       render: (item) => (
         <div>
-          <span className="font-medium text-[#1C1917] block">{item.title} Page</span>
-          <span className="text-[11px] text-[#665E54] font-mono">{item.path}</span>
+          <span className="font-medium text-[#0A0A0A] block">{item.title} Page</span>
+          <span className="text-[11px] text-[#525252] font-mono">{item.path}</span>
         </div>
       ),
     },
     {
       key: 'sectionsCount',
       header: 'Sections',
-      render: (item) => <span className="text-xs text-[#665E54]">{item.sectionsCount} blocks</span>,
+      render: (item) => <span className="text-xs text-[#525252]">{item.sectionsCount} blocks</span>,
     },
     {
       key: 'status',
@@ -64,7 +64,7 @@ export function ContentListPage() {
     {
       key: 'lastUpdated',
       header: 'Last Updated',
-      render: (item) => <span className="text-xs text-[#665E54]">{item.lastUpdated}</span>,
+      render: (item) => <span className="text-xs text-[#525252]">{item.lastUpdated}</span>,
     },
     {
       key: 'actions',
@@ -72,7 +72,7 @@ export function ContentListPage() {
       render: (item) => (
         <Link
           to={getTargetRoute(item)}
-          className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#9E472A] hover:underline"
+          className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#0A0A0A] hover:underline"
         >
           Manage →
         </Link>
@@ -91,13 +91,13 @@ export function ContentListPage() {
       <FilterBar>
         <SearchBar value={search} onChange={setSearch} placeholder="Search pages or paths..." />
         <div className="flex items-center gap-3">
-          <label className="text-[11px] tracking-[0.18em] uppercase text-[#665E54] font-sans">
+          <label className="text-[11px] tracking-[0.18em] uppercase text-[#525252] font-sans">
             Status:
           </label>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 min-h-[42px] bg-[#FAF8F3] border border-[#1C1917]/15 text-sm sm:text-xs font-sans text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+            className="px-3 py-2 min-h-[42px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-sm sm:text-xs font-sans text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
           >
             <option value="All">All Statuses</option>
             <option value="Published">Published</option>

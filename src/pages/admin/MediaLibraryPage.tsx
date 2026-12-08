@@ -40,7 +40,7 @@ export function MediaLibraryPage() {
             onClick={() =>
               showToast('All 15 WebP plates are synced from local registry', 'info')
             }
-            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#FFFFFF] bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Sync Plates</span>
@@ -55,13 +55,13 @@ export function MediaLibraryPage() {
           placeholder="Search plates by project, filename, or alt..."
         />
         <div className="flex items-center gap-3">
-          <label className="text-[11px] tracking-[0.18em] uppercase text-[#665E54] font-sans">
+          <label className="text-[11px] tracking-[0.18em] uppercase text-[#525252] font-sans">
             Category:
           </label>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 min-h-[42px] bg-[#FAF8F3] border border-[#1C1917]/15 text-sm sm:text-xs font-sans text-[#1C1917] capitalize focus:outline-none focus:border-[#9E472A]"
+            className="px-3 py-2 min-h-[42px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-sm sm:text-xs font-sans text-[#0A0A0A] capitalize focus:outline-none focus:border-[#0A0A0A]"
           >
             <option value="All">All Categories</option>
             <option value="portrait">Portraits</option>

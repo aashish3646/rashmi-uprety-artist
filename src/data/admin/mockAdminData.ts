@@ -12,6 +12,17 @@ import {
   INITIAL_PRODUCTIONS,
   DEFAULT_ARTIST_PROFILE,
 } from '../contentData';
+import {
+  GLAMOUR_PHOTOS,
+  JAYAMAYA_PHOTOS,
+  LONG_TIME_NO_SEE_PHOTOS,
+  PRATYANCHA_PHOTOS,
+  AAYOJANA_PHOTOS,
+  EK_BOLI_PHOTOS,
+  YELLOW_COMEDY_PHOTOS,
+  STREET_PLAY_PHOTOS,
+  CERTIFICATE_PHOTOS,
+} from '../folderPhotos';
 
 export const MOCK_ADMIN_STATS = {
   publishedWorks: INITIAL_PRODUCTIONS.length,
@@ -129,115 +140,171 @@ export const MOCK_RECENT_ACTIVITY = [
   },
 ];
 
+function mapPhotosToCollection(
+  prefix: string,
+  srcs: string[],
+  label: string,
+  orientation: 'portrait' | 'landscape' = 'landscape'
+) {
+  return srcs.map((src, idx) => ({
+    id: `${prefix}-${idx + 1}`,
+    src,
+    caption: `${label} — Moment ${idx + 1}`,
+    orientation,
+    addedAt: '2026-12-08',
+  }));
+}
+
 export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
   {
-    id: 'col-stage-verified',
-    topic: 'Kadam Theatre Stage Productions',
-    tag: 'Stage Productions',
+    id: 'col-jayamaya',
+    topic: 'जयमाया आफू मात्रै लिखापानी आइपुगी',
+    tag: 'Theatre Production',
     description:
-      'Verified production photographs and official posters from Jayamaya, Long Time No See, Yellow Comedy, and Aayojana Number 160.',
-    year: '2080–2082 B.S.',
+      'Moments from my lead performance as Jayamaya at Kadam Theatre, Damak (2080 B.S.).',
+    year: '2080 B.S.',
     status: 'Published',
     photos: [
       {
-        id: 'cp-jayamaya',
+        id: 'cp-jayamaya-rehearsal',
         src: IMAGE_REGISTRY['prod-jayamaya'].src,
-        caption: 'Jayamaya Aafu Matra Likhapani Aaipugi — Script rehearsal (black T-shirt)',
+        caption: 'जयमाया आफू मात्रै लिखापानी आइपुगी — Script rehearsal at Kadam Theatre',
         orientation: 'landscape',
-        addedAt: '2026-12-07',
+        addedAt: '2026-12-08',
       },
-      {
-        id: 'cp-longtime',
-        src: IMAGE_REGISTRY['prod-long-time-stage'].src,
-        caption: 'Long Time No See — Stage performance (orange dress)',
-        orientation: 'landscape',
-        addedAt: '2026-12-07',
-      },
-      {
-        id: 'cp-yellow',
-        src: IMAGE_REGISTRY['prod-yellow-comedy-stage'].src,
-        caption: 'Yellow Comedy (Pitt Hasya) — Solo performance workshop (grey T-shirt)',
-        orientation: 'landscape',
-        addedAt: '2026-12-07',
-      },
-      {
-        id: 'cp-aayojana',
-        src: IMAGE_REGISTRY['prod-aayojana-160'].src,
-        caption: 'Aayojana Number 160: Under Construction — Road ensemble still',
-        orientation: 'landscape',
-        addedAt: '2026-12-07',
-      },
+      ...mapPhotosToCollection('cp-jayamaya', JAYAMAYA_PHOTOS, 'जयमाया आफू मात्रै लिखापानी आइपुगी', 'landscape'),
     ],
   },
   {
-    id: 'col-street-folk',
-    topic: 'Street & Outdoor Theatre Moments',
-    tag: 'Outdoor Theatre',
+    id: 'col-long-time-no-see',
+    topic: 'Long Time No See',
+    tag: 'Theatre Production',
     description:
-      'Energetic outdoor street theatre and folk-inspired ensemble performances.',
-    year: '2025',
+      'Stage frames and moments from Long Time No See, directed by Deepak Kharel at Kadam Theatre.',
+    year: '2080 B.S.',
     status: 'Published',
     photos: [
       {
-        id: 'cp-street-1',
-        src: IMAGE_REGISTRY['street-ensemble-white'].src,
-        caption: 'Street theatre ensemble performance in white T-shirts',
+        id: 'cp-ltns-stage',
+        src: IMAGE_REGISTRY['prod-long-time-stage'].src,
+        caption: 'Long Time No See — Stage performance',
         orientation: 'landscape',
-        addedAt: '2026-12-07',
+        addedAt: '2026-12-08',
       },
-      {
-        id: 'cp-street-2',
-        src: IMAGE_REGISTRY['street-yellow-kurta-1'].src,
-        caption: 'Outdoor street performance in yellow kurta',
-        orientation: 'portrait',
-        addedAt: '2026-12-07',
-      },
-      {
-        id: 'cp-street-3',
-        src: IMAGE_REGISTRY['street-red-kurta-2'].src,
-        caption: 'Outdoor folk movement in crimson kurta',
-        orientation: 'portrait',
-        addedAt: '2026-12-07',
-      },
+      ...mapPhotosToCollection('cp-ltns', LONG_TIME_NO_SEE_PHOTOS, 'Long Time No See', 'landscape'),
     ],
   },
   {
-    id: 'col-solo-portraits',
-    topic: 'Solo Portraits & Studio Studies',
+    id: 'col-pratyancha',
+    topic: 'प्रत्याञ्चा : एकादेशको कथा',
+    tag: 'Theatre Production',
+    description:
+      'Performing as सेनापति (Senapati) in प्रत्याञ्चा, directed by Sumitra Pehim at Kadam Theatre.',
+    year: '2081 B.S.',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-pratyancha', PRATYANCHA_PHOTOS, 'प्रत्याञ्चा — सेनापति', 'landscape'),
+  },
+  {
+    id: 'col-aayojana-160',
+    topic: 'आयोजना नम्बर १६० : अन्डर कन्स्ट्रक्सन',
+    tag: 'Comedy / Satire',
+    description:
+      'Behind-the-scenes and stage stills from आयोजना नम्बर १६० (Nepali adaptation of Taj Mahal Ka Tender).',
+    year: '2082 B.S.',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-aayojana-road',
+        src: IMAGE_REGISTRY['prod-aayojana-160'].src,
+        caption: 'आयोजना नम्बर १६० — Ensemble still',
+        orientation: 'landscape',
+        addedAt: '2026-12-08',
+      },
+      ...mapPhotosToCollection('cp-aayojana', AAYOJANA_PHOTOS, 'आयोजना नम्बर १६०', 'landscape'),
+    ],
+  },
+  {
+    id: 'col-ek-boli',
+    topic: 'एक बोली एक दाम',
+    tag: 'Folk Theatre',
+    description:
+      'Stage photographs from एक बोली एक दाम at Kadam Theatre, Damak.',
+    year: '2083 B.S.',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-ekboli', EK_BOLI_PHOTOS, 'एक बोली एक दाम', 'landscape'),
+  },
+  {
+    id: 'col-yellow-comedy',
+    topic: 'Yellow Comedy',
+    tag: 'Solo Performance',
+    description:
+      'Solo storytelling workshop and performance led by Ghimire Yubaraj at Kadam Theatre.',
+    year: 'Kadam Theatre',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-yc-stage',
+        src: IMAGE_REGISTRY['prod-yellow-comedy-stage'].src,
+        caption: 'Yellow Comedy — Solo performance on stage',
+        orientation: 'landscape',
+        addedAt: '2026-12-08',
+      },
+      ...mapPhotosToCollection('cp-yc', YELLOW_COMEDY_PHOTOS, 'Yellow Comedy', 'landscape'),
+    ],
+  },
+  {
+    id: 'col-street-play',
+    topic: 'सडक नाटक (Street Play)',
+    tag: 'Street Theatre',
+    description:
+      'Disability awareness and community street theatre performances under Karuna Foundation.',
+    year: 'Community Tour',
+    status: 'Published',
+    photos: [
+      {
+        id: 'cp-street-white',
+        src: IMAGE_REGISTRY['street-ensemble-white'].src,
+        caption: 'सडक नाटक — Ensemble performance',
+        orientation: 'landscape',
+        addedAt: '2026-12-08',
+      },
+      ...mapPhotosToCollection('cp-street', STREET_PLAY_PHOTOS, 'सडक नाटक', 'landscape'),
+    ],
+  },
+  {
+    id: 'col-glamour-portraits',
+    topic: 'Portraits & Glamour',
     tag: 'Portraits',
     description:
-      'Studio and natural-light solo portraits showcasing range from grounded naturalism to editorial poise.',
+      'Editorial, studio, and natural-light portraits.',
     year: '2025–2026',
     status: 'Published',
     photos: [
       {
-        id: 'cp-6',
+        id: 'cp-main',
         src: IMAGE_REGISTRY['main-photo'].src,
-        caption: 'Principal solo portrait',
+        caption: 'Principal portrait',
         orientation: 'portrait',
-        addedAt: '2026-12-03',
+        addedAt: '2026-12-08',
       },
       {
-        id: 'cp-7',
+        id: 'cp-editorial',
         src: IMAGE_REGISTRY['portrait-editorial'].src,
-        caption: 'Studio portrait against warm walnut paneling',
+        caption: 'Studio portrait',
         orientation: 'portrait',
-        addedAt: '2026-12-03',
+        addedAt: '2026-12-08',
       },
-      {
-        id: 'cp-8',
-        src: IMAGE_REGISTRY['film-pmb3283'].src,
-        caption: 'Afternoon natural light solo frame',
-        orientation: 'portrait',
-        addedAt: '2026-12-03',
-      },
-      {
-        id: 'cp-9',
-        src: IMAGE_REGISTRY['gallery-j9a8103'].src,
-        caption: 'Evening chandelier solo portrait',
-        orientation: 'portrait',
-        addedAt: '2026-12-03',
-      },
+      ...mapPhotosToCollection('cp-glamour', GLAMOUR_PHOTOS, 'Portrait & Glamour', 'portrait'),
     ],
+  },
+  {
+    id: 'col-certificates',
+    topic: 'Certificates & Workshops',
+    tag: 'Training',
+    description:
+      'Theatre workshops, classical dance training, and festival participation certificates.',
+    year: 'Archive',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-cert', CERTIFICATE_PHOTOS, 'Certificate & Workshop', 'landscape'),
   },
 ];

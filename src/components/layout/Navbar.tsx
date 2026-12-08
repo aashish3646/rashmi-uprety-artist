@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Home, Briefcase, Images, Video, Mail } from 'lucide-react';
+import { Home, Theater, FileText, Images, Mail } from 'lucide-react';
 import { MenuOverlay } from '../navigation/MenuOverlay';
 import { NAV_LINKS } from '../../data/contentData';
 
 const MOBILE_DOCK_ITEMS = [
   { label: 'Home', path: '/', icon: Home },
-  { label: 'Work', path: '/work', icon: Briefcase },
+  { label: 'Theatre', path: '/theatre', icon: Theater },
+  { label: 'Resume', path: '/resume', icon: FileText },
   { label: 'Gallery', path: '/gallery', icon: Images },
-  { label: 'Videos', path: '/showreel', icon: Video },
   { label: 'Contact', path: '/contact', icon: Mail },
 ];
 
@@ -39,14 +39,14 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'bg-[#F5F1E8]/94 backdrop-blur-md border-b border-[#1C1917]/12 shadow-[0_8px_30px_rgba(28,25,23,0.04)]'
-            : 'bg-[#F5F1E8]/80 backdrop-blur-sm border-b border-[#1C1917]/8'
+            ? 'bg-[#FFFFFF]/94 backdrop-blur-md border-b border-[#0A0A0A]/12 shadow-[0_8px_30px_rgba(10,10,10,0.04)]'
+            : 'bg-[#FFFFFF]/80 backdrop-blur-sm border-b border-[#0A0A0A]/8'
         }`}
       >
         {/* Reading Progress Hairline */}
         <motion.div
           style={{ scaleX }}
-          className="origin-left h-[2px] w-full bg-[#9E472A] absolute top-0 left-0 right-0 z-50"
+          className="origin-left h-[2px] w-full bg-[#0A0A0A] absolute top-0 left-0 right-0 z-50"
           aria-hidden="true"
         />
 
@@ -54,12 +54,12 @@ export function Navbar() {
           {/* Brand identity */}
           <Link
             to="/"
-            className="group flex flex-col min-w-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]"
+            className="group flex flex-col min-w-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
           >
-            <span className="font-serif text-lg sm:text-xl md:text-2xl tracking-[0.12em] text-[#1C1917] group-hover:text-[#9E472A] transition-colors truncate">
+            <span className="font-serif text-lg sm:text-xl md:text-2xl tracking-[0.12em] text-[#0A0A0A] group-hover:text-[#0A0A0A] transition-colors truncate">
               RASHMI UPRETY
             </span>
-            <span className="font-sans text-[8px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] text-[#665E54] uppercase truncate">
+            <span className="font-sans text-[8px] sm:text-[10px] tracking-[0.22em] sm:tracking-[0.26em] text-[#525252] uppercase truncate">
               ACTOR · THEATRE ARTIST
             </span>
           </Link>
@@ -73,7 +73,7 @@ export function Navbar() {
                   key={item.path}
                   to={item.path}
                   className={`relative py-2 font-sans text-[11px] tracking-[0.22em] uppercase transition-colors ${
-                    isActive ? 'text-[#9E472A] font-medium' : 'text-[#1C1917]/75 hover:text-[#1C1917]'
+                    isActive ? 'text-[#0A0A0A] font-medium' : 'text-[#0A0A0A]/75 hover:text-[#0A0A0A]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -81,7 +81,7 @@ export function Navbar() {
                     <motion.span
                       layoutId="navbar-active-underline"
                       transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#9E472A]"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#0A0A0A]"
                     />
                   )}
                 </Link>
@@ -95,8 +95,8 @@ export function Navbar() {
               to="/contact"
               className={`hidden sm:inline-flex items-center px-5 py-2.5 font-sans text-[11px] tracking-[0.2em] uppercase transition-all duration-300 border ${
                 location.pathname === '/contact'
-                  ? 'bg-[#9E472A] text-[#F5F1E8] border-[#9E472A]'
-                  : 'border-[#1C1917]/20 text-[#1C1917] hover:bg-[#1C1917] hover:text-[#F5F1E8] hover:border-[#1C1917]'
+                  ? 'bg-[#0A0A0A] text-[#FFFFFF] border-[#0A0A0A]'
+                  : 'border-[#0A0A0A]/20 text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF] hover:border-[#0A0A0A]'
               }`}
             >
               INQUIRE
@@ -105,10 +105,10 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}
-              className="group flex items-center gap-2.5 font-sans text-[11px] tracking-[0.22em] uppercase text-[#1C1917] hover:text-[#9E472A] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A] px-3.5 sm:px-4 min-h-[40px] sm:min-h-[42px] border border-[#1C1917]/15 bg-[#ECE6DA]/70 hover:border-[#9E472A]/60 cursor-pointer"
+              className="group flex items-center gap-2.5 font-sans text-[11px] tracking-[0.22em] uppercase text-[#0A0A0A] hover:text-[#0A0A0A] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A] px-3.5 sm:px-4 min-h-[40px] sm:min-h-[42px] border border-[#0A0A0A]/15 bg-[#F4F4F5]/70 hover:border-[#0A0A0A]/60 cursor-pointer"
               aria-label="Open editorial index menu"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#9E472A] inline-block transition-transform duration-300 group-hover:scale-125" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0A0A0A] inline-block transition-transform duration-300 group-hover:scale-125" />
               <span>INDEX</span>
             </button>
           </div>
@@ -118,7 +118,7 @@ export function Navbar() {
       {/* Mobile-First Thumb-Friendly Bottom Navigation Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#F5F1E8]/95 backdrop-blur-lg border-t border-[#1C1917]/12 pb-safe shadow-[0_-8px_30px_rgba(28,25,23,0.06)]"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-lg border-t border-[#0A0A0A]/12 pb-safe shadow-[0_-8px_30px_rgba(10,10,10,0.06)]"
       >
         <div className="grid grid-cols-5 h-16 max-w-lg mx-auto px-1">
           {MOBILE_DOCK_ITEMS.map((item) => {
@@ -129,14 +129,14 @@ export function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-sans tracking-[0.12em] uppercase transition-colors ${
-                  isActive ? 'text-[#9E472A] font-medium' : 'text-[#665E54] hover:text-[#1C1917]'
+                  isActive ? 'text-[#0A0A0A] font-medium' : 'text-[#525252] hover:text-[#0A0A0A]'
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mobile-dock-indicator"
                     transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute top-0 left-3 right-3 h-[2px] bg-[#9E472A]"
+                    className="absolute top-0 left-3 right-3 h-[2px] bg-[#0A0A0A]"
                   />
                 )}
                 <Icon className="w-4 h-4 stroke-[1.75]" />

@@ -12,16 +12,16 @@ export function TheatrePreview() {
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
   return (
-    <section className="relative py-14 sm:py-20 md:py-28 bg-[#ECE6DA] border-t border-[#1C1917]/10">
+    <section className="relative py-14 sm:py-20 md:py-28 bg-[#F4F4F5] border-t border-[#0A0A0A]/10">
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-10 border-b border-[#1C1917]/12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-8 sm:pb-10 border-b border-[#0A0A0A]/12">
           <div>
             <SectionLabel index="01">SELECTED WORKS</SectionLabel>
-            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1C1917] mt-2 sm:mt-3 uppercase font-light tracking-tight">
-              THEATRE <span className="italic text-[#9E472A]">ARCHIVE</span>
+            <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#0A0A0A] mt-2 sm:mt-3 uppercase font-light tracking-tight">
+              THEATRE <span className="italic text-[#0A0A0A]">ARCHIVE</span>
             </h2>
           </div>
-          <p className="font-sans text-xs sm:text-sm text-[#665E54] max-w-sm leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#525252] max-w-sm leading-relaxed">
             Stage productions, solo storytelling, folk satire, and festival performances.
           </p>
         </div>
@@ -30,7 +30,7 @@ export function TheatrePreview() {
           {publishedProductions.map((prod, idx) => (
             <article
               key={prod.id}
-              className="bg-[#F5F1E8] border border-[#1C1917]/12 p-5 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#9E472A]/60 transition-colors"
+              className="bg-[#FFFFFF] border border-[#0A0A0A]/12 p-5 sm:p-7 flex flex-col justify-between gap-5 hover:border-[#0A0A0A]/60 transition-colors"
             >
               <div className="space-y-3.5">
                 {prod.featuredImage && (
@@ -45,43 +45,43 @@ export function TheatrePreview() {
                 )}
 
                 <div className="flex items-center justify-between gap-3 font-sans text-[10px] tracking-[0.22em] uppercase">
-                  <span className="text-[#9E472A] font-medium">
+                  <span className="text-[#0A0A0A] font-medium">
                     {String(idx + 1).padStart(2, '0')} · {prod.category}
                   </span>
-                  {prod.year && <span className="text-[#665E54]">{prod.year}</span>}
+                  {prod.year && <span className="text-[#525252]">{prod.year}</span>}
                 </div>
 
                 <div>
                   <Link to={`/work/${prod.slug}`} className="group inline-flex items-start gap-2">
-                    <h3 className="font-serif text-2xl sm:text-3xl text-[#1C1917] group-hover:text-[#9E472A] transition-colors font-light leading-snug">
+                    <h3 className="font-serif text-2xl sm:text-3xl text-[#0A0A0A] group-hover:text-[#0A0A0A] transition-colors font-light leading-snug">
                       {prod.production}
                     </h3>
-                    <ArrowUpRight className="w-4 h-4 text-[#9E472A] mt-2 shrink-0 opacity-60 group-hover:opacity-100" />
+                    <ArrowUpRight className="w-4 h-4 text-[#0A0A0A] mt-2 shrink-0 opacity-60 group-hover:opacity-100" />
                   </Link>
                   {prod.subtitle && (
-                    <p className="font-sans text-[11px] tracking-[0.12em] uppercase text-[#665E54] mt-1">
+                    <p className="font-sans text-[11px] tracking-[0.12em] uppercase text-[#525252] mt-1">
                       {prod.subtitle}
                     </p>
                   )}
                 </div>
 
-                <p className="font-sans text-xs sm:text-sm text-[#665E54] leading-relaxed line-clamp-3">
+                <p className="font-sans text-xs sm:text-sm text-[#525252] leading-relaxed line-clamp-3">
                   {prod.description}
                 </p>
               </div>
 
-              <div className="space-y-4 pt-4 border-t border-[#1C1917]/10">
+              <div className="space-y-4 pt-4 border-t border-[#0A0A0A]/10">
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans text-xs">
                   {prod.character && (
                     <div>
-                      <dt className="text-[9px] tracking-[0.2em] uppercase text-[#665E54]">ROLE</dt>
-                      <dd className="font-medium text-[#1C1917] mt-0.5">{prod.character}</dd>
+                      <dt className="text-[9px] tracking-[0.2em] uppercase text-[#525252]">ROLE</dt>
+                      <dd className="font-medium text-[#0A0A0A] mt-0.5">{prod.character}</dd>
                     </div>
                   )}
                   {prod.director && (
                     <div>
-                      <dt className="text-[9px] tracking-[0.2em] uppercase text-[#665E54]">DIRECTOR</dt>
-                      <dd className="font-medium text-[#1C1917] mt-0.5">{prod.director}</dd>
+                      <dt className="text-[9px] tracking-[0.2em] uppercase text-[#525252]">DIRECTOR</dt>
+                      <dd className="font-medium text-[#0A0A0A] mt-0.5">{prod.director}</dd>
                     </div>
                   )}
                 </dl>
@@ -89,7 +89,7 @@ export function TheatrePreview() {
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <Link
                     to={`/work/${prod.slug}`}
-                    className="font-sans text-[11px] tracking-[0.18em] uppercase text-[#9E472A] font-medium hover:underline"
+                    className="font-sans text-[11px] tracking-[0.18em] uppercase text-[#0A0A0A] font-medium hover:underline"
                   >
                     FULL DETAILS →
                   </Link>
@@ -102,12 +102,12 @@ export function TheatrePreview() {
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#ECE6DA] border border-[#1C1917]/12 text-[10px] tracking-[0.14em] uppercase text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#F4F4F5] border border-[#0A0A0A]/12 text-[10px] tracking-[0.14em] uppercase text-[#0A0A0A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
                         >
                           {link.type === 'video' ? (
-                            <Play className="w-2.5 h-2.5 text-[#9E472A]" />
+                            <Play className="w-2.5 h-2.5 text-[#0A0A0A]" />
                           ) : (
-                            <ExternalLink className="w-2.5 h-2.5 text-[#9E472A]" />
+                            <ExternalLink className="w-2.5 h-2.5 text-[#0A0A0A]" />
                           )}
                           <span>{link.label}</span>
                         </a>

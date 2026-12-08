@@ -22,7 +22,7 @@ export function SiteSettingsPage() {
             <button
               type="button"
               onClick={() => setShowResetConfirm(true)}
-              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#1C1917] bg-[#ECE6DA] border border-[#1C1917]/15 hover:border-red-700 hover:text-red-700 transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#0A0A0A] bg-[#F4F4F5] border border-[#0A0A0A]/15 hover:border-red-700 hover:text-red-700 transition-colors flex items-center gap-2 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Defaults</span>
@@ -30,7 +30,7 @@ export function SiteSettingsPage() {
             <button
               type="button"
               onClick={() => saveSiteSettings(form)}
-              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#FFFFFF] bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save Settings</span>
@@ -43,25 +43,25 @@ export function SiteSettingsPage() {
         <FormSection title="General Identity" description="Monograph title and discipline subtitle.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Site Name
               </label>
               <input
                 type="text"
                 value={form.siteName}
                 onChange={(e) => setForm({ ...form, siteName: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Tagline
               </label>
               <input
                 type="text"
                 value={form.tagline}
                 onChange={(e) => setForm({ ...form, tagline: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
           </div>
@@ -70,25 +70,25 @@ export function SiteSettingsPage() {
         <FormSection title="Representation Contacts" description="Booking desk email and direct phone.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Contact Email
               </label>
               <input
                 type="email"
                 value={form.contactEmail}
                 onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Contact Phone
               </label>
               <input
                 type="text"
                 value={form.contactPhone}
                 onChange={(e) => setForm({ ...form, contactPhone: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
           </div>
@@ -97,36 +97,36 @@ export function SiteSettingsPage() {
         <FormSection title="Social Profiles" description="External links for public channels.">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Instagram
               </label>
               <input
                 type="text"
                 value={form.instagramUrl}
                 onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 Facebook
               </label>
               <input
                 type="text"
                 value={form.facebookUrl}
                 onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+              <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
                 YouTube
               </label>
               <input
                 type="text"
                 value={form.youtubeUrl}
                 onChange={(e) => setForm({ ...form, youtubeUrl: e.target.value })}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
           </div>
@@ -134,25 +134,25 @@ export function SiteSettingsPage() {
 
         <FormSection title="Search Metadata (SEO)" description="Default page title and search description.">
           <div>
-            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
               Meta Title
             </label>
             <input
               type="text"
               value={form.metaTitle}
               onChange={(e) => setForm({ ...form, metaTitle: e.target.value })}
-              className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+              className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
             />
           </div>
           <div>
-            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#665E54] mb-1.5">
+            <label className="block text-[11px] tracking-[0.2em] uppercase font-medium text-[#525252] mb-1.5">
               Meta Description
             </label>
             <textarea
               rows={3}
               value={form.metaDescription}
               onChange={(e) => setForm({ ...form, metaDescription: e.target.value })}
-              className="w-full p-3 bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+              className="w-full p-3 bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
             />
           </div>
         </FormSection>

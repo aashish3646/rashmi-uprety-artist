@@ -141,7 +141,7 @@ export function TheatreEditorPage() {
           <>
             <Link
               to="/admin/theatre"
-              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#1C1917] bg-[#ECE6DA] border border-[#1C1917]/15 hover:border-[#9E472A] flex items-center gap-1.5"
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#0A0A0A] bg-[#F4F4F5] border border-[#0A0A0A]/15 hover:border-[#0A0A0A] flex items-center gap-1.5"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back</span>
@@ -149,7 +149,7 @@ export function TheatreEditorPage() {
             <button
               type="button"
               onClick={handleSave}
-              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#FFFFFF] bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>Save Production</span>
@@ -162,38 +162,38 @@ export function TheatreEditorPage() {
         <FormSection title="Production Details" description="Title, category, role, credits, and synopsis.">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Production Title *
               </label>
               <input
                 type="text"
                 value={production}
                 onChange={(e) => setProduction(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Subtitle
               </label>
               <input
                 type="text"
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Category
               </label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value as ProductionCategory)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -203,93 +203,93 @@ export function TheatreEditorPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Role Played
               </label>
               <input
                 type="text"
                 value={character}
                 onChange={(e) => setCharacter(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Year / Period
               </label>
               <input
                 type="text"
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Director
               </label>
               <input
                 type="text"
                 value={director}
                 onChange={(e) => setDirector(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Writer / Original Author
               </label>
               <input
                 type="text"
                 value={writer}
                 onChange={(e) => setWriter(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Adaptation / Dramaturgy
               </label>
               <input
                 type="text"
                 value={adaptation}
                 onChange={(e) => setAdaptation(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Production Company
               </label>
               <input
                 type="text"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Venue
               </label>
               <input
                 type="text"
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Publish Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ContentStatus)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
               >
                 <option value="Published">Published</option>
                 <option value="Draft">Draft</option>
@@ -298,25 +298,25 @@ export function TheatreEditorPage() {
             </div>
           </div>
 
-          <label className="inline-flex items-center gap-2.5 text-xs text-[#1C1917] cursor-pointer">
+          <label className="inline-flex items-center gap-2.5 text-xs text-[#0A0A0A] cursor-pointer">
             <input
               type="checkbox"
               checked={featured}
               onChange={(e) => setFeatured(e.target.checked)}
-              className="w-4 h-4 accent-[#9E472A]"
+              className="w-4 h-4 accent-[#0A0A0A]"
             />
             <span>Feature this production on Homepage</span>
           </label>
 
           <div>
-            <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+            <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
               Description
             </label>
             <textarea
               rows={5}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-3 bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917]"
+              className="w-full p-3 bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A]"
             />
           </div>
         </FormSection>
@@ -324,11 +324,11 @@ export function TheatreEditorPage() {
         {/* Cover & Gallery Photographs */}
         <FormSection title="Cover & Production Gallery" description="Upload new photographs or pick from the verified registry.">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="w-32 h-24 bg-[#E2DACB] p-1 border border-[#1C1917]/12 flex items-center justify-center">
+            <div className="w-32 h-24 bg-[#E2DACB] p-1 border border-[#0A0A0A]/12 flex items-center justify-center">
               {featuredImage ? (
                 <img src={featuredImage} alt="Cover preview" className="w-full h-full object-cover" />
               ) : (
-                <span className="text-[10px] uppercase text-[#665E54]">No Cover</span>
+                <span className="text-[10px] uppercase text-[#525252]">No Cover</span>
               )}
             </div>
 
@@ -344,7 +344,7 @@ export function TheatreEditorPage() {
               <button
                 type="button"
                 onClick={() => coverUploadRef.current?.click()}
-                className="px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase font-medium bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase font-medium bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#0A0A0A] flex items-center gap-2 cursor-pointer"
               >
                 <Upload className="w-3.5 h-3.5" />
                 <span>Upload Cover</span>
@@ -352,7 +352,7 @@ export function TheatreEditorPage() {
               <button
                 type="button"
                 onClick={() => setPickerMode('cover')}
-                className="px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase font-medium bg-[#FAF8F3] border border-[#1C1917]/15 hover:border-[#9E472A] flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 text-[11px] tracking-[0.16em] uppercase font-medium bg-[#FAFAFA] border border-[#0A0A0A]/15 hover:border-[#0A0A0A] flex items-center gap-2 cursor-pointer"
               >
                 <ImageIcon className="w-3.5 h-3.5" />
                 <span>Pick Cover</span>
@@ -369,9 +369,9 @@ export function TheatreEditorPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[#1C1917]/10 space-y-3">
+          <div className="pt-4 border-t border-[#0A0A0A]/10 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+              <span className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                 Gallery Photos ({galleryImages.length})
               </span>
               <input
@@ -386,14 +386,14 @@ export function TheatreEditorPage() {
                 <button
                   type="button"
                   onClick={() => galleryUploadRef.current?.click()}
-                  className="px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase bg-[#1C1917] text-[#F5F1E8] cursor-pointer"
+                  className="px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase bg-[#0A0A0A] text-[#FFFFFF] cursor-pointer"
                 >
                   + Upload Gallery
                 </button>
                 <button
                   type="button"
                   onClick={() => setPickerMode('gallery')}
-                  className="px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase bg-[#FAF8F3] border border-[#1C1917]/15 cursor-pointer"
+                  className="px-3 py-1.5 text-[10px] tracking-[0.16em] uppercase bg-[#FAFAFA] border border-[#0A0A0A]/15 cursor-pointer"
                 >
                   + From Library
                 </button>
@@ -403,12 +403,12 @@ export function TheatreEditorPage() {
             {galleryImages.length > 0 && (
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                 {galleryImages.map((img, i) => (
-                  <div key={i} className="relative aspect-square bg-[#E2DACB] border border-[#1C1917]/12 group">
+                  <div key={i} className="relative aspect-square bg-[#E2DACB] border border-[#0A0A0A]/12 group">
                     <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
                     <button
                       type="button"
                       onClick={() => setGalleryImages((prev) => prev.filter((_, idx) => idx !== i))}
-                      className="absolute top-1 right-1 p-1 bg-[#1C1917]/80 text-white hover:bg-red-700 cursor-pointer"
+                      className="absolute top-1 right-1 p-1 bg-[#0A0A0A]/80 text-white hover:bg-red-700 cursor-pointer"
                       aria-label="Remove gallery photo"
                     >
                       <X className="w-3 h-3" />
@@ -428,19 +428,19 @@ export function TheatreEditorPage() {
               value={newLinkLabel}
               onChange={(e) => setNewLinkLabel(e.target.value)}
               placeholder="Publication name"
-              className="p-2.5 min-h-[42px] bg-[#FAF8F3] border border-[#1C1917]/15 text-sm"
+              className="p-2.5 min-h-[42px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-sm"
             />
             <input
               type="url"
               value={newLinkUrl}
               onChange={(e) => setNewLinkUrl(e.target.value)}
               placeholder="https://..."
-              className="p-2.5 min-h-[42px] bg-[#FAF8F3] border border-[#1C1917]/15 text-sm"
+              className="p-2.5 min-h-[42px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-sm"
             />
             <button
               type="button"
               onClick={handleAddPressLink}
-              className="px-4 py-2.5 bg-[#1C1917] text-[#F5F1E8] text-[11px] tracking-[0.16em] uppercase hover:bg-[#9E472A] flex items-center justify-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 bg-[#0A0A0A] text-[#FFFFFF] text-[11px] tracking-[0.16em] uppercase hover:bg-[#0A0A0A] flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Link</span>
@@ -452,7 +452,7 @@ export function TheatreEditorPage() {
               {pressLinks.map((link) => (
                 <div
                   key={link.id}
-                  className="flex items-center justify-between p-2.5 bg-[#F5F1E8] border border-[#1C1917]/10 text-xs"
+                  className="flex items-center justify-between p-2.5 bg-[#FFFFFF] border border-[#0A0A0A]/10 text-xs"
                 >
                   <span className="truncate">
                     <strong>{link.label}</strong> — {link.url}
@@ -460,7 +460,7 @@ export function TheatreEditorPage() {
                   <button
                     type="button"
                     onClick={() => setPressLinks((prev) => prev.filter((l) => l.id !== link.id))}
-                    className="text-[#665E54] hover:text-red-700 p-1 cursor-pointer"
+                    className="text-[#525252] hover:text-red-700 p-1 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -472,16 +472,16 @@ export function TheatreEditorPage() {
       </div>
 
       {pickerMode && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1C1917]/60 backdrop-blur-xs">
-          <div className="bg-[#F5F1E8] border border-[#1C1917]/15 shadow-2xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-3">
-              <h3 className="text-xl font-serif text-[#1C1917]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0A0A]/60 backdrop-blur-xs">
+          <div className="bg-[#FFFFFF] border border-[#0A0A0A]/15 shadow-2xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#0A0A0A]/10 pb-3">
+              <h3 className="text-xl font-serif text-[#0A0A0A]">
                 {pickerMode === 'cover' ? 'Select Cover Photograph' : 'Add to Production Gallery'}
               </h3>
               <button
                 type="button"
                 onClick={() => setPickerMode(null)}
-                className="text-[#665E54] hover:text-[#1C1917] p-1 cursor-pointer"
+                className="text-[#525252] hover:text-[#0A0A0A] p-1 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -499,7 +499,7 @@ export function TheatreEditorPage() {
                     }
                     setPickerMode(null);
                   }}
-                  className="text-left bg-[#ECE6DA] border border-[#1C1917]/12 p-2 hover:border-[#9E472A] cursor-pointer"
+                  className="text-left bg-[#F4F4F5] border border-[#0A0A0A]/12 p-2 hover:border-[#0A0A0A] cursor-pointer"
                 >
                   <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden">
                     <img
@@ -508,7 +508,7 @@ export function TheatreEditorPage() {
                       className="w-full h-full object-cover object-[center_18%]"
                     />
                   </div>
-                  <span className="block pt-2 text-[11px] text-[#1C1917] truncate">
+                  <span className="block pt-2 text-[11px] text-[#0A0A0A] truncate">
                     {asset.project || asset.filename}
                   </span>
                 </button>

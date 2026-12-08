@@ -24,7 +24,7 @@ export function VideoEmbedPlayer({ video }: VideoEmbedPlayerProps) {
       : 'YouTube';
 
   return (
-    <article className="bg-[#ECE6DA] border border-[#1C1917]/12 p-3 sm:p-4 flex flex-col gap-4">
+    <article className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-3 sm:p-4 flex flex-col gap-4">
       <div
         className={`relative w-full overflow-hidden bg-[#171717] mx-auto ${
           isVertical ? 'max-w-[340px] aspect-[9/16]' : 'aspect-video'
@@ -53,7 +53,7 @@ export function VideoEmbedPlayer({ video }: VideoEmbedPlayerProps) {
                     href={video.originalUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#9E472A] text-[#F5F2EC] text-[11px] tracking-[0.18em] uppercase font-medium hover:bg-[#171717] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#0A0A0A] text-[#F5F2EC] text-[11px] tracking-[0.18em] uppercase font-medium hover:bg-[#171717] transition-colors"
                   >
                     <span>Watch on {platformLabel}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -64,7 +64,7 @@ export function VideoEmbedPlayer({ video }: VideoEmbedPlayerProps) {
                   <button
                     type="button"
                     onClick={() => setIsLoaded(true)}
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#D8CBB9] bg-[#171717]/80 text-[#F5F2EC] flex items-center justify-center hover:bg-[#9E472A] hover:border-[#9E472A] hover:scale-105 transition-all cursor-pointer"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-[#D8CBB9] bg-[#171717]/80 text-[#F5F2EC] flex items-center justify-center hover:bg-[#0A0A0A] hover:border-[#0A0A0A] hover:scale-105 transition-all cursor-pointer"
                     aria-label={`Play ${video.title}`}
                   >
                     <Play className="w-6 h-6 sm:w-8 sm:h-8 ml-1 fill-current" />
@@ -92,22 +92,22 @@ export function VideoEmbedPlayer({ video }: VideoEmbedPlayerProps) {
 
       <div className="space-y-1.5 px-1">
         <div className="flex items-center justify-between gap-2 font-sans text-[10px] tracking-[0.2em] uppercase">
-          <span className="text-[#9E472A] font-medium">{platformLabel}</span>
+          <span className="text-[#0A0A0A] font-medium">{platformLabel}</span>
           <a
             href={video.originalUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[#665E54] hover:text-[#1C1917]"
+            className="inline-flex items-center gap-1 text-[#525252] hover:text-[#0A0A0A]"
           >
             <span>Open Source</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>
-        <h3 className="font-serif text-xl sm:text-2xl text-[#1C1917] font-light">
+        <h3 className="font-serif text-xl sm:text-2xl text-[#0A0A0A] font-light">
           {video.title}
         </h3>
         {video.description && (
-          <p className="font-sans text-xs sm:text-sm text-[#665E54] leading-relaxed">
+          <p className="font-sans text-xs sm:text-sm text-[#525252] leading-relaxed">
             {video.description}
           </p>
         )}

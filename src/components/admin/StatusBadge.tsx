@@ -5,21 +5,21 @@ export interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status }: StatusBadgeProps) {
-  let styles = 'bg-[#F5F1E8] text-[#665E54] border-[#1C1917]/15';
-  let dot = 'bg-[#665E54]';
+  let styles = 'bg-[#FFFFFF] text-[#525252] border-[#0A0A0A]/15';
+  let dot = 'bg-[#525252]';
 
   if (status === 'Published') {
     styles = 'bg-emerald-950/8 text-emerald-800 border-emerald-700/25';
     dot = 'bg-emerald-600';
   } else if (status === 'Draft' || status === 'New') {
-    styles = 'bg-[#9E472A]/10 text-[#9E472A] border-[#9E472A]/25';
-    dot = 'bg-[#9E472A]';
+    styles = 'bg-[#0A0A0A]/10 text-[#0A0A0A] border-[#0A0A0A]/25';
+    dot = 'bg-[#0A0A0A]';
   } else if (status === 'Read') {
     styles = 'bg-sky-950/8 text-sky-800 border-sky-700/25';
     dot = 'bg-sky-600';
   } else if (status === 'Archived') {
-    styles = 'bg-[#1C1917]/6 text-[#665E54] border-[#1C1917]/12';
-    dot = 'bg-[#665E54]';
+    styles = 'bg-[#0A0A0A]/6 text-[#525252] border-[#0A0A0A]/12';
+    dot = 'bg-[#525252]';
   }
 
   return (

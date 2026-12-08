@@ -25,70 +25,70 @@ export function MediaDetails({
 
   if (!asset) {
     return (
-      <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-6 text-center text-xs text-[#665E54] font-sans">
+      <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-6 text-center text-xs text-[#525252] font-sans">
         Select any archival plate to inspect metadata, update alt descriptions, or toggle featured status.
       </div>
     );
   }
 
   return (
-    <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-5 space-y-5">
-      <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-3">
-        <h3 className="text-lg font-serif text-[#1C1917]">Plate Inspector</h3>
+    <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 space-y-5">
+      <div className="flex items-center justify-between border-b border-[#0A0A0A]/10 pb-3">
+        <h3 className="text-lg font-serif text-[#0A0A0A]">Plate Inspector</h3>
         <button
           type="button"
           onClick={onClose}
-          className="text-[#665E54] hover:text-[#1C1917] p-1 cursor-pointer"
+          className="text-[#525252] hover:text-[#0A0A0A] p-1 cursor-pointer"
           aria-label="Close inspector"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="aspect-[4/3] bg-[#E2DACB] overflow-hidden border border-[#1C1917]/10">
+      <div className="aspect-[4/3] bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10">
         <img src={asset.src} alt={asset.altText} className="w-full h-full object-contain" />
       </div>
 
       <div className="space-y-3.5 font-sans text-xs">
         <div>
-          <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px]">
+          <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px]">
             Filename
           </span>
-          <span className="font-medium text-[#1C1917] break-all">{asset.filename}</span>
+          <span className="font-medium text-[#0A0A0A] break-all">{asset.filename}</span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px]">
+            <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px]">
               Dimensions
             </span>
-            <span className="text-[#1C1917]">{asset.dimensions}</span>
+            <span className="text-[#0A0A0A]">{asset.dimensions}</span>
           </div>
           <div>
-            <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px]">
+            <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px]">
               File Size
             </span>
-            <span className="text-[#1C1917]">{asset.size}</span>
+            <span className="text-[#0A0A0A]">{asset.size}</span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px]">
+            <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px]">
               Category
             </span>
-            <span className="text-[#1C1917] font-medium capitalize">{asset.category}</span>
+            <span className="text-[#0A0A0A] font-medium capitalize">{asset.category}</span>
           </div>
           <div>
-            <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px]">
+            <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px]">
               Orientation
             </span>
-            <span className="text-[#1C1917] capitalize">{asset.orientation}</span>
+            <span className="text-[#0A0A0A] capitalize">{asset.orientation}</span>
           </div>
         </div>
 
         <div>
-          <label className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px] mb-1.5">
+          <label className="text-[#525252] block uppercase tracking-[0.2em] text-[10px] mb-1.5">
             Alt Description
           </label>
           <div className="flex gap-2">
@@ -96,13 +96,13 @@ export function MediaDetails({
               type="text"
               value={altDraft}
               onChange={(e) => setAltDraft(e.target.value)}
-              className="flex-1 p-2.5 bg-[#FAF8F3] border border-[#1C1917]/15 text-sm sm:text-xs text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+              className="flex-1 p-2.5 bg-[#FAFAFA] border border-[#0A0A0A]/15 text-sm sm:text-xs text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
             />
             {onUpdateAlt && (
               <button
                 type="button"
                 onClick={() => onUpdateAlt(asset.id, altDraft)}
-                className="px-3 bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] transition-colors cursor-pointer"
+                className="px-3 bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#0A0A0A] transition-colors cursor-pointer"
                 aria-label="Save alt description"
               >
                 <Check className="w-3.5 h-3.5" />
@@ -117,8 +117,8 @@ export function MediaDetails({
             onClick={() => onToggleFeatured(asset.id)}
             className={`w-full py-2.5 px-3 border flex items-center justify-center gap-2 text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
               asset.isFeatured
-                ? 'bg-[#9E472A] text-[#F5F1E8] border-[#9E472A]'
-                : 'bg-[#FAF8F3] text-[#1C1917] border-[#1C1917]/15 hover:border-[#9E472A]'
+                ? 'bg-[#0A0A0A] text-[#FFFFFF] border-[#0A0A0A]'
+                : 'bg-[#FAFAFA] text-[#0A0A0A] border-[#0A0A0A]/15 hover:border-[#0A0A0A]'
             }`}
           >
             <Star className={`w-3.5 h-3.5 ${asset.isFeatured ? 'fill-current' : ''}`} />
@@ -127,7 +127,7 @@ export function MediaDetails({
         )}
 
         <div>
-          <span className="text-[#665E54] block uppercase tracking-[0.2em] text-[10px] mb-1.5">
+          <span className="text-[#525252] block uppercase tracking-[0.2em] text-[10px] mb-1.5">
             Section Usage
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -135,24 +135,24 @@ export function MediaDetails({
               asset.usage.map((u) => (
                 <span
                   key={u}
-                  className="px-2 py-0.5 bg-[#F5F1E8] border border-[#1C1917]/12 text-[#1C1917] text-[10px] uppercase tracking-wider"
+                  className="px-2 py-0.5 bg-[#FFFFFF] border border-[#0A0A0A]/12 text-[#0A0A0A] text-[10px] uppercase tracking-wider"
                 >
                   {u}
                 </span>
               ))
             ) : (
-              <span className="text-[#665E54] text-[11px]">General Archive</span>
+              <span className="text-[#525252] text-[11px]">General Archive</span>
             )}
           </div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-3 border-t border-[#1C1917]/10">
+      <div className="flex items-center justify-between pt-3 border-t border-[#0A0A0A]/10">
         <a
           href={asset.src}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-xs text-[#1C1917] hover:text-[#9E472A] font-medium"
+          className="inline-flex items-center gap-1.5 text-xs text-[#0A0A0A] hover:text-[#0A0A0A] font-medium"
         >
           <ExternalLink className="w-3.5 h-3.5" />
           <span>Open Original</span>

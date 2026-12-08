@@ -72,13 +72,13 @@ export function PressLinksPage() {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Production
               </label>
               <select
                 value={selectedProdId}
                 onChange={(e) => setSelectedProdId(e.target.value)}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               >
                 {productions.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -88,13 +88,13 @@ export function PressLinksPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Link Type
               </label>
               <select
                 value={type}
                 onChange={(e) => setType(e.target.value as PressLinkItem['type'])}
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               >
                 <option value="news">News Article</option>
                 <option value="interview">Interview</option>
@@ -103,7 +103,7 @@ export function PressLinksPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 Publication / Label *
               </label>
               <input
@@ -111,11 +111,11 @@ export function PressLinksPage() {
                 value={label}
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="e.g. Gorkhapatra Online"
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
             <div>
-              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#665E54] mb-1.5">
+              <label className="block text-[10px] tracking-[0.2em] uppercase text-[#525252] mb-1.5">
                 URL *
               </label>
               <input
@@ -123,7 +123,7 @@ export function PressLinksPage() {
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://..."
-                className="w-full p-3 min-h-[44px] bg-[#FAF8F3] border border-[#1C1917]/15 text-base sm:text-sm text-[#1C1917] focus:outline-none focus:border-[#9E472A]"
+                className="w-full p-3 min-h-[44px] bg-[#FAFAFA] border border-[#0A0A0A]/15 text-base sm:text-sm text-[#0A0A0A] focus:outline-none focus:border-[#0A0A0A]"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export function PressLinksPage() {
             <button
               type="button"
               onClick={handleAddLink}
-              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Press Link</span>
@@ -144,28 +144,28 @@ export function PressLinksPage() {
           {productions.map((prod) => (
             <div
               key={prod.id}
-              className="bg-[#ECE6DA] border border-[#1C1917]/12 p-5 space-y-3"
+              className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 space-y-3"
             >
-              <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-2.5">
-                <h3 className="font-serif text-xl text-[#1C1917]">{prod.production}</h3>
-                <span className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+              <div className="flex items-center justify-between border-b border-[#0A0A0A]/10 pb-2.5">
+                <h3 className="font-serif text-xl text-[#0A0A0A]">{prod.production}</h3>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                   {prod.pressLinks?.length || 0} Links
                 </span>
               </div>
 
               {!prod.pressLinks || prod.pressLinks.length === 0 ? (
-                <p className="text-xs text-[#665E54]">No external press links attached yet.</p>
+                <p className="text-xs text-[#525252]">No external press links attached yet.</p>
               ) : (
                 <div className="space-y-2">
                   {prod.pressLinks.map((link) => (
                     <div
                       key={link.id}
-                      className="flex items-center justify-between gap-3 p-3 bg-[#F5F1E8] border border-[#1C1917]/10"
+                      className="flex items-center justify-between gap-3 p-3 bg-[#FFFFFF] border border-[#0A0A0A]/10"
                     >
                       <div className="min-w-0">
-                        <span className="text-xs font-medium text-[#1C1917] block">
+                        <span className="text-xs font-medium text-[#0A0A0A] block">
                           {link.label}{' '}
-                          <span className="text-[10px] uppercase tracking-wider text-[#9E472A] ml-1">
+                          <span className="text-[10px] uppercase tracking-wider text-[#0A0A0A] ml-1">
                             ({link.type})
                           </span>
                         </span>
@@ -173,7 +173,7 @@ export function PressLinksPage() {
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-[11px] text-[#665E54] hover:text-[#9E472A] truncate max-w-md"
+                          className="inline-flex items-center gap-1 text-[11px] text-[#525252] hover:text-[#0A0A0A] truncate max-w-md"
                         >
                           <span className="truncate">{link.url}</span>
                           <ExternalLink className="w-3 h-3 shrink-0" />
@@ -183,7 +183,7 @@ export function PressLinksPage() {
                       <button
                         type="button"
                         onClick={() => handleRemoveLink(prod.id, link.id)}
-                        className="p-2 text-[#665E54] hover:text-red-700 cursor-pointer shrink-0"
+                        className="p-2 text-[#525252] hover:text-red-700 cursor-pointer shrink-0"
                         aria-label={`Remove ${link.label}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />

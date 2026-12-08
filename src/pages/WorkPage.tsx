@@ -43,15 +43,15 @@ export function WorkPage() {
   }, [publishedProductions, selectedCategory]);
 
   return (
-    <div className="min-h-screen bg-monograph-paper text-[#1C1917]">
+    <div className="min-h-screen bg-monograph-paper text-[#0A0A0A]">
       <Navbar />
       <main className="pt-24 sm:pt-32 md:pt-40 pb-16 sm:pb-24">
         <div className="container-custom">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#1C1917]/12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#0A0A0A]/12">
             <div>
               <SectionLabel index="03">THEATRICAL &amp; PERFORMANCE ARCHIVE</SectionLabel>
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#1C1917] uppercase font-light mt-2 sm:mt-3 tracking-tight">
-                SELECTED <span className="italic text-[#9E472A]">WORK</span>
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#0A0A0A] uppercase font-light mt-2 sm:mt-3 tracking-tight">
+                SELECTED <span className="italic text-[#0A0A0A]">WORK</span>
               </h1>
             </div>
 
@@ -71,15 +71,15 @@ export function WorkPage() {
                     onClick={() => setSelectedCategory(category)}
                     className={`relative shrink-0 px-4 min-h-[40px] py-2 font-sans text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
                       isActive
-                        ? 'text-[#F5F1E8]'
-                        : 'text-[#665E54] hover:text-[#1C1917] border border-[#1C1917]/12 bg-[#ECE6DA]/40'
+                        ? 'text-[#FFFFFF]'
+                        : 'text-[#525252] hover:text-[#0A0A0A] border border-[#0A0A0A]/12 bg-[#F4F4F5]/40'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="work-filter-pill"
                         transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                        className="absolute inset-0 bg-[#1C1917]"
+                        className="absolute inset-0 bg-[#0A0A0A]"
                       />
                     )}
                     <span className="relative z-10">{category}</span>
@@ -90,7 +90,7 @@ export function WorkPage() {
           </div>
 
           {/* Editorial Production Rows */}
-          <div className="divide-y divide-[#1C1917]/10">
+          <div className="divide-y divide-[#0A0A0A]/10">
             {filteredProductions.map((prod, idx) => {
               const isEven = idx % 2 === 0;
               return (
@@ -107,20 +107,20 @@ export function WorkPage() {
                           aspectRatio="16/10"
                           framed
                           caption={prod.company || prod.category}
-                          className="shadow-[0_18px_45px_rgba(28,25,23,0.08)]"
+                          className="shadow-[0_18px_45px_rgba(10,10,10,0.08)]"
                         />
                       ) : (
-                        <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-6 sm:p-10 aspect-[16/10] flex flex-col justify-between group-hover:border-[#9E472A]/60 transition-colors">
-                          <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#665E54]">
+                        <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-6 sm:p-10 aspect-[16/10] flex flex-col justify-between group-hover:border-[#0A0A0A]/60 transition-colors">
+                          <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#525252]">
                             <span>{prod.category}</span>
-                            <ImageIcon className="w-4 h-4 text-[#9E472A]" />
+                            <ImageIcon className="w-4 h-4 text-[#0A0A0A]" />
                           </div>
                           <div className="space-y-1.5">
-                            <span className="font-serif text-3xl sm:text-4xl text-[#1C1917] block group-hover:text-[#9E472A] transition-colors">
+                            <span className="font-serif text-3xl sm:text-4xl text-[#0A0A0A] block group-hover:text-[#0A0A0A] transition-colors">
                               {prod.production}
                             </span>
                             {prod.venue && (
-                              <span className="font-sans text-xs text-[#665E54] block">
+                              <span className="font-sans text-xs text-[#525252] block">
                                 {prod.venue}
                               </span>
                             )}
@@ -132,49 +132,49 @@ export function WorkPage() {
 
                   <div className={`lg:col-span-6 space-y-4 sm:space-y-5 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
                     <div className="flex items-center gap-3">
-                      <span className="font-sans text-xs text-[#9E472A] tracking-[0.26em] font-semibold">
+                      <span className="font-sans text-xs text-[#0A0A0A] tracking-[0.26em] font-semibold">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="h-[1px] w-7 bg-[#1C1917]/20" />
-                      <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#665E54]">
+                      <span className="h-[1px] w-7 bg-[#0A0A0A]/20" />
+                      <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-[#525252]">
                         {prod.category}
                       </span>
                     </div>
 
                     <div>
                       <Link to={`/work/${prod.slug}`} className="group inline-block">
-                        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#1C1917] group-hover:text-[#9E472A] transition-colors font-light leading-tight">
+                        <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0A0A0A] group-hover:text-[#0A0A0A] transition-colors font-light leading-tight">
                           {prod.production}
                         </h2>
                       </Link>
                       {prod.subtitle && (
-                        <p className="font-sans text-xs tracking-[0.14em] uppercase text-[#9E472A] mt-1.5">
+                        <p className="font-sans text-xs tracking-[0.14em] uppercase text-[#0A0A0A] mt-1.5">
                           {prod.subtitle}
                         </p>
                       )}
                     </div>
 
-                    <p className="font-sans text-sm sm:text-base text-[#665E54] leading-relaxed line-clamp-4">
+                    <p className="font-sans text-sm sm:text-base text-[#525252] leading-relaxed line-clamp-4">
                       {prod.description}
                     </p>
 
-                    <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#1C1917]/10 font-sans">
+                    <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-[#0A0A0A]/10 font-sans">
                       {prod.character && (
                         <div>
-                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">ROLE</dt>
-                          <dd className="text-xs font-medium text-[#1C1917] mt-1">{prod.character}</dd>
+                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">ROLE</dt>
+                          <dd className="text-xs font-medium text-[#0A0A0A] mt-1">{prod.character}</dd>
                         </div>
                       )}
                       {prod.director && (
                         <div>
-                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">DIRECTOR</dt>
-                          <dd className="text-xs font-medium text-[#1C1917] mt-1">{prod.director}</dd>
+                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">DIRECTOR</dt>
+                          <dd className="text-xs font-medium text-[#0A0A0A] mt-1">{prod.director}</dd>
                         </div>
                       )}
                       {prod.year && (
                         <div>
-                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">YEAR</dt>
-                          <dd className="text-xs font-medium text-[#1C1917] mt-1">{prod.year}</dd>
+                          <dt className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">YEAR</dt>
+                          <dd className="text-xs font-medium text-[#0A0A0A] mt-1">{prod.year}</dd>
                         </div>
                       )}
                     </dl>
@@ -182,7 +182,7 @@ export function WorkPage() {
                     <div className="pt-2 flex flex-wrap items-center gap-3">
                       <Link
                         to={`/work/${prod.slug}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] transition-colors font-sans text-[11px] tracking-[0.18em] uppercase font-medium"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#0A0A0A] transition-colors font-sans text-[11px] tracking-[0.18em] uppercase font-medium"
                       >
                         <span>VIEW PRODUCTION</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
@@ -194,12 +194,12 @@ export function WorkPage() {
                           href={link.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#ECE6DA] border border-[#1C1917]/12 text-[10px] tracking-[0.16em] uppercase text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#F4F4F5] border border-[#0A0A0A]/12 text-[10px] tracking-[0.16em] uppercase text-[#0A0A0A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
                         >
                           {link.type === 'video' ? (
-                            <Play className="w-3 h-3 text-[#9E472A]" />
+                            <Play className="w-3 h-3 text-[#0A0A0A]" />
                           ) : (
-                            <ExternalLink className="w-3 h-3 text-[#9E472A]" />
+                            <ExternalLink className="w-3 h-3 text-[#0A0A0A]" />
                           )}
                           <span>{link.label}</span>
                         </a>

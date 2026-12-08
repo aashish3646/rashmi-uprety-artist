@@ -37,14 +37,14 @@ export function DashboardPage() {
           <>
             <Link
               to="/admin/theatre/new"
-              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#1C1917] text-[#F5F1E8] hover:bg-[#9E472A] transition-colors inline-flex items-center gap-2"
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#0A0A0A] text-[#FFFFFF] hover:bg-[#0A0A0A] transition-colors inline-flex items-center gap-2"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Production</span>
             </Link>
             <Link
               to="/"
-              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#ECE6DA] border border-[#1C1917]/15 text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors inline-flex items-center gap-2"
+              className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium bg-[#F4F4F5] border border-[#0A0A0A]/15 text-[#0A0A0A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors inline-flex items-center gap-2"
             >
               <span>Live Portfolio</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -89,69 +89,69 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
         <Link
           to="/admin/videos"
-          className="bg-[#ECE6DA] border border-[#1C1917]/12 p-4 flex items-center justify-between hover:border-[#9E472A] transition-colors group"
+          className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-4 flex items-center justify-between hover:border-[#0A0A0A] transition-colors group"
         >
           <div className="flex items-center gap-3">
-            <Video className="w-4 h-4 text-[#9E472A]" />
+            <Video className="w-4 h-4 text-[#0A0A0A]" />
             <div>
-              <span className="block text-xs font-medium text-[#1C1917]">Add Video URL</span>
-              <span className="block text-[11px] text-[#665E54]">YouTube, Shorts, or TikTok</span>
+              <span className="block text-xs font-medium text-[#0A0A0A]">Add Video URL</span>
+              <span className="block text-[11px] text-[#525252]">YouTube, Shorts, or TikTok</span>
             </div>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#665E54] group-hover:text-[#9E472A]" />
+          <ArrowUpRight className="w-4 h-4 text-[#525252] group-hover:text-[#0A0A0A]" />
         </Link>
 
         <Link
           to="/admin/gallery"
-          className="bg-[#ECE6DA] border border-[#1C1917]/12 p-4 flex items-center justify-between hover:border-[#9E472A] transition-colors group"
+          className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-4 flex items-center justify-between hover:border-[#0A0A0A] transition-colors group"
         >
           <div className="flex items-center gap-3">
-            <ImageIcon className="w-4 h-4 text-[#9E472A]" />
+            <ImageIcon className="w-4 h-4 text-[#0A0A0A]" />
             <div>
-              <span className="block text-xs font-medium text-[#1C1917]">Upload Gallery Moments</span>
-              <span className="block text-[11px] text-[#665E54]">Create topics &amp; upload photos</span>
+              <span className="block text-xs font-medium text-[#0A0A0A]">Upload Gallery Moments</span>
+              <span className="block text-[11px] text-[#525252]">Create topics &amp; upload photos</span>
             </div>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#665E54] group-hover:text-[#9E472A]" />
+          <ArrowUpRight className="w-4 h-4 text-[#525252] group-hover:text-[#0A0A0A]" />
         </Link>
 
         <Link
           to="/admin/press"
-          className="bg-[#ECE6DA] border border-[#1C1917]/12 p-4 flex items-center justify-between hover:border-[#9E472A] transition-colors group"
+          className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-4 flex items-center justify-between hover:border-[#0A0A0A] transition-colors group"
         >
           <div className="flex items-center gap-3">
-            <Link2 className="w-4 h-4 text-[#9E472A]" />
+            <Link2 className="w-4 h-4 text-[#0A0A0A]" />
             <div>
-              <span className="block text-xs font-medium text-[#1C1917]">Manage Press &amp; Links</span>
-              <span className="block text-[11px] text-[#665E54]">News, interviews &amp; articles</span>
+              <span className="block text-xs font-medium text-[#0A0A0A]">Manage Press &amp; Links</span>
+              <span className="block text-[11px] text-[#525252]">News, interviews &amp; articles</span>
             </div>
           </div>
-          <ArrowUpRight className="w-4 h-4 text-[#665E54] group-hover:text-[#9E472A]" />
+          <ArrowUpRight className="w-4 h-4 text-[#525252] group-hover:text-[#0A0A0A]" />
         </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
         {/* Productions Status */}
-        <div className="lg:col-span-7 bg-[#ECE6DA] border border-[#1C1917]/12 p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#1C1917]/10 pb-4">
+        <div className="lg:col-span-7 bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 sm:p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#0A0A0A]/10 pb-4">
             <div>
-              <h2 className="text-xl font-serif font-light text-[#1C1917]">
+              <h2 className="text-xl font-serif font-light text-[#0A0A0A]">
                 Productions Archive
               </h2>
-              <p className="text-xs text-[#665E54] font-sans">
+              <p className="text-xs text-[#525252] font-sans">
                 Toggle publication status or edit credits and photos
               </p>
             </div>
             <Link
               to="/admin/theatre"
-              className="text-[11px] tracking-[0.18em] uppercase font-medium text-[#9E472A] hover:underline flex items-center gap-1"
+              className="text-[11px] tracking-[0.18em] uppercase font-medium text-[#0A0A0A] hover:underline flex items-center gap-1"
             >
               <span>Manage All</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="divide-y divide-[#1C1917]/10">
+          <div className="divide-y divide-[#0A0A0A]/10">
             {[...productions]
               .sort((a, b) => a.sortOrder - b.sortOrder)
               .map((prod) => (
@@ -160,10 +160,10 @@ export function DashboardPage() {
                   className="py-3.5 flex flex-wrap items-center justify-between gap-3 font-sans"
                 >
                   <div className="min-w-0">
-                    <span className="text-sm font-medium text-[#1C1917] block truncate">
+                    <span className="text-sm font-medium text-[#0A0A0A] block truncate">
                       {prod.production}
                     </span>
-                    <span className="text-[11px] text-[#665E54]">{prod.category}</span>
+                    <span className="text-[11px] text-[#525252]">{prod.category}</span>
                   </div>
 
                   <div className="flex items-center gap-3">
@@ -176,7 +176,7 @@ export function DashboardPage() {
                     </button>
                     <Link
                       to={`/admin/theatre/${prod.id}`}
-                      className="text-[11px] tracking-[0.16em] uppercase text-[#1C1917] hover:text-[#9E472A] underline"
+                      className="text-[11px] tracking-[0.16em] uppercase text-[#0A0A0A] hover:text-[#0A0A0A] underline"
                     >
                       Edit
                     </Link>
@@ -187,16 +187,16 @@ export function DashboardPage() {
         </div>
 
         {/* Recent Content Updates */}
-        <div className="lg:col-span-5 bg-[#ECE6DA] border border-[#1C1917]/12 p-5 sm:p-6 space-y-4">
-          <div className="border-b border-[#1C1917]/10 pb-3">
-            <h2 className="text-xl font-serif font-light text-[#1C1917]">Recent Content Updates</h2>
+        <div className="lg:col-span-5 bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 sm:p-6 space-y-4">
+          <div className="border-b border-[#0A0A0A]/10 pb-3">
+            <h2 className="text-xl font-serif font-light text-[#0A0A0A]">Recent Content Updates</h2>
           </div>
 
           <div className="space-y-3.5">
             {activities.slice(0, 6).map((act) => (
-              <div key={act.id} className="text-xs font-sans space-y-0.5 border-l-2 border-[#9E472A]/40 pl-3">
-                <p className="text-[#1C1917]">{act.text}</p>
-                <div className="flex items-center gap-2 text-[10px] tracking-wider uppercase text-[#665E54]">
+              <div key={act.id} className="text-xs font-sans space-y-0.5 border-l-2 border-[#0A0A0A]/40 pl-3">
+                <p className="text-[#0A0A0A]">{act.text}</p>
+                <div className="flex items-center gap-2 text-[10px] tracking-wider uppercase text-[#525252]">
                   <span>{act.time}</span>
                   <span>·</span>
                   <span>{act.user}</span>

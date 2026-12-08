@@ -40,7 +40,7 @@ export function TheatreListPage() {
           <button
             type="button"
             onClick={() => moveProduction(item.id, -1)}
-            className="p-1.5 border border-[#1C1917]/12 text-[#1C1917] hover:border-[#9E472A] cursor-pointer"
+            className="p-1.5 border border-[#0A0A0A]/12 text-[#0A0A0A] hover:border-[#0A0A0A] cursor-pointer"
             aria-label="Move up"
           >
             <ArrowUp className="w-3 h-3" />
@@ -48,7 +48,7 @@ export function TheatreListPage() {
           <button
             type="button"
             onClick={() => moveProduction(item.id, 1)}
-            className="p-1.5 border border-[#1C1917]/12 text-[#1C1917] hover:border-[#9E472A] cursor-pointer"
+            className="p-1.5 border border-[#0A0A0A]/12 text-[#0A0A0A] hover:border-[#0A0A0A] cursor-pointer"
             aria-label="Move down"
           >
             <ArrowDown className="w-3 h-3" />
@@ -61,7 +61,7 @@ export function TheatreListPage() {
       header: 'Production',
       render: (item) => (
         <div className="flex items-center gap-3">
-          <div className="w-12 h-14 bg-[#E2DACB] overflow-hidden border border-[#1C1917]/10 shrink-0 flex items-center justify-center">
+          <div className="w-12 h-14 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10 shrink-0 flex items-center justify-center">
             {item.featuredImage ? (
               <img
                 src={item.featuredImage}
@@ -69,12 +69,12 @@ export function TheatreListPage() {
                 className="w-full h-full object-cover object-[center_20%]"
               />
             ) : (
-              <ImageIcon className="w-4 h-4 text-[#665E54]" />
+              <ImageIcon className="w-4 h-4 text-[#525252]" />
             )}
           </div>
           <div>
-            <span className="font-medium text-[#1C1917] block">{item.production}</span>
-            <span className="text-[11px] uppercase tracking-wider text-[#665E54]">
+            <span className="font-medium text-[#0A0A0A] block">{item.production}</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#525252]">
               {item.category}
             </span>
           </div>
@@ -107,8 +107,8 @@ export function TheatreListPage() {
             onClick={() => toggleProductionFeatured(item.id)}
             className={`p-1.5 border transition-colors cursor-pointer ${
               item.featured
-                ? 'bg-[#9E472A] text-[#F5F1E8] border-[#9E472A]'
-                : 'border-[#1C1917]/12 text-[#665E54] hover:text-[#9E472A]'
+                ? 'bg-[#0A0A0A] text-[#FFFFFF] border-[#0A0A0A]'
+                : 'border-[#0A0A0A]/12 text-[#525252] hover:text-[#0A0A0A]'
             }`}
             aria-label="Toggle featured"
           >
@@ -116,14 +116,14 @@ export function TheatreListPage() {
           </button>
           <Link
             to={`/admin/theatre/${item.id}`}
-            className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#9E472A] hover:underline"
+            className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#0A0A0A] hover:underline"
           >
             Edit
           </Link>
           <button
             type="button"
             onClick={() => setDeleteTarget(item)}
-            className="text-[#665E54] hover:text-red-700 p-1 cursor-pointer"
+            className="text-[#525252] hover:text-red-700 p-1 cursor-pointer"
             aria-label={`Delete ${item.production}`}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -142,7 +142,7 @@ export function TheatreListPage() {
         actions={
           <Link
             to="/admin/theatre/new"
-            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2"
+            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#FFFFFF] bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Production</span>
@@ -152,7 +152,7 @@ export function TheatreListPage() {
 
       <FilterBar>
         <SearchBar value={search} onChange={setSearch} placeholder="Search by title, role, or venue..." />
-        <span className="text-[11px] tracking-[0.18em] uppercase text-[#665E54]">
+        <span className="text-[11px] tracking-[0.18em] uppercase text-[#525252]">
           {filtered.length} Productions
         </span>
       </FilterBar>

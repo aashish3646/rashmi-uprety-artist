@@ -43,8 +43,8 @@ export function Hero() {
               transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="flex items-center gap-3"
             >
-              <span className="w-7 h-[1px] bg-[#9E472A]" aria-hidden="true" />
-              <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#9E472A] font-medium">
+              <span className="w-7 h-[1px] bg-[#0A0A0A]" aria-hidden="true" />
+              <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.26em] uppercase text-[#0A0A0A] font-medium">
                 {homeConfig.heroSubtitle}
               </span>
             </motion.div>
@@ -55,8 +55,8 @@ export function Hero() {
               transition={{ duration: 0.85, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-2"
             >
-              <h1 className="font-serif text-[2.4rem] sm:text-6xl xl:text-[5rem] tracking-[-0.02em] leading-[0.94] text-[#1C1917] uppercase font-light">
-                RASHMI <span className="italic text-[#9E472A]">UPRETY</span>
+              <h1 className="font-serif text-[2.4rem] sm:text-6xl xl:text-[5rem] tracking-[-0.02em] leading-[0.94] text-[#0A0A0A] uppercase font-light">
+                RASHMI <span className="italic text-[#0A0A0A]">UPRETY</span>
               </h1>
             </motion.div>
 
@@ -64,10 +64,10 @@ export function Hero() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-2.5 sm:space-y-3 max-w-xl font-sans text-[13px] sm:text-sm text-[#1C1917]/85 leading-relaxed"
+              className="space-y-2.5 sm:space-y-3 max-w-xl font-sans text-[13px] sm:text-sm text-[#0A0A0A]/85 leading-relaxed"
             >
               {artistProfile.introParagraphs.map((para, idx) => (
-                <p key={idx} className={idx === 0 ? 'text-sm sm:text-base text-[#1C1917] font-normal' : 'text-[#665E54]'}>
+                <p key={idx} className={idx === 0 ? 'text-sm sm:text-base text-[#0A0A0A] font-normal' : 'text-[#525252]'}>
                   {para}
                 </p>
               ))}
@@ -78,52 +78,52 @@ export function Hero() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="bg-[#ECE6DA]/85 border border-[#1C1917]/12 p-4 sm:p-5 space-y-3.5 max-w-xl"
+              className="bg-[#F4F4F5]/85 border border-[#0A0A0A]/12 p-4 sm:p-5 space-y-3.5 max-w-xl"
             >
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pb-3 border-b border-[#1C1917]/10 font-sans">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pb-3 border-b border-[#0A0A0A]/10 font-sans">
                 <div>
-                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                     HEIGHT
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                  <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                     {artistProfile.height}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                     WEIGHT
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                  <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                     {artistProfile.weight}
                   </span>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+                  <span className="block text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                     COMPLEXION
                   </span>
-                  <span className="text-xs sm:text-sm font-medium text-[#1C1917]">
+                  <span className="text-xs sm:text-sm font-medium text-[#0A0A0A]">
                     {artistProfile.complexion}
                   </span>
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-2 gap-x-5 text-xs font-sans text-[#1C1917]">
-                <span className="inline-flex items-center gap-1.5 text-[#665E54]">
-                  <MapPin className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-y-2 gap-x-5 text-xs font-sans text-[#0A0A0A]">
+                <span className="inline-flex items-center gap-1.5 text-[#525252]">
+                  <MapPin className="w-3.5 h-3.5 text-[#0A0A0A] shrink-0" />
                   <span>{artistProfile.location}</span>
                 </span>
                 <a
                   href={telHref}
-                  className="inline-flex items-center gap-1.5 hover:text-[#9E472A] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0A0A0A] transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
+                  <Phone className="w-3.5 h-3.5 text-[#0A0A0A] shrink-0" />
                   <span>{artistProfile.contact}</span>
                 </a>
                 <a
                   href={mailHref}
-                  className="inline-flex items-center gap-1.5 hover:text-[#9E472A] transition-colors break-all"
+                  className="inline-flex items-center gap-1.5 hover:text-[#0A0A0A] transition-colors break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#9E472A] shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-[#0A0A0A] shrink-0" />
                   <span>{artistProfile.email}</span>
                 </a>
               </div>
@@ -137,20 +137,20 @@ export function Hero() {
               className="pt-1 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
             >
               <Button
-                to="/work"
+                to="/theatre"
                 variant="primary"
                 className="w-full sm:w-auto"
-                ariaLabel="Explore Rashmi Uprety work"
+                ariaLabel="Explore Rashmi Uprety theatre productions"
               >
-                {homeConfig.ctaLabel || 'EXPLORE MY WORK →'}
+                {homeConfig.ctaLabel || 'EXPLORE THEATRE →'}
               </Button>
               <Button
-                to="/contact"
+                to="/resume"
                 variant="outline"
                 className="w-full sm:w-auto"
-                ariaLabel="Contact or collaborate with Rashmi Uprety"
+                ariaLabel="View Rashmi Uprety resume"
               >
-                CONTACT / COLLABORATE
+                VIEW RESUME
               </Button>
             </motion.div>
           </div>
@@ -163,7 +163,7 @@ export function Hero() {
             className="lg:col-span-6 order-1 lg:order-2"
           >
             <div
-              className="bg-[#ECE6DA] p-2.5 sm:p-4 border border-[#1C1917]/12 shadow-[0_24px_60px_rgba(28,25,23,0.1)] max-w-lg mx-auto lg:ml-auto"
+              className="bg-[#F4F4F5] p-2.5 sm:p-4 border border-[#0A0A0A]/12 shadow-[0_24px_60px_rgba(10,10,10,0.1)] max-w-lg mx-auto lg:ml-auto"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
@@ -189,7 +189,7 @@ export function Hero() {
                 <button
                   type="button"
                   onClick={() => setIsPaused((p) => !p)}
-                  className="absolute top-3 right-3 z-10 w-9 h-9 bg-[#1C1917]/65 backdrop-blur-sm text-[#F5F1E8] hover:bg-[#9E472A] transition-colors flex items-center justify-center cursor-pointer"
+                  className="absolute top-3 right-3 z-10 w-9 h-9 bg-[#0A0A0A]/65 backdrop-blur-sm text-[#FFFFFF] hover:bg-[#0A0A0A] transition-colors flex items-center justify-center cursor-pointer"
                   aria-label={isPaused ? 'Resume portrait slideshow' : 'Pause portrait slideshow'}
                 >
                   {isPaused ? <Play className="w-3.5 h-3.5 ml-0.5" /> : <Pause className="w-3.5 h-3.5" />}
@@ -198,12 +198,12 @@ export function Hero() {
 
               <div className="pt-3 px-1 flex items-center justify-between gap-3 font-sans">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#9E472A] font-medium shrink-0">
+                  <span className="text-[10px] tracking-[0.2em] uppercase text-[#0A0A0A] font-medium shrink-0">
                     {String(currentSlide + 1).padStart(2, '0')} /{' '}
                     {String(HERO_SOLO_SLIDES.length).padStart(2, '0')}
                   </span>
-                  <span className="text-[#1C1917]/25">·</span>
-                  <span className="text-[10px] tracking-[0.18em] uppercase text-[#665E54] truncate">
+                  <span className="text-[#0A0A0A]/25">·</span>
+                  <span className="text-[10px] tracking-[0.18em] uppercase text-[#525252] truncate">
                     {activeSlide.caption}
                   </span>
                 </div>
@@ -217,8 +217,8 @@ export function Hero() {
                       aria-label={`View portrait ${idx + 1}`}
                       className={`h-1.5 transition-all duration-300 cursor-pointer ${
                         idx === currentSlide
-                          ? 'w-5 bg-[#9E472A]'
-                          : 'w-1.5 bg-[#1C1917]/25 hover:bg-[#1C1917]/50'
+                          ? 'w-5 bg-[#0A0A0A]'
+                          : 'w-1.5 bg-[#0A0A0A]/25 hover:bg-[#0A0A0A]/50'
                       }`}
                     />
                   ))}

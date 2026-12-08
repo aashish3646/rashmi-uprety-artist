@@ -28,7 +28,7 @@ export function ProjectListPage() {
       header: 'Project',
       render: (item) => (
         <div className="flex items-center gap-3">
-          <div className="w-11 h-14 bg-[#E2DACB] overflow-hidden border border-[#1C1917]/10 shrink-0">
+          <div className="w-11 h-14 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10 shrink-0">
             <img
               src={item.featuredImage}
               alt={item.title}
@@ -36,8 +36,8 @@ export function ProjectListPage() {
             />
           </div>
           <div>
-            <span className="font-medium text-[#1C1917] block">{item.title}</span>
-            <span className="text-[11px] uppercase tracking-wider text-[#665E54]">
+            <span className="font-medium text-[#0A0A0A] block">{item.title}</span>
+            <span className="text-[11px] uppercase tracking-wider text-[#525252]">
               {item.category}
             </span>
           </div>
@@ -58,14 +58,14 @@ export function ProjectListPage() {
         <div className="flex items-center gap-3">
           <Link
             to={`/admin/projects/${item.id}`}
-            className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#9E472A] hover:underline"
+            className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#0A0A0A] hover:underline"
           >
             Edit
           </Link>
           <button
             type="button"
             onClick={() => setDeleteTarget(item)}
-            className="text-[#665E54] hover:text-red-700 p-1 cursor-pointer"
+            className="text-[#525252] hover:text-red-700 p-1 cursor-pointer"
             aria-label={`Delete ${item.title}`}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -84,7 +84,7 @@ export function ProjectListPage() {
         actions={
           <Link
             to="/admin/projects/new"
-            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#F5F1E8] bg-[#1C1917] hover:bg-[#9E472A] transition-colors flex items-center gap-2"
+            className="px-4 py-2.5 text-[11px] tracking-[0.18em] uppercase font-medium text-[#FFFFFF] bg-[#0A0A0A] hover:bg-[#0A0A0A] transition-colors flex items-center gap-2"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Project</span>
@@ -94,7 +94,7 @@ export function ProjectListPage() {
 
       <FilterBar>
         <SearchBar value={search} onChange={setSearch} placeholder="Search projects by title or role..." />
-        <span className="text-[11px] tracking-[0.18em] uppercase text-[#665E54]">
+        <span className="text-[11px] tracking-[0.18em] uppercase text-[#525252]">
           {filtered.length} Credits
         </span>
       </FilterBar>

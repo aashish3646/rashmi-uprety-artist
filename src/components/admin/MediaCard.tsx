@@ -12,10 +12,10 @@ export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProp
     <button
       type="button"
       onClick={() => onSelect && onSelect(asset)}
-      className={`group w-full text-left relative bg-[#ECE6DA] border p-2 transition-all duration-200 cursor-pointer ${
+      className={`group w-full text-left relative bg-[#F4F4F5] border p-2 transition-all duration-200 cursor-pointer ${
         isSelected
-          ? 'border-[#9E472A] ring-1 ring-[#9E472A] shadow-md'
-          : 'border-[#1C1917]/12 hover:border-[#9E472A]/60'
+          ? 'border-[#0A0A0A] ring-1 ring-[#0A0A0A] shadow-md'
+          : 'border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60'
       }`}
     >
       <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden relative">
@@ -27,11 +27,11 @@ export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProp
         />
         <div className="absolute top-2 right-2 flex items-center gap-1">
           {asset.isFeatured && (
-            <span className="bg-[#9E472A] text-[#F5F1E8] p-1" title="Featured">
+            <span className="bg-[#0A0A0A] text-[#FFFFFF] p-1" title="Featured">
               <Star className="w-3 h-3 fill-current" />
             </span>
           )}
-          <span className="bg-[#1C1917]/80 text-[#F5F1E8] p-1">
+          <span className="bg-[#0A0A0A]/80 text-[#FFFFFF] p-1">
             {asset.type === 'video' ? (
               <Video className="w-3 h-3" />
             ) : (
@@ -39,7 +39,7 @@ export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProp
             )}
           </span>
           {isSelected && (
-            <span className="bg-[#F5F1E8] text-[#9E472A] p-0.5 rounded-full">
+            <span className="bg-[#FFFFFF] text-[#0A0A0A] p-0.5 rounded-full">
               <CheckCircle2 className="w-4 h-4" />
             </span>
           )}
@@ -47,10 +47,10 @@ export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProp
       </div>
 
       <div className="pt-2.5 px-0.5 space-y-0.5">
-        <p className="text-[11px] font-medium text-[#1C1917] font-sans truncate">
+        <p className="text-[11px] font-medium text-[#0A0A0A] font-sans truncate">
           {asset.project || asset.filename}
         </p>
-        <div className="flex items-center justify-between text-[10px] tracking-wider uppercase text-[#665E54] font-sans">
+        <div className="flex items-center justify-between text-[10px] tracking-wider uppercase text-[#525252] font-sans">
           <span>{asset.category}</span>
           <span>{asset.size}</span>
         </div>

@@ -82,7 +82,7 @@ const PressLinksPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen bg-[#F5F1E8] text-[#1C1917] flex items-center justify-center font-sans text-xs tracking-[0.24em] uppercase">
+    <div className="min-h-screen bg-[#FFFFFF] text-[#0A0A0A] flex items-center justify-center font-sans text-xs tracking-[0.24em] uppercase">
       Loading…
     </div>
   );
@@ -99,6 +99,7 @@ export function App() {
             <Routes>
               {/* Public Website Routes */}
               <Route path="/" element={<HomePage />} />
+              <Route path="/resume" element={<AboutPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/work" element={<WorkPage />} />
               <Route path="/work/:slug" element={<ProductionDetailPage />} />

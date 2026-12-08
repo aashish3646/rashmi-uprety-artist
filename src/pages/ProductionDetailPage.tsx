@@ -26,15 +26,15 @@ export function ProductionDetailPage() {
 
   if (!production) {
     return (
-      <div className="min-h-screen bg-monograph-paper text-[#1C1917] flex flex-col">
+      <div className="min-h-screen bg-monograph-paper text-[#0A0A0A] flex flex-col">
         <Navbar />
         <main className="flex-1 pt-32 pb-24 flex items-center justify-center">
           <div className="container-custom max-w-xl text-center space-y-6">
             <SectionLabel>ARCHIVE</SectionLabel>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#1C1917]">
+            <h1 className="font-serif text-4xl sm:text-5xl text-[#0A0A0A]">
               Production Not Found
             </h1>
-            <p className="font-sans text-sm text-[#665E54]">
+            <p className="font-sans text-sm text-[#525252]">
               The requested production could not be located in the portfolio archive.
             </p>
             <Button to="/work" variant="primary">
@@ -67,7 +67,7 @@ export function ProductionDetailPage() {
   ].filter((c) => Boolean(c.value && c.value.trim()));
 
   return (
-    <div className="min-h-screen bg-monograph-paper text-[#1C1917]">
+    <div className="min-h-screen bg-monograph-paper text-[#0A0A0A]">
       <Navbar />
       <main className="pt-24 sm:pt-32 md:pt-36 pb-16 sm:pb-24">
         <div className="container-custom">
@@ -75,7 +75,7 @@ export function ProductionDetailPage() {
           <div className="mb-6 sm:mb-8">
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.2em] uppercase text-[#665E54] hover:text-[#9E472A] transition-colors"
+              className="inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.2em] uppercase text-[#525252] hover:text-[#0A0A0A] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Work Archive</span>
@@ -83,13 +83,13 @@ export function ProductionDetailPage() {
           </div>
 
           {/* Header */}
-          <div className="pb-8 sm:pb-12 border-b border-[#1C1917]/12 space-y-4">
+          <div className="pb-8 sm:pb-12 border-b border-[#0A0A0A]/12 space-y-4">
             <SectionLabel>{production.category}</SectionLabel>
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-[#1C1917] font-light tracking-tight leading-[1.02]">
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl text-[#0A0A0A] font-light tracking-tight leading-[1.02]">
               {production.production}
             </h1>
             {production.subtitle && (
-              <p className="font-sans text-xs sm:text-sm tracking-[0.18em] uppercase text-[#9E472A]">
+              <p className="font-sans text-xs sm:text-sm tracking-[0.18em] uppercase text-[#0A0A0A]">
                 {production.subtitle}
               </p>
             )}
@@ -106,19 +106,19 @@ export function ProductionDetailPage() {
                   framed
                   priority
                   caption={production.company || production.production}
-                  className="shadow-[0_20px_50px_rgba(28,25,23,0.08)]"
+                  className="shadow-[0_20px_50px_rgba(10,10,10,0.08)]"
                 />
               ) : (
-                <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-8 sm:p-12 aspect-[16/10] flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#665E54]">
+                <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-8 sm:p-12 aspect-[16/10] flex flex-col justify-between">
+                  <div className="flex items-center justify-between text-[10px] tracking-[0.22em] uppercase text-[#525252]">
                     <span>PRODUCTION ARCHIVE</span>
-                    <ImageIcon className="w-4 h-4 text-[#9E472A]" />
+                    <ImageIcon className="w-4 h-4 text-[#0A0A0A]" />
                   </div>
                   <div className="space-y-2">
-                    <span className="font-serif text-3xl sm:text-4xl text-[#1C1917] block">
+                    <span className="font-serif text-3xl sm:text-4xl text-[#0A0A0A] block">
                       {production.production}
                     </span>
-                    <span className="font-sans text-xs text-[#665E54] block">
+                    <span className="font-sans text-xs text-[#525252] block">
                       Production photography can be uploaded and assigned anytime via the Studio CMS.
                     </span>
                   </div>
@@ -128,22 +128,22 @@ export function ProductionDetailPage() {
 
             {/* Description & Verified Credits */}
             <div className="lg:col-span-6 space-y-8">
-              <div className="space-y-4 font-sans text-sm sm:text-base text-[#1C1917]/85 leading-relaxed whitespace-pre-line">
+              <div className="space-y-4 font-sans text-sm sm:text-base text-[#0A0A0A]/85 leading-relaxed whitespace-pre-line">
                 {production.description}
               </div>
 
               {credits.length > 0 && (
-                <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-6 space-y-4">
-                  <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#9E472A] font-medium">
+                <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-6 space-y-4">
+                  <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#0A0A0A] font-medium">
                     PRODUCTION CREDITS
                   </span>
                   <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
                     {credits.map((credit) => (
                       <div key={credit.label}>
-                        <dt className="text-[10px] tracking-[0.2em] uppercase text-[#665E54]">
+                        <dt className="text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                           {credit.label}
                         </dt>
-                        <dd className="text-xs sm:text-sm font-medium text-[#1C1917] mt-1">
+                        <dd className="text-xs sm:text-sm font-medium text-[#0A0A0A] mt-1">
                           {credit.value}
                         </dd>
                       </div>
@@ -154,7 +154,7 @@ export function ProductionDetailPage() {
 
               {production.pressLinks && production.pressLinks.length > 0 && (
                 <div className="space-y-3">
-                  <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#665E54]">
+                  <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#525252]">
                     PRESS &amp; EXTERNAL COVERAGE
                   </span>
                   <div className="flex flex-wrap gap-2.5">
@@ -164,12 +164,12 @@ export function ProductionDetailPage() {
                         href={link.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#ECE6DA] border border-[#1C1917]/15 text-[11px] tracking-[0.16em] uppercase text-[#1C1917] hover:border-[#9E472A] hover:text-[#9E472A] transition-colors"
+                        className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#F4F4F5] border border-[#0A0A0A]/15 text-[11px] tracking-[0.16em] uppercase text-[#0A0A0A] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors"
                       >
                         {link.type === 'video' ? (
-                          <Play className="w-3 h-3 text-[#9E472A]" />
+                          <Play className="w-3 h-3 text-[#0A0A0A]" />
                         ) : (
-                          <ExternalLink className="w-3 h-3 text-[#9E472A]" />
+                          <ExternalLink className="w-3 h-3 text-[#0A0A0A]" />
                         )}
                         <span>{link.label}</span>
                       </a>
@@ -182,7 +182,7 @@ export function ProductionDetailPage() {
 
           {/* Production Gallery */}
           {production.galleryImages && production.galleryImages.length > 0 && (
-            <section className="pt-10 sm:pt-14 border-t border-[#1C1917]/10 space-y-6">
+            <section className="pt-10 sm:pt-14 border-t border-[#0A0A0A]/10 space-y-6">
               <SectionLabel>PRODUCTION PHOTOGRAPHS</SectionLabel>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {production.galleryImages.map((imgSrc, idx) => (
@@ -200,7 +200,7 @@ export function ProductionDetailPage() {
 
           {/* Embedded Related Videos */}
           {relatedVideos.length > 0 && (
-            <section className="pt-12 sm:pt-16 mt-12 border-t border-[#1C1917]/10 space-y-6">
+            <section className="pt-12 sm:pt-16 mt-12 border-t border-[#0A0A0A]/10 space-y-6">
               <SectionLabel>RELATED VIDEO</SectionLabel>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {relatedVideos.map((vid) => (
@@ -212,12 +212,12 @@ export function ProductionDetailPage() {
 
           {/* Related Productions */}
           {relatedProductions.length > 0 && (
-            <section className="pt-12 sm:pt-16 mt-12 border-t border-[#1C1917]/10 space-y-6">
+            <section className="pt-12 sm:pt-16 mt-12 border-t border-[#0A0A0A]/10 space-y-6">
               <div className="flex items-center justify-between">
                 <SectionLabel>MORE FROM THE ARCHIVE</SectionLabel>
                 <Link
                   to="/work"
-                  className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#9E472A] hover:underline"
+                  className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#0A0A0A] hover:underline"
                 >
                   All Productions →
                 </Link>
@@ -227,15 +227,15 @@ export function ProductionDetailPage() {
                   <Link
                     key={rel.id}
                     to={`/work/${rel.slug}`}
-                    className="group bg-[#ECE6DA] border border-[#1C1917]/12 p-5 hover:border-[#9E472A] transition-colors space-y-2"
+                    className="group bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 hover:border-[#0A0A0A] transition-colors space-y-2"
                   >
-                    <span className="block font-sans text-[10px] tracking-[0.2em] uppercase text-[#9E472A]">
+                    <span className="block font-sans text-[10px] tracking-[0.2em] uppercase text-[#0A0A0A]">
                       {rel.category}
                     </span>
-                    <h3 className="font-serif text-2xl text-[#1C1917] group-hover:text-[#9E472A] transition-colors">
+                    <h3 className="font-serif text-2xl text-[#0A0A0A] group-hover:text-[#0A0A0A] transition-colors">
                       {rel.production}
                     </h3>
-                    <span className="block font-sans text-xs text-[#665E54]">
+                    <span className="block font-sans text-xs text-[#525252]">
                       {rel.character}
                     </span>
                   </Link>

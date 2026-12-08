@@ -134,28 +134,28 @@ export function GalleryPage() {
   }, [lightboxIndex, handleNext, handlePrev]);
 
   return (
-    <div className="min-h-screen bg-monograph-paper text-[#1C1917]">
+    <div className="min-h-screen bg-monograph-paper text-[#0A0A0A]">
       <Navbar />
       <main className="pt-24 sm:pt-32 md:pt-40 pb-16 sm:pb-24">
         <div className="container-custom">
           {/* Header & View Mode Switch */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#1C1917]/12 mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-[#0A0A0A]/12 mb-8">
             <div>
               <SectionLabel index="05">CURATED MOMENTS &amp; STILLS</SectionLabel>
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#1C1917] uppercase font-light mt-2 sm:mt-3 tracking-tight">
-                PHOTO <span className="italic text-[#9E472A]">GALLERY</span>
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#0A0A0A] uppercase font-light mt-2 sm:mt-3 tracking-tight">
+                PHOTO <span className="italic text-[#0A0A0A]">GALLERY</span>
               </h1>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="inline-flex border border-[#1C1917]/15 bg-[#ECE6DA] p-1">
+              <div className="inline-flex border border-[#0A0A0A]/15 bg-[#F4F4F5] p-1">
                 <button
                   type="button"
                   onClick={() => setViewMode('moments')}
                   className={`px-3.5 sm:px-4 min-h-[38px] inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
                     viewMode === 'moments'
-                      ? 'bg-[#1C1917] text-[#F5F1E8]'
-                      : 'text-[#665E54] hover:text-[#1C1917]'
+                      ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                      : 'text-[#525252] hover:text-[#0A0A0A]'
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
@@ -166,8 +166,8 @@ export function GalleryPage() {
                   onClick={() => setViewMode('archive')}
                   className={`px-3.5 sm:px-4 min-h-[38px] inline-flex items-center gap-2 font-sans text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer ${
                     viewMode === 'archive'
-                      ? 'bg-[#1C1917] text-[#F5F1E8]'
-                      : 'text-[#665E54] hover:text-[#1C1917]'
+                      ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                      : 'text-[#525252] hover:text-[#0A0A0A]'
                   }`}
                 >
                   <Grid className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export function GalleryPage() {
               {isAuthenticated && (
                 <Link
                   to="/admin/gallery"
-                  className="px-3.5 min-h-[46px] inline-flex items-center gap-1.5 border border-[#9E472A]/40 bg-[#9E472A]/10 text-[#9E472A] hover:bg-[#9E472A] hover:text-[#F5F1E8] transition-colors font-sans text-[11px] tracking-[0.18em] uppercase"
+                  className="px-3.5 min-h-[46px] inline-flex items-center gap-1.5 border border-[#0A0A0A]/40 bg-[#0A0A0A]/10 text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF] transition-colors font-sans text-[11px] tracking-[0.18em] uppercase"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Curate Topics</span>
@@ -203,8 +203,8 @@ export function GalleryPage() {
                   onClick={() => setSelectedTopicId('all')}
                   className={`relative shrink-0 px-4 min-h-[40px] py-2 font-sans text-[11px] tracking-[0.2em] uppercase transition-colors cursor-pointer ${
                     selectedTopicId === 'all'
-                      ? 'bg-[#1C1917] text-[#F5F1E8]'
-                      : 'text-[#665E54] hover:text-[#1C1917] border border-[#1C1917]/12 bg-[#ECE6DA]/40'
+                      ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                      : 'text-[#525252] hover:text-[#0A0A0A] border border-[#0A0A0A]/12 bg-[#F4F4F5]/40'
                   }`}
                 >
                   All Topics ({publishedCollections.length})
@@ -220,8 +220,8 @@ export function GalleryPage() {
                       onClick={() => setSelectedTopicId(col.id)}
                       className={`relative shrink-0 px-4 min-h-[40px] py-2 font-sans text-[11px] tracking-[0.2em] uppercase transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#1C1917] text-[#F5F1E8]'
-                          : 'text-[#665E54] hover:text-[#1C1917] border border-[#1C1917]/12 bg-[#ECE6DA]/40'
+                          ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                          : 'text-[#525252] hover:text-[#0A0A0A] border border-[#0A0A0A]/12 bg-[#F4F4F5]/40'
                       }`}
                     >
                       {col.topic}
@@ -231,7 +231,7 @@ export function GalleryPage() {
               </div>
 
               {/* Topic Chapters */}
-              <div className="divide-y divide-[#1C1917]/12 space-y-12 sm:space-y-16">
+              <div className="divide-y divide-[#0A0A0A]/12 space-y-12 sm:space-y-16">
                 {visibleCollections.map((collection, colIdx) => (
                   <section
                     key={collection.id}
@@ -240,26 +240,26 @@ export function GalleryPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 mb-6 sm:mb-8 items-end">
                       <div className="lg:col-span-7 space-y-2">
                         <div className="flex items-center gap-3 font-sans text-[10px] tracking-[0.24em] uppercase">
-                          <span className="text-[#9E472A] font-medium">
+                          <span className="text-[#0A0A0A] font-medium">
                             {String(colIdx + 1).padStart(2, '0')}
                           </span>
-                          <span className="w-6 h-[1px] bg-[#9E472A]/40" />
-                          <span className="text-[#665E54]">
+                          <span className="w-6 h-[1px] bg-[#0A0A0A]/40" />
+                          <span className="text-[#525252]">
                             {collection.tag} · {collection.year}
                           </span>
                         </div>
-                        <h2 className="font-serif text-3xl sm:text-5xl text-[#1C1917] font-light tracking-tight">
+                        <h2 className="font-serif text-3xl sm:text-5xl text-[#0A0A0A] font-light tracking-tight">
                           {collection.topic}
                         </h2>
                       </div>
 
                       <div className="lg:col-span-5 space-y-1.5 lg:text-right">
                         {collection.description && (
-                          <p className="font-sans text-xs sm:text-sm text-[#665E54] leading-relaxed">
+                          <p className="font-sans text-xs sm:text-sm text-[#525252] leading-relaxed">
                             {collection.description}
                           </p>
                         )}
-                        <span className="inline-block font-sans text-[10px] tracking-[0.22em] uppercase text-[#9E472A]">
+                        <span className="inline-block font-sans text-[10px] tracking-[0.22em] uppercase text-[#0A0A0A]">
                           {collection.photos.length}{' '}
                           {collection.photos.length === 1 ? 'MOMENT' : 'MOMENTS'}
                         </span>
@@ -277,7 +277,7 @@ export function GalleryPage() {
                             <button
                               type="button"
                               onClick={() => openCollectionLightbox(collection.id, photoIdx)}
-                              className="group w-full text-left bg-[#ECE6DA] p-2 sm:p-3 border border-[#1C1917]/12 hover:border-[#9E472A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(28,25,23,0.06)] hover:shadow-[0_18px_40px_rgba(28,25,23,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]"
+                              className="group w-full text-left bg-[#F4F4F5] p-2 sm:p-3 border border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(10,10,10,0.06)] hover:shadow-[0_18px_40px_rgba(10,10,10,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
                               aria-label={`Inspect ${photo.caption || collection.topic}`}
                             >
                               <div
@@ -291,18 +291,18 @@ export function GalleryPage() {
                                   decoding="async"
                                   className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                                 />
-                                <div className="absolute inset-0 bg-[#1C1917]/0 group-hover:bg-[#1C1917]/20 transition-colors duration-300 flex items-center justify-center">
-                                  <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#F5F1E8]/95 text-[#1C1917] flex items-center justify-center shadow-md">
+                                <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/20 transition-colors duration-300 flex items-center justify-center">
+                                  <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#FFFFFF]/95 text-[#0A0A0A] flex items-center justify-center shadow-md">
                                     <Expand className="w-4 h-4" />
                                   </span>
                                 </div>
                               </div>
 
                               <div className="pt-2.5 sm:pt-3 px-0.5 flex items-center justify-between gap-2 font-sans text-[10px] tracking-[0.14em] uppercase">
-                                <span className="text-[#1C1917] truncate">
+                                <span className="text-[#0A0A0A] truncate">
                                   {photo.caption || collection.topic}
                                 </span>
-                                <span className="text-[#9E472A] shrink-0">
+                                <span className="text-[#0A0A0A] shrink-0">
                                   {String(photoIdx + 1).padStart(2, '0')}
                                 </span>
                               </div>
@@ -337,15 +337,15 @@ export function GalleryPage() {
                       }}
                       className={`relative shrink-0 px-4 min-h-[40px] py-2 font-sans text-[11px] tracking-[0.2em] uppercase transition-colors cursor-pointer ${
                         isActive
-                          ? 'text-[#F5F1E8]'
-                          : 'text-[#665E54] hover:text-[#1C1917] border border-[#1C1917]/12 bg-[#ECE6DA]/40'
+                          ? 'text-[#FFFFFF]'
+                          : 'text-[#525252] hover:text-[#0A0A0A] border border-[#0A0A0A]/12 bg-[#F4F4F5]/40'
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="gallery-filter-pill"
                           transition={{ type: 'spring', stiffness: 320, damping: 30 }}
-                          className="absolute inset-0 bg-[#1C1917]"
+                          className="absolute inset-0 bg-[#0A0A0A]"
                         />
                       )}
                       <span className="relative z-10">{filter.label}</span>
@@ -354,7 +354,7 @@ export function GalleryPage() {
                 })}
               </div>
 
-              <div className="flex items-center justify-between font-sans text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#665E54] mb-6">
+              <div className="flex items-center justify-between font-sans text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#525252] mb-6">
                 <span>{filteredArchiveItems.length} ARCHIVAL PLATES</span>
                 <span>TAP PLATE TO INSPECT</span>
               </div>
@@ -379,7 +379,7 @@ export function GalleryPage() {
                         <button
                           type="button"
                           onClick={() => openArchiveLightbox(idx)}
-                          className="group w-full text-left bg-[#ECE6DA] p-2 sm:p-3 border border-[#1C1917]/12 hover:border-[#9E472A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(28,25,23,0.06)] hover:shadow-[0_20px_45px_rgba(28,25,23,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]"
+                          className="group w-full text-left bg-[#F4F4F5] p-2 sm:p-3 border border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(10,10,10,0.06)] hover:shadow-[0_20px_45px_rgba(10,10,10,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
                           aria-label={`Open ${item.project || item.alt} in lightbox`}
                         >
                           <div
@@ -394,18 +394,18 @@ export function GalleryPage() {
                               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                               style={{ objectPosition: item.objectPosition }}
                             />
-                            <div className="absolute inset-0 bg-[#1C1917]/0 group-hover:bg-[#1C1917]/20 transition-colors duration-300 flex items-center justify-center">
-                              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#F5F1E8]/95 text-[#1C1917] flex items-center justify-center shadow-md">
+                            <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/20 transition-colors duration-300 flex items-center justify-center">
+                              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#FFFFFF]/95 text-[#0A0A0A] flex items-center justify-center shadow-md">
                                 <Expand className="w-4 h-4" />
                               </span>
                             </div>
                           </div>
 
                           <div className="pt-2.5 sm:pt-3 px-0.5 flex items-center justify-between gap-2 font-sans text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase">
-                            <span className="text-[#1C1917] font-medium truncate">
+                            <span className="text-[#0A0A0A] font-medium truncate">
                               {item.project || 'Portfolio Study'}
                             </span>
-                            <span className="text-[#9E472A] shrink-0">
+                            <span className="text-[#0A0A0A] shrink-0">
                               {item.year || '2025'}
                             </span>
                           </div>
@@ -428,7 +428,7 @@ export function GalleryPage() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-[#1C1917]/96 backdrop-blur-md text-[#F5F1E8] flex flex-col justify-between p-4 sm:p-8 pb-safe"
+            className="fixed inset-0 z-50 bg-[#0A0A0A]/96 backdrop-blur-md text-[#FFFFFF] flex flex-col justify-between p-4 sm:p-8 pb-safe"
             role="dialog"
             aria-modal="true"
             aria-label="Photo Lightbox"
@@ -437,10 +437,10 @@ export function GalleryPage() {
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className="flex items-center justify-between border-b border-[#F5F1E8]/12 pb-3.5 sm:pb-4 gap-3"
+              className="flex items-center justify-between border-b border-[#FFFFFF]/12 pb-3.5 sm:pb-4 gap-3"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="font-sans text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#F5F1E8]/80 truncate">
+              <div className="font-sans text-[10px] sm:text-[11px] tracking-[0.2em] sm:tracking-[0.24em] uppercase text-[#FFFFFF]/80 truncate">
                 {String(lightboxIndex + 1).padStart(2, '0')} /{' '}
                 {String(lightboxList.length).padStart(2, '0')} · {activeLightboxItem.label}
               </div>
@@ -448,7 +448,7 @@ export function GalleryPage() {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] border border-[#F5F1E8]/20 text-[11px] font-sans tracking-[0.2em] uppercase hover:border-[#D69F83] hover:text-[#D69F83] transition-colors cursor-pointer shrink-0"
+                className="inline-flex items-center gap-2 px-3.5 min-h-[40px] border border-[#FFFFFF]/20 text-[11px] font-sans tracking-[0.2em] uppercase hover:border-[#E5E5E5] hover:text-[#E5E5E5] transition-colors cursor-pointer shrink-0"
                 aria-label="Close lightbox"
               >
                 <span>CLOSE</span>
@@ -463,7 +463,7 @@ export function GalleryPage() {
               <button
                 type="button"
                 onClick={handlePrev}
-                className="hidden sm:flex absolute left-2 md:left-6 z-10 w-11 h-11 items-center justify-center border border-[#F5F1E8]/20 bg-[#1C1917]/70 hover:bg-[#9E472A] hover:border-[#9E472A] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute left-2 md:left-6 z-10 w-11 h-11 items-center justify-center border border-[#FFFFFF]/20 bg-[#0A0A0A]/70 hover:bg-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -481,7 +481,7 @@ export function GalleryPage() {
                   <img
                     src={activeLightboxItem.src}
                     alt={activeLightboxItem.alt}
-                    className="max-h-[64vh] sm:max-h-[72vh] w-auto object-contain border border-[#F5F1E8]/15 shadow-2xl"
+                    className="max-h-[64vh] sm:max-h-[72vh] w-auto object-contain border border-[#FFFFFF]/15 shadow-2xl"
                   />
                 </motion.div>
               </AnimatePresence>
@@ -489,7 +489,7 @@ export function GalleryPage() {
               <button
                 type="button"
                 onClick={handleNext}
-                className="hidden sm:flex absolute right-2 md:right-6 z-10 w-11 h-11 items-center justify-center border border-[#F5F1E8]/20 bg-[#1C1917]/70 hover:bg-[#9E472A] hover:border-[#9E472A] transition-colors cursor-pointer"
+                className="hidden sm:flex absolute right-2 md:right-6 z-10 w-11 h-11 items-center justify-center border border-[#FFFFFF]/20 bg-[#0A0A0A]/70 hover:bg-[#0A0A0A] hover:border-[#0A0A0A] transition-colors cursor-pointer"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -497,10 +497,10 @@ export function GalleryPage() {
             </div>
 
             <div
-              className="border-t border-[#F5F1E8]/12 pt-3.5 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4"
+              className="border-t border-[#FFFFFF]/12 pt-3.5 sm:pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="font-serif text-base sm:text-xl text-[#F5F1E8] text-center sm:text-left line-clamp-2">
+              <p className="font-serif text-base sm:text-xl text-[#FFFFFF] text-center sm:text-left line-clamp-2">
                 {activeLightboxItem.alt}
               </p>
 
@@ -508,25 +508,25 @@ export function GalleryPage() {
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 border border-[#F5F1E8]/20 text-[11px] font-sans uppercase tracking-[0.2em]"
+                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 border border-[#FFFFFF]/20 text-[11px] font-sans uppercase tracking-[0.2em]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Prev</span>
                 </button>
-                <span className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#F5F1E8]/50">
+                <span className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#FFFFFF]/50">
                   Swipe
                 </span>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 border border-[#F5F1E8]/20 text-[11px] font-sans uppercase tracking-[0.2em]"
+                  className="flex-1 min-h-[44px] flex items-center justify-center gap-2 border border-[#FFFFFF]/20 text-[11px] font-sans uppercase tracking-[0.2em]"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
 
-              <span className="hidden sm:inline-block font-sans text-[10px] tracking-[0.24em] uppercase text-[#D69F83] shrink-0">
+              <span className="hidden sm:inline-block font-sans text-[10px] tracking-[0.24em] uppercase text-[#E5E5E5] shrink-0">
                 {activeLightboxItem.meta}
               </span>
             </div>

@@ -26,9 +26,9 @@ export function ImageReveal({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <figure className={`group ${framed ? 'bg-[#ECE6DA] p-2.5 sm:p-3.5 border border-[#1C1917]/12' : ''} ${className}`}>
+    <figure className={`group ${framed ? 'bg-[#F4F4F5] p-2.5 sm:p-3.5 border border-[#0A0A0A]/12' : ''} ${className}`}>
       <div
-        className={`relative overflow-hidden bg-[#ECE6DA] ${!framed ? 'border border-[#1C1917]/10' : ''}`}
+        className={`relative overflow-hidden bg-[#F4F4F5] ${!framed ? 'border border-[#0A0A0A]/10' : ''}`}
         style={{ aspectRatio }}
       >
         <motion.div
@@ -53,7 +53,7 @@ export function ImageReveal({
         </motion.div>
       </div>
       {caption && (
-        <figcaption className="pt-3 flex items-center justify-between gap-4 font-sans text-[11px] tracking-[0.16em] uppercase text-[#665E54]">
+        <figcaption className="pt-3 flex items-center justify-between gap-4 font-sans text-[11px] tracking-[0.16em] uppercase text-[#525252]">
           <span className="truncate">{caption}</span>
         </figcaption>
       )}

@@ -31,17 +31,17 @@ export function ShowreelPage() {
   }, [publishedVideos, platformFilter]);
 
   return (
-    <div className="min-h-screen bg-monograph-paper text-[#1C1917]">
+    <div className="min-h-screen bg-monograph-paper text-[#0A0A0A]">
       <Navbar />
       <main className="pt-24 sm:pt-32 md:pt-40 pb-16 sm:pb-24">
         <div className="container-custom">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12 border-b border-[#1C1917]/12 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 sm:pb-12 border-b border-[#0A0A0A]/12 mb-10">
             <div>
               <SectionLabel index="05">SCREENING ROOM &amp; CLIPS</SectionLabel>
-              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#1C1917] uppercase font-light mt-2 sm:mt-3 tracking-tight">
-                VIDEO <span className="italic text-[#9E472A]">SHOWREEL</span>
+              <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl text-[#0A0A0A] uppercase font-light mt-2 sm:mt-3 tracking-tight">
+                VIDEO <span className="italic text-[#0A0A0A]">SHOWREEL</span>
               </h1>
-              <p className="font-sans text-sm sm:text-base text-[#665E54] max-w-2xl mt-3 leading-relaxed">
+              <p className="font-sans text-sm sm:text-base text-[#525252] max-w-2xl mt-3 leading-relaxed">
                 Watch stage excerpts, YouTube features, Shorts, and TikTok performance clips directly on the portfolio.
               </p>
             </div>
@@ -59,8 +59,8 @@ export function ShowreelPage() {
                   onClick={() => setPlatformFilter(item.key)}
                   className={`px-4 min-h-[40px] py-2 font-sans text-[11px] tracking-[0.18em] uppercase transition-colors cursor-pointer shrink-0 ${
                     platformFilter === item.key
-                      ? 'bg-[#1C1917] text-[#F5F1E8]'
-                      : 'bg-[#ECE6DA]/60 text-[#665E54] border border-[#1C1917]/12 hover:text-[#1C1917]'
+                      ? 'bg-[#0A0A0A] text-[#FFFFFF]'
+                      : 'bg-[#F4F4F5]/60 text-[#525252] border border-[#0A0A0A]/12 hover:text-[#0A0A0A]'
                   }`}
                 >
                   {item.label}
@@ -70,11 +70,11 @@ export function ShowreelPage() {
           </div>
 
           {filteredVideos.length === 0 ? (
-            <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-12 text-center space-y-4">
-              <p className="font-serif text-2xl text-[#1C1917]">
+            <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-12 text-center space-y-4">
+              <p className="font-serif text-2xl text-[#0A0A0A]">
                 No videos published in this category yet.
               </p>
-              <p className="font-sans text-xs text-[#665E54]">
+              <p className="font-sans text-xs text-[#525252]">
                 Add YouTube, YouTube Shorts, or TikTok URLs from the Videos section in the Studio CMS.
               </p>
             </div>
@@ -86,12 +86,12 @@ export function ShowreelPage() {
             </div>
           )}
 
-          <div className="mt-12 sm:mt-16 bg-[#ECE6DA] border border-[#1C1917]/12 p-6 sm:p-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
+          <div className="mt-12 sm:mt-16 bg-[#F4F4F5] border border-[#0A0A0A]/12 p-6 sm:p-12 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
             <div className="space-y-2">
-              <span className="font-sans text-[10px] tracking-[0.24em] uppercase text-[#9E472A]">
+              <span className="font-sans text-[10px] tracking-[0.24em] uppercase text-[#0A0A0A]">
                 CASTING &amp; COLLABORATIONS
               </span>
-              <h2 className="font-serif text-2xl sm:text-4xl text-[#1C1917]">
+              <h2 className="font-serif text-2xl sm:text-4xl text-[#0A0A0A]">
                 Request audition self-tapes or collaborate on a production.
               </h2>
             </div>

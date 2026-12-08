@@ -12,25 +12,25 @@ export interface StatCardProps {
 
 export function StatCard({ title, value, icon: Icon, change, description, to }: StatCardProps) {
   const card = (
-    <div className="bg-[#ECE6DA] border border-[#1C1917]/12 p-5 flex items-start justify-between transition-all duration-200 hover:border-[#9E472A]/60 h-full">
+    <div className="bg-[#F4F4F5] border border-[#0A0A0A]/12 p-5 flex items-start justify-between transition-all duration-200 hover:border-[#0A0A0A]/60 h-full">
       <div className="space-y-1.5">
-        <span className="text-[10px] font-medium text-[#665E54] uppercase tracking-[0.22em] block font-sans">
+        <span className="text-[10px] font-medium text-[#525252] uppercase tracking-[0.22em] block font-sans">
           {title}
         </span>
-        <div className="text-3xl font-serif font-light text-[#1C1917] tracking-tight">
+        <div className="text-3xl font-serif font-light text-[#0A0A0A] tracking-tight">
           {value}
         </div>
         {change && (
-          <span className="text-[11px] text-[#9E472A] font-medium inline-block font-sans">
+          <span className="text-[11px] text-[#0A0A0A] font-medium inline-block font-sans">
             {change}
           </span>
         )}
         {description && (
-          <p className="text-xs text-[#665E54] pt-0.5 font-sans">{description}</p>
+          <p className="text-xs text-[#525252] pt-0.5 font-sans">{description}</p>
         )}
       </div>
 
-      <div className="p-2.5 bg-[#F5F1E8] border border-[#1C1917]/10 text-[#9E472A]">
+      <div className="p-2.5 bg-[#FFFFFF] border border-[#0A0A0A]/10 text-[#0A0A0A]">
         <Icon className="w-4 h-4" />
       </div>
     </div>
@@ -38,7 +38,7 @@ export function StatCard({ title, value, icon: Icon, change, description, to }: 
 
   if (to) {
     return (
-      <Link to={to} className="block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#9E472A]">
+      <Link to={to} className="block focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]">
         {card}
       </Link>
     );

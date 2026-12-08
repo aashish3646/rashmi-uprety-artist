@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #F5F1E8;
-  --color-secondary: #ECE6DA;
-  --color-warm-white: #1C1917;
-  --color-muted-text: #665E54;
-  --color-accent: #9E472A;
+  --color-primary: #FFFFFF;
+  --color-secondary: #F4F4F5;
+  --color-warm-white: #0A0A0A;
+  --color-muted-text: #525252;
+  --color-accent: #0A0A0A;
 
-  --color-ivory: #F5F1E8;
-  --color-linen: #ECE6DA;
-  --color-espresso: #1C1917;
-  --color-umber: #665E54;
-  --color-sienna: #9E472A;
-  --color-sienna-dark: #7D351E;
-  --color-bronze: #8A6B42;
+  --color-ivory: #FFFFFF;
+  --color-linen: #F4F4F5;
+  --color-espresso: #0A0A0A;
+  --color-umber: #525252;
+  --color-sienna: #0A0A0A;
+  --color-sienna-dark: #262626;
+  --color-bronze: #525252;
 
   --font-serif: 'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -31,8 +31,8 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     font-family: var(--font-sans);
-    background-color: #F5F1E8;
-    color: #1C1917;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
     overflow-x: clip;
   }
 
@@ -46,8 +46,8 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
-    background-color: #F5F1E8;
-    color: #1C1917;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
     overflow-x: clip;
   }
 
@@ -67,18 +67,18 @@
 }
 
 .bg-monograph-paper {
-  background-color: #F5F1E8;
+  background-color: #FFFFFF;
   background-image:
-    radial-gradient(at 15% 10%, rgba(158, 71, 42, 0.04) 0px, transparent 55%),
-    radial-gradient(at 85% 80%, rgba(138, 107, 66, 0.05) 0px, transparent 50%);
+    radial-gradient(at 15% 10%, rgba(10, 10, 10, 0.04) 0px, transparent 55%),
+    radial-gradient(at 85% 80%, rgba(10, 10, 10, 0.05) 0px, transparent 50%);
 }
 
 .bg-linen-surface {
-  background-color: #ECE6DA;
+  background-color: #F4F4F5;
 }
 
 .editorial-hairline {
-  border-color: rgba(28, 25, 23, 0.12);
+  border-color: rgba(10, 10, 10, 0.12);
 }
 
 .no-scrollbar {
@@ -129,12 +129,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F1E8;
+  background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(28, 25, 23, 0.22);
+  background: rgba(10, 10, 10, 0.22);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9E472A;
+  background: #0A0A0A;
 }

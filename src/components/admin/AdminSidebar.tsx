@@ -68,30 +68,30 @@ export function AdminSidebar({ isOpen, onCloseMobile }: AdminSidebarProps) {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-[#1C1917]/50 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-[#0A0A0A]/50 backdrop-blur-xs lg:hidden"
           onClick={onCloseMobile}
         />
       )}
 
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#1C1917] text-[#F5F1E8] border-r border-[#F5F1E8]/10 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-[#0A0A0A] text-[#FFFFFF] border-r border-[#FFFFFF]/10 flex flex-col justify-between transition-transform duration-300 lg:translate-x-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex flex-col min-h-0 flex-1">
-          <div className="flex items-center justify-between px-5 py-5 border-b border-[#F5F1E8]/10">
+          <div className="flex items-center justify-between px-5 py-5 border-b border-[#FFFFFF]/10">
             <Link to="/admin" onClick={onCloseMobile} className="block group">
-              <span className="font-serif text-xl tracking-[0.12em] text-[#F5F1E8] group-hover:text-[#D69F83] transition-colors">
+              <span className="font-serif text-xl tracking-[0.12em] text-[#FFFFFF] group-hover:text-[#E5E5E5] transition-colors">
                 RASHMI UPRETY
               </span>
-              <span className="block font-sans text-[9px] tracking-[0.26em] text-[#D69F83] uppercase mt-0.5">
+              <span className="block font-sans text-[9px] tracking-[0.26em] text-[#E5E5E5] uppercase mt-0.5">
                 PORTFOLIO STUDIO CMS
               </span>
             </Link>
             <button
               type="button"
               onClick={onCloseMobile}
-              className="lg:hidden text-[#F5F1E8]/70 hover:text-[#F5F1E8] p-2 cursor-pointer"
+              className="lg:hidden text-[#FFFFFF]/70 hover:text-[#FFFFFF] p-2 cursor-pointer"
               aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
@@ -101,7 +101,7 @@ export function AdminSidebar({ isOpen, onCloseMobile }: AdminSidebarProps) {
           <nav className="p-4 space-y-6 overflow-y-auto flex-1">
             {navSections.map((sec) => (
               <div key={sec.group} className="space-y-1">
-                <span className="px-3 text-[10px] font-medium text-[#F5F1E8]/45 uppercase tracking-[0.24em] block mb-2 font-sans">
+                <span className="px-3 text-[10px] font-medium text-[#FFFFFF]/45 uppercase tracking-[0.24em] block mb-2 font-sans">
                   {sec.group}
                 </span>
                 {sec.items.map((item) => {
@@ -116,21 +116,21 @@ export function AdminSidebar({ isOpen, onCloseMobile }: AdminSidebarProps) {
                       onClick={onCloseMobile}
                       className={`flex items-center justify-between gap-3 px-3 py-2.5 text-xs font-sans transition-colors border-l-2 ${
                         active
-                          ? 'bg-[#F5F1E8]/10 text-[#F5F1E8] border-[#9E472A] font-medium'
-                          : 'text-[#F5F1E8]/70 border-transparent hover:bg-[#F5F1E8]/5 hover:text-[#F5F1E8]'
+                          ? 'bg-[#FFFFFF]/10 text-[#FFFFFF] border-[#0A0A0A] font-medium'
+                          : 'text-[#FFFFFF]/70 border-transparent hover:bg-[#FFFFFF]/5 hover:text-[#FFFFFF]'
                       }`}
                     >
                       <span className="flex items-center gap-3">
                         <Icon
                           className={`w-4 h-4 ${
-                            active ? 'text-[#D69F83]' : 'text-[#F5F1E8]/50'
+                            active ? 'text-[#E5E5E5]' : 'text-[#FFFFFF]/50'
                           }`}
                         />
                         <span>{item.label}</span>
                       </span>
 
                       {typeof badge === 'number' && badge > 0 && (
-                        <span className="px-1.5 py-0.5 text-[10px] font-medium bg-[#9E472A] text-[#F5F1E8] rounded-sm">
+                        <span className="px-1.5 py-0.5 text-[10px] font-medium bg-[#0A0A0A] text-[#FFFFFF] rounded-sm">
                           {badge}
                         </span>
                       )}
@@ -142,11 +142,11 @@ export function AdminSidebar({ isOpen, onCloseMobile }: AdminSidebarProps) {
           </nav>
         </div>
 
-        <div className="p-4 border-t border-[#F5F1E8]/10 space-y-1 font-sans text-xs">
+        <div className="p-4 border-t border-[#FFFFFF]/10 space-y-1 font-sans text-xs">
           <Link
             to="/"
             onClick={onCloseMobile}
-            className="flex items-center gap-2.5 px-3 py-2.5 text-[#F5F1E8]/75 hover:text-[#D69F83] transition-colors"
+            className="flex items-center gap-2.5 px-3 py-2.5 text-[#FFFFFF]/75 hover:text-[#E5E5E5] transition-colors"
           >
             <ExternalLink className="w-4 h-4" />
             <span>View Live Portfolio</span>
@@ -154,7 +154,7 @@ export function AdminSidebar({ isOpen, onCloseMobile }: AdminSidebarProps) {
           <button
             type="button"
             onClick={logout}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[#F5F1E8]/65 hover:text-red-300 transition-colors text-left cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3 py-2.5 text-[#FFFFFF]/65 hover:text-red-300 transition-colors text-left cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>Sign Out</span>
