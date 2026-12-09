@@ -45,7 +45,7 @@ export function MediaDetails({
         </button>
       </div>
 
-      <div className="aspect-[4/3] bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10">
+      <div className="aspect-[4/3] bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/10">
         <img src={asset.src} alt={asset.altText} className="w-full h-full object-contain" />
       </div>
 

@@ -85,7 +85,7 @@ export function ContactCTA() {
 
           <div className="lg:col-span-5">
             <div className="bg-[#F4F4F5] p-2.5 sm:p-3 border border-[#0A0A0A]/12 shadow-[0_20px_50px_rgba(10,10,10,0.1)] max-w-xs sm:max-w-sm mx-auto lg:ml-auto">
-              <div className="aspect-[3/4] overflow-hidden bg-[#E2DACB]">
+              <div className="aspect-[3/4] overflow-hidden bg-[#E5E5E5]">
                 <img
                   src={CONTACT_IMAGE.src}
                   alt={CONTACT_IMAGE.alt}

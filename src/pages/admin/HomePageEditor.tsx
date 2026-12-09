@@ -126,7 +126,7 @@ export function HomePageEditor() {
             <span className="block text-[10px] tracking-[0.22em] uppercase text-[#525252] mb-2">
               Plate Preview
             </span>
-            <div className="w-28 h-36 bg-[#E2DACB] p-1.5 border border-[#0A0A0A]/12">
+            <div className="w-28 h-36 bg-[#E5E5E5] p-1.5 border border-[#0A0A0A]/12">
               <img src={heroAsset.src} alt={heroAsset.alt} className="w-full h-full object-cover object-[center_18%]" />
             </div>
           </div>
@@ -149,7 +149,7 @@ export function HomePageEditor() {
           </div>
 
           <div className="flex items-center gap-4 pt-1">
-            <div className="w-24 h-32 bg-[#E2DACB] p-1 border border-[#0A0A0A]/12 shrink-0">
+            <div className="w-24 h-32 bg-[#E5E5E5] p-1 border border-[#0A0A0A]/12 shrink-0">
               <img src={introAsset.src} alt={introAsset.alt} className="w-full h-full object-cover object-[center_18%]" />
             </div>
             <div className="space-y-2">
@@ -182,7 +182,7 @@ export function HomePageEditor() {
                 <span className="block text-[10px] tracking-[0.2em] uppercase text-[#525252]">
                   {slot.label}
                 </span>
-                <div className="h-32 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10">
+                <div className="h-32 bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/10">
                   <img
                     src={slot.asset.src}
                     alt={slot.asset.alt}
@@ -263,7 +263,7 @@ export function HomePageEditor() {
                   }}
                   className="group text-left bg-[#F4F4F5] border border-[#0A0A0A]/12 p-2 hover:border-[#0A0A0A] transition-all cursor-pointer"
                 >
-                  <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden">
+                  <div className="aspect-[3/4] bg-[#E5E5E5] overflow-hidden">
                     <img
                       src={asset.src}
                       alt={asset.alt}

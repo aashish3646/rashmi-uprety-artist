@@ -34,7 +34,7 @@ export function TheatrePreview() {
             >
               <div className="space-y-3.5">
                 {prod.featuredImage && (
-                  <Link to={`/work/${prod.slug}`} className="block overflow-hidden aspect-[16/9] bg-[#E2DACB] mb-2">
+                  <Link to={`/work/${prod.slug}`} className="block overflow-hidden aspect-[16/9] bg-[#E5E5E5] mb-2">
                     <img
                       src={prod.featuredImage}
                       alt={prod.production}

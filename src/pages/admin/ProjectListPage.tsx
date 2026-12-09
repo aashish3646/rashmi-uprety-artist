@@ -28,7 +28,7 @@ export function ProjectListPage() {
       header: 'Project',
       render: (item) => (
         <div className="flex items-center gap-3">
-          <div className="w-11 h-14 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10 shrink-0">
+          <div className="w-11 h-14 bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/10 shrink-0">
             <img
               src={item.featuredImage}
               alt={item.title}

@@ -136,7 +136,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
             {/* Right Column: Live Editorial Preview Frame */}
             <div className="hidden lg:block lg:col-span-5">
               <div className="bg-[#F4F4F5] p-4 border border-[#0A0A0A]/12 shadow-lg">
-                <div className="relative aspect-[3/4] max-h-[54vh] w-full overflow-hidden bg-[#E2DACB]">
+                <div className="relative aspect-[3/4] max-h-[54vh] w-full overflow-hidden bg-[#E5E5E5]">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={currentPreview.path}

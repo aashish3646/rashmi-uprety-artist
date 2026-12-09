@@ -501,7 +501,7 @@ export function GalleryManagerPage() {
                               <span className="text-[11px] font-mono text-[#0A0A0A] shrink-0">
                                 {String(index + 1).padStart(2, '0')}
                               </span>
-                              <div className="w-14 h-16 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/12 shrink-0">
+                              <div className="w-14 h-16 bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/12 shrink-0">
                                 <img
                                   src={photo.src}
                                   alt={photo.caption}
@@ -620,7 +620,7 @@ export function GalleryManagerPage() {
                       <span className="text-[11px] font-mono text-[#0A0A0A] shrink-0">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <div className="w-12 h-14 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/12 shrink-0">
+                      <div className="w-12 h-14 bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/12 shrink-0">
                         <img
                           src={asset.src}
                           alt={asset.altText}
@@ -726,7 +726,7 @@ export function GalleryManagerPage() {
                   }}
                   className="text-left bg-[#F4F4F5] border border-[#0A0A0A]/12 p-2 hover:border-[#0A0A0A] cursor-pointer"
                 >
-                  <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden">
+                  <div className="aspect-[3/4] bg-[#E5E5E5] overflow-hidden">
                     <img
                       src={asset.src}
                       alt={asset.altText}

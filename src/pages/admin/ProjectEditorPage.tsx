@@ -165,7 +165,7 @@ export function ProjectEditorPage() {
 
         <FormSection title="Featured Plate" description="Choose cover photography from the archive registry.">
           <div className="flex items-center gap-4">
-            <div className="w-24 h-32 bg-[#E2DACB] p-1 border border-[#0A0A0A]/12">
+            <div className="w-24 h-32 bg-[#E5E5E5] p-1 border border-[#0A0A0A]/12">
               <img
                 src={featuredImage}
                 alt="Project key art"
@@ -208,7 +208,7 @@ export function ProjectEditorPage() {
                   }}
                   className="text-left bg-[#F4F4F5] border border-[#0A0A0A]/12 p-2 hover:border-[#0A0A0A] cursor-pointer"
                 >
-                  <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden">
+                  <div className="aspect-[3/4] bg-[#E5E5E5] overflow-hidden">
                     <img
                       src={asset.src}
                       alt={asset.alt}

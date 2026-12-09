@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo, useCallback, useRef, TouchEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Expand, Layers, Grid, Plus } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Expand, Layers, Grid, Plus, Pause, Play } from 'lucide-react';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import { GALLERY_FEATURED } from '../data/contentData';
+import { getMixedGallerySlides } from '../data/folderPhotos';
 import { useAdminData } from '../context/AdminDataContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -35,6 +36,21 @@ export function GalleryPage() {
   const [viewMode, setViewMode] = useState<'moments' | 'archive'>('moments');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
   const [activeFilter, setActiveFilter] = useState<FilterKey>('all');
+
+  const mixedSlides = useMemo(() => getMixedGallerySlides(), []);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const heroTouchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (isHeroPaused || mixedSlides.length <= 1) return;
+    const id = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % mixedSlides.length);
+    }, 3400);
+    return () => window.clearInterval(id);
+  }, [isHeroPaused, mixedSlides.length]);
+
+  const activeHeroSlide = mixedSlides[heroSlideIdx] ?? null;
 
   const [lightboxList, setLightboxList] = useState<LightboxPhoto[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -187,6 +203,148 @@ export function GalleryPage() {
             </div>
           </div>
 
+          {/* Top Auto-Playing Mixed Showcase (Characters · Plays · Glamour · Workshops) */}
+          {activeHeroSlide && (
+            <section
+              aria-label="Featured mixed gallery autoplay"
+              className="mb-10 sm:mb-14 bg-[#0A0A0A] text-[#FFFFFF] border border-[#0A0A0A] overflow-hidden shadow-[0_24px_60px_rgba(10,10,10,0.14)]"
+              onMouseEnter={() => setIsHeroPaused(true)}
+              onMouseLeave={() => setIsHeroPaused(false)}
+            >
+              <div
+                className="relative h-[50vh] sm:h-[60vh] lg:h-[66vh] w-full bg-[#0A0A0A] overflow-hidden"
+                onTouchStart={(e) => {
+                  heroTouchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (heroTouchStartX.current === null) return;
+                  const delta = (e.changedTouches[0]?.clientX ?? 0) - heroTouchStartX.current;
+                  heroTouchStartX.current = null;
+                  if (Math.abs(delta) > 40) {
+                    setHeroSlideIdx((prev) =>
+                      delta < 0
+                        ? (prev + 1) % mixedSlides.length
+                        : (prev - 1 + mixedSlides.length) % mixedSlides.length
+                    );
+                  }
+                }}
+              >
+                <AnimatePresence mode="sync">
+                  <motion.img
+                    key={activeHeroSlide.id}
+                    src={activeHeroSlide.src}
+                    alt={`${activeHeroSlide.title} — ${activeHeroSlide.category}`}
+                    initial={{ opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                    onClick={() => {
+                      setLightboxList(
+                        mixedSlides.map((s) => ({
+                          id: s.id,
+                          src: s.src,
+                          alt: s.title,
+                          label: s.title,
+                          meta: s.category,
+                        }))
+                      );
+                      setLightboxIndex(heroSlideIdx);
+                    }}
+                    className="absolute inset-0 w-full h-full object-contain cursor-pointer"
+                  />
+                </AnimatePresence>
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0A0A]/90 via-[#0A0A0A]/40 to-transparent" />
+
+                {/* Top Controls */}
+                <div className="absolute top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 flex items-center justify-between gap-2 z-10">
+                  <span className="px-2.5 py-1 bg-[#0A0A0A]/75 backdrop-blur-sm border border-[#FFFFFF]/20 font-sans text-[10px] tracking-[0.2em] uppercase text-[#FFFFFF]">
+                    {activeHeroSlide.category}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setIsHeroPaused((p) => !p)}
+                      className="w-9 h-9 bg-[#0A0A0A]/75 backdrop-blur-sm border border-[#FFFFFF]/20 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A] transition-colors flex items-center justify-center cursor-pointer"
+                      aria-label={isHeroPaused ? 'Play slideshow' : 'Pause slideshow'}
+                    >
+                      {isHeroPaused ? <Play className="w-3.5 h-3.5 ml-0.5" /> : <Pause className="w-3.5 h-3.5" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLightboxList(
+                          mixedSlides.map((s) => ({
+                            id: s.id,
+                            src: s.src,
+                            alt: s.title,
+                            label: s.title,
+                            meta: s.category,
+                          }))
+                        );
+                        setLightboxIndex(heroSlideIdx);
+                      }}
+                      className="w-9 h-9 bg-[#0A0A0A]/75 backdrop-blur-sm border border-[#FFFFFF]/20 text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0A0A0A] transition-colors flex items-center justify-center cursor-pointer"
+                      aria-label="Inspect photo fullscreen"
+                    >
+                      <Expand className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Prev/Next Arrows */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHeroSlideIdx((prev) => (prev - 1 + mixedSlides.length) % mixedSlides.length)
+                  }
+                  className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-[#0A0A0A]/65 hover:bg-[#FFFFFF] hover:text-[#0A0A0A] text-[#FFFFFF] border border-[#FFFFFF]/20 items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Previous highlight"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroSlideIdx((prev) => (prev + 1) % mixedSlides.length)}
+                  className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-[#0A0A0A]/65 hover:bg-[#FFFFFF] hover:text-[#0A0A0A] text-[#FFFFFF] border border-[#FFFFFF]/20 items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Next highlight"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Bottom Caption & Progress Strip */}
+              <div className="px-4 sm:px-6 py-3.5 border-t border-[#FFFFFF]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div className="min-w-0">
+                  <span className="block font-serif text-lg sm:text-xl text-[#FFFFFF] truncate">
+                    {activeHeroSlide.title}
+                  </span>
+                  <span className="block font-sans text-[10px] tracking-[0.2em] uppercase text-[#FFFFFF]/65">
+                    CHARACTERS · PLAYS · GLAMOUR · WORKSHOPS
+                  </span>
+                </div>
+                <div className="flex items-center justify-between sm:justify-end gap-3">
+                  <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-[#FFFFFF]/80 shrink-0">
+                    {String(heroSlideIdx + 1).padStart(2, '0')} / {String(mixedSlides.length).padStart(2, '0')}
+                  </span>
+                  <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[200px] sm:max-w-none">
+                    {mixedSlides.slice(0, 12).map((s, idx) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => setHeroSlideIdx(idx)}
+                        aria-label={`Jump to slide ${idx + 1}`}
+                        className={`h-1.5 transition-all cursor-pointer shrink-0 ${
+                          idx === heroSlideIdx ? 'w-5 bg-[#FFFFFF]' : 'w-1.5 bg-[#FFFFFF]/30'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           {viewMode === 'moments' ? (
             /* Curated Topic Sections ("Photos from This Act / Moment") */
             <div className="space-y-12 sm:space-y-16">
@@ -281,7 +439,7 @@ export function GalleryPage() {
                               aria-label={`Inspect ${photo.caption || collection.topic}`}
                             >
                               <div
-                                className="relative overflow-hidden bg-[#E2DACB]"
+                                className="relative overflow-hidden bg-[#E5E5E5]"
                                 style={{ aspectRatio: isLandscape ? '3/2' : '3/4' }}
                               >
                                 <img
@@ -383,7 +541,7 @@ export function GalleryPage() {
                           aria-label={`Open ${item.project || item.alt} in lightbox`}
                         >
                           <div
-                            className="relative overflow-hidden bg-[#E2DACB]"
+                            className="relative overflow-hidden bg-[#E5E5E5]"
                             style={{ aspectRatio: isLandscape ? '3/2' : '3/4' }}
                           >
                             <img

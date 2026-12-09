@@ -18,7 +18,7 @@ export function MediaCard({ asset, isSelected = false, onSelect }: MediaCardProp
           : 'border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60'
       }`}
     >
-      <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden relative">
+      <div className="aspect-[3/4] bg-[#E5E5E5] overflow-hidden relative">
         <img
           src={asset.src}
           alt={asset.altText}

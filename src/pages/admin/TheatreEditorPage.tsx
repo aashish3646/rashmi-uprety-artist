@@ -324,7 +324,7 @@ export function TheatreEditorPage() {
         {/* Cover & Gallery Photographs */}
         <FormSection title="Cover & Production Gallery" description="Upload new photographs or pick from the verified registry.">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="w-32 h-24 bg-[#E2DACB] p-1 border border-[#0A0A0A]/12 flex items-center justify-center">
+            <div className="w-32 h-24 bg-[#E5E5E5] p-1 border border-[#0A0A0A]/12 flex items-center justify-center">
               {featuredImage ? (
                 <img src={featuredImage} alt="Cover preview" className="w-full h-full object-cover" />
               ) : (
@@ -403,7 +403,7 @@ export function TheatreEditorPage() {
             {galleryImages.length > 0 && (
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                 {galleryImages.map((img, i) => (
-                  <div key={i} className="relative aspect-square bg-[#E2DACB] border border-[#0A0A0A]/12 group">
+                  <div key={i} className="relative aspect-square bg-[#E5E5E5] border border-[#0A0A0A]/12 group">
                     <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-full object-cover" />
                     <button
                       type="button"
@@ -501,7 +501,7 @@ export function TheatreEditorPage() {
                   }}
                   className="text-left bg-[#F4F4F5] border border-[#0A0A0A]/12 p-2 hover:border-[#0A0A0A] cursor-pointer"
                 >
-                  <div className="aspect-[3/4] bg-[#E2DACB] overflow-hidden">
+                  <div className="aspect-[3/4] bg-[#E5E5E5] overflow-hidden">
                     <img
                       src={asset.src}
                       alt={asset.alt}

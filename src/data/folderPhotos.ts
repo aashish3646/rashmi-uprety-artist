@@ -66,3 +66,49 @@ export const CERTIFICATE_PHOTOS = toSortedList(
     import: 'default',
   }) as Record<string, string>
 );
+
+export const WORKSHOP_PHOTOS = toSortedList(
+  import.meta.glob('../assets/workshop/**/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export interface MixedSlideItem {
+  id: string;
+  src: string;
+  category: string;
+  title: string;
+}
+
+// Interleaved mix of Glamour, Characters, Plays & Workshops for top autoplay
+export function getMixedGallerySlides(): MixedSlideItem[] {
+  const buckets: { category: string; title: string; photos: string[] }[] = [
+    { category: 'Glamour', title: 'Glamour & Editorial', photos: GLAMOUR_PHOTOS },
+    { category: 'Character · Play', title: 'जयमाया आफू मात्रै लिखापानी आइपुगी', photos: JAYAMAYA_PHOTOS },
+    { category: 'Character · Play', title: 'प्रत्याञ्चा — सेनापति', photos: PRATYANCHA_PHOTOS },
+    { category: 'Play', title: 'Long Time No See', photos: LONG_TIME_NO_SEE_PHOTOS },
+    { category: 'Play', title: 'आयोजना नम्बर १६०', photos: AAYOJANA_PHOTOS },
+    { category: 'Folk Play', title: 'एक बोली एक दाम', photos: EK_BOLI_PHOTOS },
+    { category: 'Solo Play', title: 'Yellow Comedy', photos: YELLOW_COMEDY_PHOTOS },
+    { category: 'Street Drama', title: 'सडक नाटक', photos: STREET_PLAY_PHOTOS },
+    { category: 'Workshop', title: 'Filmmaking & Theatre Workshops', photos: WORKSHOP_PHOTOS },
+  ];
+
+  const mixed: MixedSlideItem[] = [];
+  const maxRounds = 3;
+  for (let r = 0; r < maxRounds; r++) {
+    for (const b of buckets) {
+      const src = b.photos[r];
+      if (src) {
+        mixed.push({
+          id: `mix-${b.title}-${r}`,
+          src,
+          category: b.category,
+          title: b.title,
+        });
+      }
+    }
+  }
+  return mixed;
+}

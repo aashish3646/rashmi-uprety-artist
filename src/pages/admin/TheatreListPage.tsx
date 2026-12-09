@@ -61,7 +61,7 @@ export function TheatreListPage() {
       header: 'Production',
       render: (item) => (
         <div className="flex items-center gap-3">
-          <div className="w-12 h-14 bg-[#E2DACB] overflow-hidden border border-[#0A0A0A]/10 shrink-0 flex items-center justify-center">
+          <div className="w-12 h-14 bg-[#E5E5E5] overflow-hidden border border-[#0A0A0A]/10 shrink-0 flex items-center justify-center">
             {item.featuredImage ? (
               <img
                 src={item.featuredImage}

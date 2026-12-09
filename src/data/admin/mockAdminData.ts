@@ -22,6 +22,7 @@ import {
   YELLOW_COMEDY_PHOTOS,
   STREET_PLAY_PHOTOS,
   CERTIFICATE_PHOTOS,
+  WORKSHOP_PHOTOS,
 } from '../folderPhotos';
 
 export const MOCK_ADMIN_STATS = {
@@ -296,6 +297,16 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
       },
       ...mapPhotosToCollection('cp-glamour', GLAMOUR_PHOTOS, 'Portrait & Glamour', 'portrait'),
     ],
+  },
+  {
+    id: 'col-workshops',
+    topic: 'Workshops & Filmmaking',
+    tag: 'Workshops',
+    description:
+      'Moments from DPL Workshop, Liberty Filmmaking Workshop, and theatre training sessions.',
+    year: 'Training',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-workshop', WORKSHOP_PHOTOS, 'Workshop & Training', 'landscape'),
   },
   {
     id: 'col-certificates',
