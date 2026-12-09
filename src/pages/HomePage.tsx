@@ -1,6 +1,7 @@
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Hero } from '../components/sections/Hero';
+import { GlamourShowcase } from '../components/sections/GlamourShowcase';
 import { TheatrePreview } from '../components/sections/TheatrePreview';
 import { ShowreelPreview } from '../components/sections/ShowreelPreview';
 import { ContactCTA } from '../components/sections/ContactCTA';
@@ -20,6 +21,7 @@ export function HomePage() {
       <Navbar />
       <main>
         {homeConfig.visibleSections['Hero Monograph'] !== false && <Hero />}
+        <GlamourShowcase />
         {homeConfig.visibleSections['Selected Productions'] !== false && <TheatrePreview />}
         <ShowreelPreview />
         {homeConfig.visibleSections['Contact Invitation'] !== false && <ContactCTA />}

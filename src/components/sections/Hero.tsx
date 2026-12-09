@@ -167,7 +167,7 @@ export function Hero() {
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="relative aspect-[4/4.3] sm:aspect-[3/4] max-h-[46vh] sm:max-h-[60vh] lg:max-h-[70vh] w-full overflow-hidden bg-[#E2DACB]">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] max-h-[60vh] sm:max-h-[64vh] lg:max-h-[72vh] w-full overflow-hidden bg-[#0A0A0A]">
                 <AnimatePresence mode="sync">
                   <motion.img
                     key={activeSlide.id}
@@ -176,13 +176,12 @@ export function Hero() {
                     initial={
                       shouldReduceMotion
                         ? { opacity: 1 }
-                        : { opacity: 0, scale: 1.04 }
+                        : { opacity: 0, scale: 1.02 }
                     }
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 w-full h-full object-cover will-change-transform"
-                    style={{ objectPosition: activeSlide.objectPosition }}
+                    transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 w-full h-full object-contain will-change-transform"
                   />
                 </AnimatePresence>
 

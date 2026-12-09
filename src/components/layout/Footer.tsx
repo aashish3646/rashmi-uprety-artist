@@ -75,8 +75,13 @@ export function Footer() {
             </div>
             <div className="pt-2 flex flex-wrap items-center gap-4 text-[11px] tracking-[0.18em] uppercase">
               {siteSettings.instagramUrl && (
-                <a href={siteSettings.instagramUrl} target="_blank" rel="noreferrer" className="text-[#0A0A0A] hover:text-[#0A0A0A]">
+                <a href={siteSettings.instagramUrl} target="_blank" rel="noreferrer" className="text-[#0A0A0A] hover:underline">
                   Instagram
+                </a>
+              )}
+              {siteSettings.facebookUrl && (
+                <a href={siteSettings.facebookUrl} target="_blank" rel="noreferrer" className="text-[#0A0A0A] hover:underline">
+                  Facebook
                 </a>
               )}
               {siteSettings.youtubeUrl && (
