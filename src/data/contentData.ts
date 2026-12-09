@@ -520,10 +520,17 @@ export const HERO_SOLO_SLIDES = [
   {
     id: 'solo-1',
     src: mainPhoto,
-    alt: 'Rashmi Uprety solo portrait beside crimson booth',
+    alt: 'Rashmi Uprety portrait',
     caption: 'Portrait · Nepal',
     objectPosition: 'center 18%',
   },
+  ...(GLAMOUR_PHOTOS.slice(0, 5).map((src, idx) => ({
+    id: `glamour-${idx + 1}`,
+    src,
+    alt: `Rashmi Uprety glamour portrait ${idx + 1}`,
+    caption: `Glamour Series · 0${idx + 1}`,
+    objectPosition: 'center 18%',
+  }))),
   {
     id: 'solo-2',
     src: pmb3283,
@@ -544,34 +551,6 @@ export const HERO_SOLO_SLIDES = [
     alt: 'Rashmi Uprety contemporary outdoor solo portrait',
     caption: 'Contemporary Look',
     objectPosition: 'center 15%',
-  },
-  {
-    id: 'solo-5',
-    src: img9581,
-    alt: 'Rashmi Uprety expressive movement solo frame',
-    caption: 'Performance Study',
-    objectPosition: 'center 18%',
-  },
-  {
-    id: 'solo-6',
-    src: j9a8103,
-    alt: 'Rashmi Uprety evening editorial solo portrait',
-    caption: 'Evening Editorial',
-    objectPosition: 'center 18%',
-  },
-  {
-    id: 'solo-7',
-    src: img9625,
-    alt: 'Rashmi Uprety golden hour solo portrait',
-    caption: 'Golden Hour',
-    objectPosition: 'center 20%',
-  },
-  {
-    id: 'solo-8',
-    src: pmb4429,
-    alt: 'Rashmi Uprety live solo stage performance at Kadam Theatre',
-    caption: 'Kadam Theatre Stage',
-    objectPosition: 'center 18%',
   },
 ];
 
