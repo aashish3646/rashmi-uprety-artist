@@ -139,6 +139,13 @@ export const SAKAS_PREMIER_PHOTOS = toSortedList(
   }) as Record<string, string>
 );
 
+export const AICHO_PAICHO_BTS_PHOTOS = toSortedList(
+  import.meta.glob('../assets/BTS from the movie "Aicho Paicho"/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
 export interface MixedSlideItem {
   id: string;
   src: string;
@@ -165,6 +172,7 @@ export function getMixedGallerySlides(): MixedSlideItem[] {
     { category: 'Photo Shoot', title: 'Studio & Outdoor Photo Shoot', photos: PHOTO_SHOOT_PHOTOS },
     { category: 'Street Play', title: 'The Maze — Street Play', photos: THE_MAZE_PHOTOS },
     { category: 'Short Film', title: 'Sakas — Short Film Premiere', photos: SAKAS_PREMIER_PHOTOS },
+    { category: 'Film BTS', title: 'Aicho Paicho — Movie BTS', photos: AICHO_PAICHO_BTS_PHOTOS },
     { category: 'Workshop', title: 'Filmmaking & Theatre Workshops', photos: WORKSHOP_PHOTOS },
   ];
 

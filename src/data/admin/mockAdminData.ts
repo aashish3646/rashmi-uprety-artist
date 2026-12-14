@@ -31,6 +31,7 @@ import {
   PHOTO_SHOOT_PHOTOS,
   THE_MAZE_PHOTOS,
   SAKAS_PREMIER_PHOTOS,
+  AICHO_PAICHO_BTS_PHOTOS,
 } from '../folderPhotos';
 
 export const MOCK_ADMIN_STATS = {
@@ -345,6 +346,15 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
     year: 'Workshop',
     status: 'Published',
     photos: mapPhotosToCollection('cp-classical', CLASSICAL_DANCE_PHOTOS, 'Classical Dance', 'portrait'),
+  },
+  {
+    id: 'col-aicho-paicho-bts',
+    topic: 'BTS from the Movie "Aicho Paicho"',
+    tag: 'Film BTS',
+    description: 'Behind-the-scenes photographs from the feature film Aicho Paicho.',
+    year: 'Cinema',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-aicho', AICHO_PAICHO_BTS_PHOTOS, 'Aicho Paicho — Movie BTS', 'landscape'),
   },
   {
     id: 'col-tyaag-bts',
