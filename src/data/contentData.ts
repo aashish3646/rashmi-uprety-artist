@@ -722,6 +722,7 @@ export const INITIAL_PRODUCTIONS: AdminTheatreProduction[] = [
     year: '2080 B.S.',
     featuredImage: JAYAMAYA_PHOTOS[0] || jayamayaRehearsal,
     galleryImages: [jayamayaRehearsal, ...JAYAMAYA_PHOTOS],
+    videoUrl: 'https://youtu.be/qve5Gjre8sw?si=X8nCfL_OCuNv9kRP',
     description:
       'जयमाया आफू मात्रै लिखापानी आइपुगी is a theatrical adaptation of Indra Bahadur Rai’s renowned short story about Nepali people forced to flee Burma during the Second World War.\n\nDirected by Jeevan Baral and staged by the first batch of Kadam Theatre in 2080 B.S., this was my foundational production. Playing the lead role of Jayamaya — an innocent, naturally pure-hearted young woman enduring displacement and loss — pushed me to discover emotional truth, vulnerability, and quiet resilience on stage.',
     pressLinks: [
@@ -751,6 +752,7 @@ export const INITIAL_PRODUCTIONS: AdminTheatreProduction[] = [
     year: '2080 B.S.',
     featuredImage: LONG_TIME_NO_SEE_PHOTOS[0] || longTimeNoSeeStage,
     galleryImages: [longTimeNoSeeStage, longTimeNoSeePoster, ...LONG_TIME_NO_SEE_PHOTOS],
+    videoUrl: 'https://youtu.be/dg8nRP93Hb4?si=HgRv2eIspPdXdBc_',
     description:
       'In Long Time No See, adapted from Nayan Raj Pandey’s Mahanagar and directed by Deepak Kharel at Kadam Theatre, I explored the quiet emotional distance between people living in an increasingly urbanized world.\n\nPerforming this piece taught me how much can be communicated through stillness, pacing, and unspoken tension.',
     pressLinks: [],
@@ -1089,6 +1091,42 @@ export const INITIAL_VIDEOS: AdminVideoItem[] = [
     featured: true,
     status: 'Published',
     sortOrder: 6,
+    createdAt: '2026-12-14',
+  },
+  {
+    id: 'vid-jayamaya',
+    title: 'जयमाया आफू मात्रै लिखापानी आइपुगी — Theatre Feature',
+    description:
+      'Stage excerpt and feature from जयमाया आफू मात्रै लिखापानी आइपुगी at Kadam Theatre.',
+    platform: 'youtube',
+    originalUrl: 'https://youtu.be/qve5Gjre8sw?si=X8nCfL_OCuNv9kRP',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/qve5Gjre8sw?rel=0',
+    videoId: 'qve5Gjre8sw',
+    thumbnail: 'https://i.ytimg.com/vi/qve5Gjre8sw/hqdefault.jpg',
+    aspectRatio: '16:9',
+    relatedProductionId: 'prod-jayamaya',
+    category: 'Theatre Production',
+    featured: true,
+    status: 'Published',
+    sortOrder: 7,
+    createdAt: '2026-12-14',
+  },
+  {
+    id: 'vid-long-time-no-see',
+    title: 'Long Time No See — Theatre Feature',
+    description:
+      'Stage feature from Long Time No See at Kadam Theatre.',
+    platform: 'youtube',
+    originalUrl: 'https://youtu.be/dg8nRP93Hb4?si=HgRv2eIspPdXdBc_',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/dg8nRP93Hb4?rel=0',
+    videoId: 'dg8nRP93Hb4',
+    thumbnail: 'https://i.ytimg.com/vi/dg8nRP93Hb4/hqdefault.jpg',
+    aspectRatio: '16:9',
+    relatedProductionId: 'prod-long-time-no-see',
+    category: 'Theatre Production',
+    featured: true,
+    status: 'Published',
+    sortOrder: 8,
     createdAt: '2026-12-14',
   },
 ];

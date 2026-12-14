@@ -27,6 +27,10 @@ import {
   CLASSICAL_DANCE_PHOTOS,
   MANCHINTE_PHIRANTE_PHOTOS,
   LAU_AAYO_TAJA_KHABAR_PHOTOS,
+  TYAAG_BTS_PHOTOS,
+  PHOTO_SHOOT_PHOTOS,
+  THE_MAZE_PHOTOS,
+  SAKAS_PREMIER_PHOTOS,
 } from '../folderPhotos';
 
 export const MOCK_ADMIN_STATS = {
@@ -341,6 +345,42 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
     year: 'Workshop',
     status: 'Published',
     photos: mapPhotosToCollection('cp-classical', CLASSICAL_DANCE_PHOTOS, 'Classical Dance', 'portrait'),
+  },
+  {
+    id: 'col-tyaag-bts',
+    topic: 'BTS from the Musical Film "TYAAG"',
+    tag: 'Musical Film BTS',
+    description: 'Behind-the-scenes photographs from the musical film TYAAG.',
+    year: 'Screen Work',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-tyaag', TYAAG_BTS_PHOTOS, 'TYAAG — Musical Film BTS', 'landscape'),
+  },
+  {
+    id: 'col-sakas-premier',
+    topic: 'Premiere of Short Film "Sakas"',
+    tag: 'Short Film',
+    description: 'Premiere moments from the short film Sakas.',
+    year: 'Short Film',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-sakas', SAKAS_PREMIER_PHOTOS, 'Sakas — Premiere', 'landscape'),
+  },
+  {
+    id: 'col-the-maze',
+    topic: 'The Maze — Street Play',
+    tag: 'Street Play',
+    description: 'Outdoor street theatre performance from The Maze.',
+    year: 'Street Play',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-maze', THE_MAZE_PHOTOS, 'The Maze — Street Play', 'landscape'),
+  },
+  {
+    id: 'col-photo-shoot',
+    topic: 'Photo Shoot',
+    tag: 'Portraits',
+    description: 'Portrait and editorial photo shoot frames.',
+    year: 'Portfolio',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-photoshoot', PHOTO_SHOOT_PHOTOS, 'Photo Shoot', 'portrait'),
   },
   {
     id: 'col-workshops',

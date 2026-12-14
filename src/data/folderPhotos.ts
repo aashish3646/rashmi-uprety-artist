@@ -111,6 +111,34 @@ export const LAU_AAYO_TAJA_KHABAR_PHOTOS = toSortedList(
   }) as Record<string, string>
 );
 
+export const TYAAG_BTS_PHOTOS = toSortedList(
+  import.meta.glob('../assets/BTS from the musical film”TYAAG”/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const PHOTO_SHOOT_PHOTOS = toSortedList(
+  import.meta.glob('../assets/Photo shoot/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const THE_MAZE_PHOTOS = toSortedList(
+  import.meta.glob('../assets/The MAze Street Play/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const SAKAS_PREMIER_PHOTOS = toSortedList(
+  import.meta.glob('../assets/premier of short film sakas/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
 export interface MixedSlideItem {
   id: string;
   src: string;
@@ -133,6 +161,10 @@ export function getMixedGallerySlides(): MixedSlideItem[] {
     { category: 'Play', title: 'मनचिन्ते फिरन्ते', photos: MANCHINTE_PHIRANTE_PHOTOS },
     { category: 'Play', title: 'लौ आयो ताजा खबर', photos: LAU_AAYO_TAJA_KHABAR_PHOTOS },
     { category: 'Classical Dance', title: 'Classical Dance', photos: CLASSICAL_DANCE_PHOTOS },
+    { category: 'Musical Film BTS', title: 'TYAAG — Musical Film BTS', photos: TYAAG_BTS_PHOTOS },
+    { category: 'Photo Shoot', title: 'Studio & Outdoor Photo Shoot', photos: PHOTO_SHOOT_PHOTOS },
+    { category: 'Street Play', title: 'The Maze — Street Play', photos: THE_MAZE_PHOTOS },
+    { category: 'Short Film', title: 'Sakas — Short Film Premiere', photos: SAKAS_PREMIER_PHOTOS },
     { category: 'Workshop', title: 'Filmmaking & Theatre Workshops', photos: WORKSHOP_PHOTOS },
   ];
 
