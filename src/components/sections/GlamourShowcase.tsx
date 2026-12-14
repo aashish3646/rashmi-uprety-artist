@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Expand, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { SectionLabel } from '../ui/SectionLabel';
-import { GLAMOUR_PHOTOS } from '../../data/folderPhotos';
+import { ALL_GLAMOUR_PHOTOS } from '../../data/folderPhotos';
 
 export function GlamourShowcase() {
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const featuredPhotos = GLAMOUR_PHOTOS.slice(0, 7);
+  const featuredPhotos = ALL_GLAMOUR_PHOTOS.slice(0, 7);
   if (featuredPhotos.length === 0) return null;
 
   const leadPhoto = featuredPhotos[0];
@@ -47,7 +47,7 @@ export function GlamourShowcase() {
             to="/gallery"
             className="inline-flex items-center gap-2.5 font-sans text-[11px] tracking-[0.22em] uppercase text-[#0A0A0A] hover:opacity-70 transition-opacity self-start md:self-auto"
           >
-            <span>VIEW FULL GALLERY ({GLAMOUR_PHOTOS.length}+)</span>
+            <span>VIEW FULL GALLERY ({ALL_GLAMOUR_PHOTOS.length}+)</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>

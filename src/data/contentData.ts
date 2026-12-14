@@ -32,6 +32,7 @@ import streetRedKurta1 from '../assets/images/productions/street-red-kurta-1.web
 import streetRedKurta2 from '../assets/images/productions/street-red-kurta-2.webp';
 // Curated Natak & Folder Photo Collections
 import {
+  ALL_GLAMOUR_PHOTOS,
   GLAMOUR_PHOTOS,
   JAYAMAYA_PHOTOS,
   LONG_TIME_NO_SEE_PHOTOS,
@@ -524,7 +525,7 @@ export const HERO_SOLO_SLIDES = [
     caption: 'Portrait · Nepal',
     objectPosition: 'center 18%',
   },
-  ...(GLAMOUR_PHOTOS.slice(0, 5).map((src, idx) => ({
+  ...(ALL_GLAMOUR_PHOTOS.slice(0, 6).map((src, idx) => ({
     id: `glamour-${idx + 1}`,
     src,
     alt: `Rashmi Uprety glamour portrait ${idx + 1}`,
@@ -556,16 +557,16 @@ export const HERO_SOLO_SLIDES = [
 
 export const DEFAULT_ARTIST_PROFILE: ArtistProfileData = {
   name: 'Rashmi Uprety',
-  profession: 'Actor | Theatre Artist | Performer | Theatre Practitioner',
+  profession: 'Actor | Theatre Artist | Performer',
   greeting: 'Namaste',
   introParagraphs: [
-    "Namaste, I'm Rashmi Uprety — an actor and theatre artist from Nepal, and a first-batch practitioner from Kadam Theatre, Damak.",
+    "Namaste, I'm Rashmi Uprety — an actor and theatre artist from Nepal, first batch from Kadam Theatre, Damak.",
     'For me, every character is a chance to step into someone else’s truth, share honest emotions, and connect deeply with an audience — whether on an intimate stage, at a festival, or in front of the camera.',
     'Beyond acting, I love being hands-on with props, costumes, set design, classical dance, and mentoring younger students in theatre. I am especially drawn to strong, independent, and emotionally layered female characters.',
     'Thank you for visiting my portfolio. I am always excited to collaborate with directors, filmmakers, and theatre makers on meaningful stories across stage and cinema.',
   ],
   fullBiography:
-    'I am Rashmi Uprety, an actor and theatre practitioner from Nepal. My journey in theatre began in the first batch of Kadam Theatre in Damak, where I trained in acting, stagecraft, and classical dance. Alongside performing in Nepali stage plays, street dramas, and international theatre festivals, I have worked hands-on in props, costume coordination, set design, and student mentoring, while also completing my Bachelor of Business Administration (BBA) from Damak Multiple Campus, Tribhuvan University.',
+    'I am Rashmi Uprety, an actor and theatre artist from Nepal — first batch from Kadam Theatre, Damak, where I trained in acting, stagecraft, and classical dance. Alongside performing in Nepali stage plays, street dramas, and international theatre festivals, I have worked hands-on in props, costume coordination, set design, and student mentoring, while also completing my Bachelor of Business Administration (BBA) from Damak Multiple Campus, Tribhuvan University.',
   theatreJourney:
     'I started with the foundational acting workshop at Kadam Theatre, playing the lead role of Jayamaya in जयमाया आफू मात्रै लिखापानी आइपुगी (2080 B.S.). Since then, I trained under Ghimire Yubaraj for Yellow Comedy, portrayed Senapati in प्रत्याञ्चा, performed in आयोजना नम्बर १६० : अन्डर कन्स्ट्रक्सन, Long Time No See, एक बोली एक दाम, and took मलामी to the Doksiri Festival in Jorhat, Assam, India.',
   interests:
@@ -580,12 +581,12 @@ export const DEFAULT_ARTIST_PROFILE: ArtistProfileData = {
 };
 
 export const RESUME_DATA = {
-  identity: 'Actor | Theatre Artist | Performer | Theatre Practitioner',
+  identity: 'Actor | Theatre Artist | Performer',
   personalProfile: [
     { label: 'Name', value: 'Rashmi Uprety' },
     { label: 'Profession', value: 'Actor' },
     { label: 'Education', value: 'BBA, Damak Multiple Campus, Tribhuvan University' },
-    { label: 'Theatre Background', value: 'Kadam Theatre, Damak (First Batch)' },
+    { label: 'Theatre Background', value: 'First batch from Kadam Theatre, Damak' },
     { label: 'Primary Interest', value: 'Acting, Theatre, Cinema, Character Work, Performance, Dance' },
   ],
   actingExperience: [
@@ -998,10 +999,10 @@ export const GALLERY_FEATURED: GalleryItem[] = Object.values(IMAGE_REGISTRY).map
 }));
 
 export const NAV_LINKS = [
-  { number: '01', label: 'HOME', path: '/', tagline: 'Introduction & Highlights', preview: mainPhoto },
-  { number: '02', label: 'THEATRE', path: '/theatre', tagline: 'Plays, Festivals & Street Drama', preview: jayamayaRehearsal },
-  { number: '03', label: 'RESUME', path: '/resume', tagline: 'Experience, Skills & Training', preview: img4742 },
-  { number: '04', label: 'GALLERY', path: '/gallery', tagline: 'Photos by Natak & Moment', preview: GLAMOUR_PHOTOS[0] || j9a8103 },
+  { number: '01', label: 'GALLERY', path: '/', tagline: 'Photos by Natak, Character & Glamour', preview: ALL_GLAMOUR_PHOTOS[0] || GLAMOUR_PHOTOS[0] || j9a8103 },
+  { number: '02', label: 'OVERVIEW', path: '/overview', tagline: 'Introduction, Bio & Highlights', preview: mainPhoto },
+  { number: '03', label: 'THEATRE', path: '/theatre', tagline: 'Plays, Festivals & Street Drama', preview: jayamayaRehearsal },
+  { number: '04', label: 'RESUME', path: '/resume', tagline: 'Experience, Skills & Training', preview: img4742 },
 ];
 
 // Preserved aliases for compatibility

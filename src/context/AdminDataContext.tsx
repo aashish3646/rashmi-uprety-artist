@@ -112,7 +112,7 @@ interface AdminDataContextType {
   resetStudioData: () => void;
 }
 
-const STORAGE_KEY = 'rashmi_studio_cms_v6';
+const STORAGE_KEY = 'rashmi_studio_cms_v7';
 
 const DEFAULT_HOME_CONFIG: HomePageConfig = {
   heroTitle: 'RASHMI UPRETY',

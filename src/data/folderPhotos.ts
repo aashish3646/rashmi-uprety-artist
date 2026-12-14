@@ -11,6 +11,15 @@ export const GLAMOUR_PHOTOS = toSortedList(
   }) as Record<string, string>
 );
 
+export const NEW_GLAMOUR_PHOTOS = toSortedList(
+  import.meta.glob('../assets/new glamour/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const ALL_GLAMOUR_PHOTOS = [...NEW_GLAMOUR_PHOTOS, ...GLAMOUR_PHOTOS];
+
 export const JAYAMAYA_PHOTOS = toSortedList(
   import.meta.glob('../assets/Jaymaya afu matrai likhapani aai pugi/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
     eager: true,
@@ -84,7 +93,7 @@ export interface MixedSlideItem {
 // Interleaved mix of Glamour, Characters, Plays & Workshops for top autoplay
 export function getMixedGallerySlides(): MixedSlideItem[] {
   const buckets: { category: string; title: string; photos: string[] }[] = [
-    { category: 'Glamour', title: 'Glamour & Editorial', photos: GLAMOUR_PHOTOS },
+    { category: 'Glamour', title: 'Glamour & Editorial', photos: ALL_GLAMOUR_PHOTOS },
     { category: 'Character · Play', title: 'जयमाया आफू मात्रै लिखापानी आइपुगी', photos: JAYAMAYA_PHOTOS },
     { category: 'Character · Play', title: 'प्रत्याञ्चा — सेनापति', photos: PRATYANCHA_PHOTOS },
     { category: 'Play', title: 'Long Time No See', photos: LONG_TIME_NO_SEE_PHOTOS },

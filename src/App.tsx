@@ -6,8 +6,11 @@ import { AdminDataProvider } from './context/AdminDataContext';
 import { ProtectedRoute } from './components/admin/ProtectedRoute';
 import { ScrollToTop } from './components/ui/ScrollToTop';
 
-import { HomePage } from './pages/HomePage';
+import { GalleryPage } from './pages/GalleryPage';
 
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
+);
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
@@ -19,9 +22,6 @@ const TheatrePage = lazy(() =>
 );
 const ProductionDetailPage = lazy(() =>
   import('./pages/ProductionDetailPage').then((m) => ({ default: m.ProductionDetailPage }))
-);
-const GalleryPage = lazy(() =>
-  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
 );
 const ShowreelPage = lazy(() =>
   import('./pages/ShowreelPage').then((m) => ({ default: m.ShowreelPage }))
@@ -98,7 +98,8 @@ export function App() {
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               {/* Public Website Routes */}
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<GalleryPage />} />
+              <Route path="/overview" element={<HomePage />} />
               <Route path="/resume" element={<AboutPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/work" element={<WorkPage />} />
@@ -306,7 +307,7 @@ export function App() {
               />
 
               {/* Fallback Route */}
-              <Route path="*" element={<HomePage />} />
+              <Route path="*" element={<GalleryPage />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

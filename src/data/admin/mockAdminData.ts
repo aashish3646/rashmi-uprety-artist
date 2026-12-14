@@ -13,7 +13,7 @@ import {
   DEFAULT_ARTIST_PROFILE,
 } from '../contentData';
 import {
-  GLAMOUR_PHOTOS,
+  ALL_GLAMOUR_PHOTOS,
   JAYAMAYA_PHOTOS,
   LONG_TIME_NO_SEE_PHOTOS,
   PRATYANCHA_PHOTOS,
@@ -295,7 +295,7 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
         orientation: 'portrait',
         addedAt: '2026-12-08',
       },
-      ...mapPhotosToCollection('cp-glamour', GLAMOUR_PHOTOS, 'Portrait & Glamour', 'portrait'),
+      ...mapPhotosToCollection('cp-glamour', ALL_GLAMOUR_PHOTOS, 'Portrait & Glamour', 'portrait'),
     ],
   },
   {

@@ -424,13 +424,12 @@ export function GalleryPage() {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 items-start">
+                    <div className="columns-2 lg:columns-3 gap-3 sm:gap-6 space-y-3 sm:space-y-6">
                       {collection.photos.map((photo, photoIdx) => {
-                        const isLandscape = photo.orientation === 'landscape';
                         return (
                           <article
                             key={photo.id}
-                            className={isLandscape ? 'col-span-2 lg:col-span-1' : ''}
+                            className="break-inside-avoid"
                           >
                             <button
                               type="button"
@@ -438,16 +437,13 @@ export function GalleryPage() {
                               className="group w-full text-left bg-[#F4F4F5] p-2 sm:p-3 border border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(10,10,10,0.06)] hover:shadow-[0_18px_40px_rgba(10,10,10,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
                               aria-label={`Inspect ${photo.caption || collection.topic}`}
                             >
-                              <div
-                                className="relative overflow-hidden bg-[#E5E5E5]"
-                                style={{ aspectRatio: isLandscape ? '3/2' : '3/4' }}
-                              >
+                              <div className="relative overflow-hidden bg-[#141414]">
                                 <img
                                   src={photo.src}
                                   alt={photo.caption || collection.topic}
                                   loading="lazy"
                                   decoding="async"
-                                  className="w-full h-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                                  className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                                 />
                                 <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/20 transition-colors duration-300 flex items-center justify-center">
                                   <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#FFFFFF]/95 text-[#0A0A0A] flex items-center justify-center shadow-md">
@@ -517,62 +513,47 @@ export function GalleryPage() {
                 <span>TAP PLATE TO INSPECT</span>
               </div>
 
-              <motion.div
-                layout
-                className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 items-start"
-              >
-                <AnimatePresence mode="popLayout">
-                  {filteredArchiveItems.map((item, idx) => {
-                    const isLandscape = item.orientation === 'landscape';
-                    return (
-                      <motion.article
-                        key={item.id}
-                        layout
-                        initial={{ opacity: 0, y: 14 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.96 }}
-                        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                        className={isLandscape ? 'col-span-2 lg:col-span-1' : ''}
+              <div className="columns-2 lg:columns-3 gap-3 sm:gap-6 space-y-3 sm:space-y-6">
+                {filteredArchiveItems.map((item, idx) => {
+                  return (
+                    <article
+                      key={item.id}
+                      className="break-inside-avoid"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => openArchiveLightbox(idx)}
+                        className="group w-full text-left bg-[#F4F4F5] p-2 sm:p-3 border border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(10,10,10,0.06)] hover:shadow-[0_20px_45px_rgba(10,10,10,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
+                        aria-label={`Open ${item.project || item.alt} in lightbox`}
                       >
-                        <button
-                          type="button"
-                          onClick={() => openArchiveLightbox(idx)}
-                          className="group w-full text-left bg-[#F4F4F5] p-2 sm:p-3 border border-[#0A0A0A]/12 hover:border-[#0A0A0A]/60 transition-all duration-300 shadow-[0_10px_28px_rgba(10,10,10,0.06)] hover:shadow-[0_20px_45px_rgba(10,10,10,0.12)] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#0A0A0A]"
-                          aria-label={`Open ${item.project || item.alt} in lightbox`}
-                        >
-                          <div
-                            className="relative overflow-hidden bg-[#E5E5E5]"
-                            style={{ aspectRatio: isLandscape ? '3/2' : '3/4' }}
-                          >
-                            <img
-                              src={item.src}
-                              alt={item.alt}
-                              loading="lazy"
-                              decoding="async"
-                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                              style={{ objectPosition: item.objectPosition }}
-                            />
-                            <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/20 transition-colors duration-300 flex items-center justify-center">
-                              <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#FFFFFF]/95 text-[#0A0A0A] flex items-center justify-center shadow-md">
-                                <Expand className="w-4 h-4" />
-                              </span>
-                            </div>
+                        <div className="relative overflow-hidden bg-[#141414]">
+                          <img
+                            src={item.src}
+                            alt={item.alt}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-auto block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                          />
+                          <div className="absolute inset-0 bg-[#0A0A0A]/0 group-hover:bg-[#0A0A0A]/20 transition-colors duration-300 flex items-center justify-center">
+                            <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 w-11 h-11 rounded-full bg-[#FFFFFF]/95 text-[#0A0A0A] flex items-center justify-center shadow-md">
+                              <Expand className="w-4 h-4" />
+                            </span>
                           </div>
+                        </div>
 
-                          <div className="pt-2.5 sm:pt-3 px-0.5 flex items-center justify-between gap-2 font-sans text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase">
-                            <span className="text-[#0A0A0A] font-medium truncate">
-                              {item.project || 'Portfolio Study'}
-                            </span>
-                            <span className="text-[#0A0A0A] shrink-0">
-                              {item.year || '2025'}
-                            </span>
-                          </div>
-                        </button>
-                      </motion.article>
-                    );
-                  })}
-                </AnimatePresence>
-              </motion.div>
+                        <div className="pt-2.5 sm:pt-3 px-0.5 flex items-center justify-between gap-2 font-sans text-[9px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.2em] uppercase">
+                          <span className="text-[#0A0A0A] font-medium truncate">
+                            {item.project || 'Portfolio Study'}
+                          </span>
+                          <span className="text-[#0A0A0A] shrink-0">
+                            {item.year || '2025'}
+                          </span>
+                        </div>
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           )}
         </div>

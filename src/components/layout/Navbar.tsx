@@ -6,10 +6,10 @@ import { MenuOverlay } from '../navigation/MenuOverlay';
 import { NAV_LINKS } from '../../data/contentData';
 
 const MOBILE_DOCK_ITEMS = [
-  { label: 'Home', path: '/', icon: Home },
+  { label: 'Gallery', path: '/', icon: Images },
+  { label: 'Overview', path: '/overview', icon: Home },
   { label: 'Theatre', path: '/theatre', icon: Theater },
   { label: 'Resume', path: '/resume', icon: FileText },
-  { label: 'Gallery', path: '/gallery', icon: Images },
   { label: 'Contact', path: '/contact', icon: Mail },
 ];
 
