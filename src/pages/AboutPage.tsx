@@ -9,7 +9,7 @@ import { usePageMeta } from '../hooks/usePageMeta';
 import { RESUME_DATA } from '../data/contentData';
 
 export function AboutPage() {
-  const { artistProfile, productions } = useAdminData();
+  const { artistProfile } = useAdminData();
 
   usePageMeta({
     title: `Resume & Profile — ${artistProfile.name}`,
@@ -18,7 +18,6 @@ export function AboutPage() {
 
   const telHref = `tel:${artistProfile.contact.replace(/[^+\d]/g, '')}`;
   const mailHref = `mailto:${artistProfile.email}`;
-  const publishedProductions = productions.filter((p) => p.status === 'Published');
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#0A0A0A]">
@@ -114,53 +113,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          {/* 02 & 03. Acting / Theatre Experience & Plays */}
-          <section className="pt-12 border-t border-[#0A0A0A]/12 space-y-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
-              <div className="lg:col-span-5 space-y-4">
-                <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#525252]">
-                  02 · ACTING &amp; THEATRE EXPERIENCE
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#0A0A0A] font-light">
-                  Stage Craft &amp; Productions
-                </h2>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5 pt-2 font-sans text-sm text-[#0A0A0A]">
-                  {RESUME_DATA.actingExperience.map((item) => (
-                    <li key={item} className="flex items-center gap-2.5 py-1.5 border-b border-[#0A0A0A]/8">
-                      <span className="w-1.5 h-1.5 bg-[#0A0A0A] shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="lg:col-span-7 space-y-4">
-                <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#525252]">
-                  PLAYS &amp; PRODUCTIONS
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {publishedProductions.map((prod) => (
-                    <div
-                      key={prod.id}
-                      className="p-4 sm:p-5 bg-[#FAFAFA] border border-[#0A0A0A]/12 space-y-1.5"
-                    >
-                      <h3 className="font-serif text-xl text-[#0A0A0A] leading-snug">
-                        {prod.production}
-                      </h3>
-                      <p className="font-sans text-xs font-medium text-[#0A0A0A]">
-                        {prod.character}
-                      </p>
-                      <p className="font-sans text-[11px] text-[#525252]">
-                        {[prod.company, prod.venue, prod.year].filter(Boolean).join(' · ')}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 04. Character Experience & Acting Interests */}
+          {/* 02. Character Experience & Acting Interests */}
           <section className="pt-12 border-t border-[#0A0A0A]/12 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
             <div className="lg:col-span-7 space-y-5">
               <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#525252]">

@@ -5,6 +5,7 @@ import { X, ChevronLeft, ChevronRight, Expand, Layers, Grid, Plus, Pause, Play }
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { SectionLabel } from '../components/ui/SectionLabel';
+import { VideoEmbedPlayer } from '../components/ui/VideoEmbedPlayer';
 import { GALLERY_FEATURED } from '../data/contentData';
 import { getMixedGallerySlides } from '../data/folderPhotos';
 import { useAdminData } from '../context/AdminDataContext';
@@ -30,8 +31,16 @@ const GALLERY_FILTERS: { key: FilterKey; label: string }[] = [
 ];
 
 export function GalleryPage() {
-  const { galleryCollections } = useAdminData();
+  const { galleryCollections, videos } = useAdminData();
   const { isAuthenticated } = useAuth();
+
+  const publishedVideos = useMemo(
+    () =>
+      videos
+        .filter((v) => v.status === 'Published')
+        .sort((a, b) => a.sortOrder - b.sortOrder),
+    [videos]
+  );
 
   const [viewMode, setViewMode] = useState<'moments' | 'archive'>('moments');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('all');
@@ -341,6 +350,34 @@ export function GalleryPage() {
                     ))}
                   </div>
                 </div>
+              </div>
+            </section>
+          )}
+
+          {/* Music Videos, Short Films & Stage Songs (Inline Play + Open in YouTube) */}
+          {publishedVideos.length > 0 && (
+            <section
+              aria-label="Music videos and screen works"
+              className="mb-12 sm:mb-16 pb-12 sm:pb-16 border-b border-[#0A0A0A]/12"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+                <div>
+                  <span className="block font-sans text-[10px] tracking-[0.24em] uppercase text-[#525252]">
+                    MUSIC VIDEOS · SHORT FILMS · STAGE SONGS
+                  </span>
+                  <h2 className="font-serif text-3xl sm:text-5xl text-[#0A0A0A] font-light tracking-tight mt-1">
+                    WATCH <span className="italic">VIDEOS</span>
+                  </h2>
+                </div>
+                <span className="font-sans text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-[#525252]">
+                  PLAY INLINE OR OPEN IN YOUTUBE
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                {publishedVideos.map((video) => (
+                  <VideoEmbedPlayer key={video.id} video={video} />
+                ))}
               </div>
             </section>
           )}
