@@ -23,6 +23,10 @@ import {
   STREET_PLAY_PHOTOS,
   CERTIFICATE_PHOTOS,
   WORKSHOP_PHOTOS,
+  BADAR_KO_JUTTI_PHOTOS,
+  CLASSICAL_DANCE_PHOTOS,
+  MANCHINTE_PHIRANTE_PHOTOS,
+  LAU_AAYO_TAJA_KHABAR_PHOTOS,
 } from '../folderPhotos';
 
 export const MOCK_ADMIN_STATS = {
@@ -297,6 +301,46 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
       },
       ...mapPhotosToCollection('cp-glamour', ALL_GLAMOUR_PHOTOS, 'Portrait & Glamour', 'portrait'),
     ],
+  },
+  {
+    id: 'col-badar-ko-jutti',
+    topic: 'बादरको जुक्ति',
+    tag: 'Street Play',
+    description:
+      'Open-air street play (सडक नाटक) performance moments from बादरको जुक्ति.',
+    year: 'Street Play',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-badar', BADAR_KO_JUTTI_PHOTOS, 'बादरको जुक्ति', 'landscape'),
+  },
+  {
+    id: 'col-manchinte-phirante',
+    topic: 'मनचिन्ते फिरन्ते',
+    tag: 'Theatre Production',
+    description:
+      'Stage performance moments from मनचिन्ते फिरन्ते.',
+    year: 'Stage Play',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-manchinte', MANCHINTE_PHIRANTE_PHOTOS, 'मनचिन्ते फिरन्ते', 'landscape'),
+  },
+  {
+    id: 'col-lau-aayo',
+    topic: 'लौ आयो ताजा खबर',
+    tag: 'Theatre Production',
+    description:
+      'Stage photographs from लौ आयो ताजा खबर.',
+    year: 'Stage Play',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-lauaayo', LAU_AAYO_TAJA_KHABAR_PHOTOS, 'लौ आयो ताजा खबर', 'landscape'),
+  },
+  {
+    id: 'col-classical-dance',
+    topic: 'Classical Dance',
+    tag: 'Dance & Workshop',
+    description:
+      'Classical dance training and stage expression.',
+    year: 'Workshop',
+    status: 'Published',
+    photos: mapPhotosToCollection('cp-classical', CLASSICAL_DANCE_PHOTOS, 'Classical Dance', 'portrait'),
   },
   {
     id: 'col-workshops',

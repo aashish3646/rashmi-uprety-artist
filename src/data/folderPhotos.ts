@@ -83,6 +83,34 @@ export const WORKSHOP_PHOTOS = toSortedList(
   }) as Record<string, string>
 );
 
+export const BADAR_KO_JUTTI_PHOTOS = toSortedList(
+  import.meta.glob('../assets/Badar ko jutti/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const CLASSICAL_DANCE_PHOTOS = toSortedList(
+  import.meta.glob('../assets/Classical dance/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const MANCHINTE_PHIRANTE_PHOTOS = toSortedList(
+  import.meta.glob('../assets/मनचिन्ते फिरन्ते/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
+export const LAU_AAYO_TAJA_KHABAR_PHOTOS = toSortedList(
+  import.meta.glob('../assets/लौ आयो ताजा खबर/*.{webp,jpg,jpeg,png,WEBP,JPG,JPEG,PNG}', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, string>
+);
+
 export interface MixedSlideItem {
   id: string;
   src: string;
@@ -101,6 +129,10 @@ export function getMixedGallerySlides(): MixedSlideItem[] {
     { category: 'Folk Play', title: 'एक बोली एक दाम', photos: EK_BOLI_PHOTOS },
     { category: 'Solo Play', title: 'Yellow Comedy', photos: YELLOW_COMEDY_PHOTOS },
     { category: 'Street Drama', title: 'सडक नाटक', photos: STREET_PLAY_PHOTOS },
+    { category: 'Street Play', title: 'बादरको जुक्ति', photos: BADAR_KO_JUTTI_PHOTOS },
+    { category: 'Play', title: 'मनचिन्ते फिरन्ते', photos: MANCHINTE_PHIRANTE_PHOTOS },
+    { category: 'Play', title: 'लौ आयो ताजा खबर', photos: LAU_AAYO_TAJA_KHABAR_PHOTOS },
+    { category: 'Classical Dance', title: 'Classical Dance', photos: CLASSICAL_DANCE_PHOTOS },
     { category: 'Workshop', title: 'Filmmaking & Theatre Workshops', photos: WORKSHOP_PHOTOS },
   ];
 
