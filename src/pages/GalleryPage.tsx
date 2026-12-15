@@ -463,10 +463,11 @@ export function GalleryPage() {
 
                     <div className="columns-2 lg:columns-3 gap-3 sm:gap-6 space-y-3 sm:space-y-6">
                       {collection.photos.map((photo, photoIdx) => {
+                        const isFeaturedWide = photo.id === 'cp-aicho-7';
                         return (
                           <article
                             key={photo.id}
-                            className="break-inside-avoid"
+                            className={`break-inside-avoid ${isFeaturedWide ? '[column-span:all]' : ''}`}
                           >
                             <button
                               type="button"
