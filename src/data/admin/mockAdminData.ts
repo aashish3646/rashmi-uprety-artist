@@ -251,16 +251,7 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
       'Solo storytelling workshop and performance led by Ghimire Yubaraj at Kadam Theatre.',
     year: 'Kadam Theatre',
     status: 'Published',
-    photos: [
-      {
-        id: 'cp-yc-stage',
-        src: IMAGE_REGISTRY['prod-yellow-comedy-stage'].src,
-        caption: 'Yellow Comedy — Solo performance on stage',
-        orientation: 'landscape',
-        addedAt: '2026-12-08',
-      },
-      ...mapPhotosToCollection('cp-yc', YELLOW_COMEDY_PHOTOS, 'Yellow Comedy', 'landscape'),
-    ],
+    photos: mapPhotosToCollection('cp-yc', YELLOW_COMEDY_PHOTOS, 'Yellow Comedy', 'landscape'),
   },
   {
     id: 'col-street-play',
@@ -270,16 +261,7 @@ export const MOCK_GALLERY_COLLECTIONS: GalleryCollection[] = [
       'Disability awareness and community street theatre performances under Karuna Foundation.',
     year: 'Community Tour',
     status: 'Published',
-    photos: [
-      {
-        id: 'cp-street-white',
-        src: IMAGE_REGISTRY['street-ensemble-white'].src,
-        caption: 'सडक नाटक — Ensemble performance',
-        orientation: 'landscape',
-        addedAt: '2026-12-08',
-      },
-      ...mapPhotosToCollection('cp-street', STREET_PLAY_PHOTOS, 'सडक नाटक', 'landscape'),
-    ],
+    photos: mapPhotosToCollection('cp-street', STREET_PLAY_PHOTOS, 'सडक नाटक', 'landscape'),
   },
   {
     id: 'col-glamour-portraits',
